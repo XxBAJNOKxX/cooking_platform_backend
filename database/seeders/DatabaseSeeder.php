@@ -7,6 +7,9 @@ use App\Models\Recipe;
 use App\Models\Category;
 use App\Models\Ingredient;
 use App\Models\KitchenTool;
+use App\Models\MealPlan;
+use App\Models\Review;
+use App\Models\Message;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -30,13 +33,13 @@ class DatabaseSeeder extends Seeder
 
         $categories = collect(['Vegán', 'Gyors vacsora', 'Gluténmentes', 'Reggeli', 'Desszert', 'Főétel'])
             ->map(function ($name) {
-                return Category::create(['name' => $name]);
-            });
+            return Category::create(['name' => $name]);
+        });
 
         $ingredients = collect(['Liszt', 'Tojás', 'Tej', 'Csirkemell', 'Só', 'Bors', 'Cukor', 'Olívaolaj', 'Vaj', 'Hagyma'])
             ->map(function ($name) {
-                return Ingredient::create(['name' => $name]);
-            });
+            return Ingredient::create(['name' => $name]);
+        });
 
         foreach ($allUsers as $user) {
             $recipes = Recipe::factory(3)->create(['user_id' => $user->id]);
@@ -54,6 +57,33 @@ class DatabaseSeeder extends Seeder
             }
 
             KitchenTool::factory(2)->create(['user_id' => $user->id]);
+        }
+
+        $allRecipes = Recipe::all();
+
+        foreach ($allUsers as $user) {
+
+            for ($i = 0; $i < rand(3, 5); $i++) {
+                MealPlan::factory()->create([
+                    'user_id' => $user->id,
+                    'recipe_id' => $allRecipes->random()->id,
+                ]);
+            }
+
+            for ($i = 0; $i < rand(1, 2); $i++) {
+                Review::factory()->create([
+                    'user_id' => $user->id,
+                    'recipe_id' => $allRecipes->random()->id,
+                ]);
+            }
+
+            for ($i = 0; $i < rand(2, 3); $i++) {
+                $otherUser = $allUsers->where('id', '!=', $user->id)->random();
+                Message::factory()->create([
+                    'sender_id' => $user->id,
+                    'receiver_id' => $otherUser->id,
+                ]);
+            }
         }
     }
 }
