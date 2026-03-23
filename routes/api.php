@@ -19,4 +19,6 @@ Route::middleware('auth:sanctum')->group(function () {
 
         Route::apiResource('recipes', RecipeController::class);
         Route::apiResource('kitchen-tools', App\Http\Controllers\KitchenToolController::class);
+        Route::apiResource('meal-plans', App\Http\Controllers\MealPlanController::class);
+        Route::apiResource('reviews', App\Http\Controllers\ReviewController::class);
     });
