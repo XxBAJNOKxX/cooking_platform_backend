@@ -14,10 +14,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class , 'logout']);
     Route::get('/user', function (Request $request) {
             return $request->user();
-        }
-        );
+        });
 
-        Route::apiResource('recipes', RecipeController::class);
+    Route::get('/profile', [App\Http\Controllers\ProfileController::class, 'show']);
+    Route::put('/profile', [App\Http\Controllers\ProfileController::class, 'update']);
+
+    Route::apiResource('recipes', RecipeController::class);
         Route::apiResource('kitchen-tools', App\Http\Controllers\KitchenToolController::class);
         Route::apiResource('meal-plans', App\Http\Controllers\MealPlanController::class);
         Route::apiResource('reviews', App\Http\Controllers\ReviewController::class);

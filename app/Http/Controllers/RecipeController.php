@@ -10,9 +10,39 @@ class RecipeController extends Controller
 {
     use AuthorizesRequests;
 
-    public function index()
+    public function index(Request $request)
     {
-        $recipes = Recipe::with(['user', 'categories'])->paginate(15);
+        $query = Recipe::with(['user', 'categories']);
+
+        if ($request->has('search')) {
+            $search = $request->input('search');
+            $query->where(function($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                  ->orWhere('description', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->has('category')) {
+            $category = $request->input('category');
+            $query->whereHas('categories', function($q) use ($category) {
+                $q->where('name', $category);
+            });
+        }
+
+        if ($request->has('max_time')) {
+            $maxTime = $request->input('max_time');
+            $query->where('prep_time', '<=', $maxTime);
+        }
+
+        if ($request->has('difficulty')) {
+            $difficulty = $request->input('difficulty');
+            $query->where('difficulty', $difficulty);
+        }
+
+        $recipes = $query->paginate(15);
+
+        $recipes->appends($request->query());
+
         return response()->json($recipes);
     }
 
@@ -59,10 +89,10 @@ class RecipeController extends Controller
 
         $tagger = app(\App\Services\DietaryTaggerService::class);
         $dietaryIds = $tagger->analyzeAndTag($recipe);
-        
+
         $managedIds = \App\Models\Category::whereIn('name', $tagger->getManagedCategoryNames())->pluck('id')->toArray();
         $recipe->categories()->detach($managedIds);
-        
+
         if (!empty($dietaryIds)) {
             $recipe->categories()->syncWithoutDetaching($dietaryIds);
         }
@@ -113,10 +143,10 @@ class RecipeController extends Controller
 
         $tagger = app(\App\Services\DietaryTaggerService::class);
         $dietaryIds = $tagger->analyzeAndTag($recipe);
-        
+
         $managedIds = \App\Models\Category::whereIn('name', $tagger->getManagedCategoryNames())->pluck('id')->toArray();
         $recipe->categories()->detach($managedIds);
-        
+
         if (!empty($dietaryIds)) {
             $recipe->categories()->syncWithoutDetaching($dietaryIds);
         }
