@@ -26,7 +26,6 @@ class ShoppingListController extends Controller
             }
 
             foreach ($mealPlan->recipe->ingredients as $ingredient) {
-                // We use the ingredient ID as the key to group the same ingredients together
                 $key = $ingredient->id;
 
                 if (!isset($shoppingList[$key])) {
@@ -34,7 +33,6 @@ class ShoppingListController extends Controller
                         'id' => $ingredient->id,
                         'name' => $ingredient->name,
                         'quantity' => 0,
-                        // Assuming all instances of the same ingredient use the same unit
                         'unit' => $ingredient->pivot->unit,
                     ];
                 }
@@ -43,7 +41,6 @@ class ShoppingListController extends Controller
             }
         }
 
-        // Return as a simple array rather than an associative array
         return response()->json(array_values($shoppingList));
     }
 }

@@ -57,6 +57,16 @@ class RecipeController extends Controller
             $recipe->ingredients()->attach($ingredientData);
         }
 
+        $tagger = app(\App\Services\DietaryTaggerService::class);
+        $dietaryIds = $tagger->analyzeAndTag($recipe);
+        
+        $managedIds = \App\Models\Category::whereIn('name', $tagger->getManagedCategoryNames())->pluck('id')->toArray();
+        $recipe->categories()->detach($managedIds);
+        
+        if (!empty($dietaryIds)) {
+            $recipe->categories()->syncWithoutDetaching($dietaryIds);
+        }
+
         return response()->json($recipe->load(['categories', 'ingredients']), 201);
     }
 
@@ -99,6 +109,16 @@ class RecipeController extends Controller
                 ];
             }
             $recipe->ingredients()->sync($ingredientData);
+        }
+
+        $tagger = app(\App\Services\DietaryTaggerService::class);
+        $dietaryIds = $tagger->analyzeAndTag($recipe);
+        
+        $managedIds = \App\Models\Category::whereIn('name', $tagger->getManagedCategoryNames())->pluck('id')->toArray();
+        $recipe->categories()->detach($managedIds);
+        
+        if (!empty($dietaryIds)) {
+            $recipe->categories()->syncWithoutDetaching($dietaryIds);
         }
 
         return response()->json($recipe->fresh()->load(['categories', 'ingredients']));
