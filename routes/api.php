@@ -17,4 +17,6 @@ Route::middleware('auth:sanctum')->group(function () {
         }
         );
 
-        Route::apiResource('recipes', RecipeController::class);    });
+        Route::apiResource('recipes', RecipeController::class);
+        Route::apiResource('kitchen-tools', App\Http\Controllers\KitchenToolController::class);
+    });
