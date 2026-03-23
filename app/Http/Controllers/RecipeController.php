@@ -1,0 +1,115 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Recipe;
+use Illuminate\Http\Request;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+
+class RecipeController extends Controller
+{
+    use AuthorizesRequests;
+
+    public function index()
+    {
+        $recipes = Recipe::with(['user', 'categories'])->paginate(15);
+        return response()->json($recipes);
+    }
+
+    public function store(Request $request)
+    {
+        $this->authorize('create', Recipe::class);
+
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'steps' => 'required|string',
+            'prep_time' => 'required|integer|min:1',
+            'difficulty' => 'required|string|in:easy,medium,hard',
+            'category_ids' => 'nullable|array',
+            'category_ids.*' => 'exists:categories,id',
+            'ingredients' => 'nullable|array',
+            'ingredients.*.id' => 'required_with:ingredients|exists:ingredients,id',
+            'ingredients.*.quantity' => 'required_with:ingredients|numeric|min:0.1',
+            'ingredients.*.unit' => 'required_with:ingredients|string|max:50',
+        ]);
+
+        $recipe = $request->user()->recipes()->create([
+            'title' => $validated['title'],
+            'description' => $validated['description'],
+            'steps' => $validated['steps'],
+            'prep_time' => $validated['prep_time'],
+            'difficulty' => $validated['difficulty'],
+        ]);
+
+        if (!empty($validated['category_ids'])) {
+            $recipe->categories()->attach($validated['category_ids']);
+        }
+
+        if (!empty($validated['ingredients'])) {
+            $ingredientData = [];
+            foreach ($validated['ingredients'] as $ingredient) {
+                $ingredientData[$ingredient['id']] = [
+                    'quantity' => $ingredient['quantity'],
+                    'unit' => $ingredient['unit'],
+                ];
+            }
+            $recipe->ingredients()->attach($ingredientData);
+        }
+
+        return response()->json($recipe->load(['categories', 'ingredients']), 201);
+    }
+
+    public function show(Recipe $recipe)
+    {
+        $recipe->load(['user', 'categories', 'ingredients', 'reviews.user']);
+        return response()->json($recipe);
+    }
+
+    public function update(Request $request, Recipe $recipe)
+    {
+        $this->authorize('update', $recipe);
+
+        $validated = $request->validate([
+            'title' => 'sometimes|required|string|max:255',
+            'description' => 'sometimes|required|string',
+            'steps' => 'sometimes|required|string',
+            'prep_time' => 'sometimes|required|integer|min:1',
+            'difficulty' => 'sometimes|required|string|in:easy,medium,hard',
+            'category_ids' => 'nullable|array',
+            'category_ids.*' => 'exists:categories,id',
+            'ingredients' => 'nullable|array',
+            'ingredients.*.id' => 'required_with:ingredients|exists:ingredients,id',
+            'ingredients.*.quantity' => 'required_with:ingredients|numeric|min:0.1',
+            'ingredients.*.unit' => 'required_with:ingredients|string|max:50',
+        ]);
+
+        $recipe->update($validated);
+
+        if (isset($validated['category_ids'])) {
+            $recipe->categories()->sync($validated['category_ids']);
+        }
+
+        if (isset($validated['ingredients'])) {
+            $ingredientData = [];
+            foreach ($validated['ingredients'] as $ingredient) {
+                $ingredientData[$ingredient['id']] = [
+                    'quantity' => $ingredient['quantity'],
+                    'unit' => $ingredient['unit'],
+                ];
+            }
+            $recipe->ingredients()->sync($ingredientData);
+        }
+
+        return response()->json($recipe->fresh()->load(['categories', 'ingredients']));
+    }
+
+    public function destroy(Recipe $recipe)
+    {
+        $this->authorize('delete', $recipe);
+
+        $recipe->delete();
+
+        return response()->json(['message' => 'Recipe deleted successfully.']);
+    }
+}
