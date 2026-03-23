@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Message;
+use Illuminate\Http\Request;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+
+class MessageController extends Controller
+{
+    use AuthorizesRequests;
+
+    public function index(Request $request)
+    {
+        $userId = $request->user()->id;
+
+        $messages = Message::with(['sender', 'receiver'])
+            ->where('sender_id', $userId)
+            ->orWhere('receiver_id', $userId)
+            ->orderBy('created_at', 'desc')
+            ->paginate(15);
+
+        return response()->json($messages);
+    }
+
+    public function store(Request $request)
+    {
+        $this->authorize('create', Message::class);
+
+        $validated = $request->validate([
+            'receiver_id' => 'required|exists:users,id|different:sender_id',
+            'content' => 'required|string|max:1000',
+        ]);
+
+        $message = $request->user()->sentMessages()->create([
+            'receiver_id' => $validated['receiver_id'],
+            'content' => $validated['content'],
+            'is_read' => false,
+        ]);
+
+        return response()->json($message->load(['sender', 'receiver']), 201);
+    }
+
+    public function show(Request $request, Message $message)
+    {
+        $this->authorize('view', $message);
+
+        if ($message->receiver_id === $request->user()->id && !$message->is_read) {
+            $message->update(['is_read' => true]);
+        }
+
+        return response()->json($message->load(['sender', 'receiver']));
+    }
+
+    public function update(Request $request, Message $message)
+    {
+        $this->authorize('update', $message);
+
+        $validated = $request->validate([
+            'is_read' => 'required|boolean',
+        ]);
+
+        $message->update($validated);
+
+        return response()->json($message);
+    }
+
+    public function destroy(Message $message)
+    {
+        $this->authorize('delete', $message);
+
+        $message->delete();
+
+        return response()->json(['message' => 'Message deleted successfully.'], 200);
+    }
+}

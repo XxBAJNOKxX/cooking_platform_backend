@@ -11,7 +11,7 @@ use App\Http\Controllers\MealPlanController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ShoppingListController;
 use App\Http\Controllers\MediaController;
-
+use App\Http\Controllers\MessageController;
 
 Route::post('/register', [AuthController::class , 'register']);
 Route::post('/login', [AuthController::class , 'login']);
@@ -28,7 +28,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::apiResource('recipes', RecipeController::class);
         Route::apiResource('kitchen-tools', KitchenToolController::class);
-        Route::apiResource('meal-plans', MealPlanController::class);
-        Route::apiResource('reviews',ReviewController::class);
+    Route::apiResource('meal-plans', MealPlanController::class);
+    Route::apiResource('messages', MessageController::class);
+    Route::apiResource('reviews', ReviewController::class);
         Route::get('shopping-list', [ShoppingListController::class, 'index']);
     });
