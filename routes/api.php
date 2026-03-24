@@ -13,23 +13,53 @@ use App\Http\Controllers\ShoppingListController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\MessageController;
 
-Route::post('/register', [AuthController::class , 'register']);
-Route::post('/login', [AuthController::class , 'login']);
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/logout', [AuthController::class , 'logout']);
+    Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', function (Request $request) {
-            return $request->user();
-        });
+        return $request->user();
+    });
 
     Route::get('/profile', [ProfileController::class, 'show']);
     Route::put('/profile', [ProfileController::class, 'update']);
 
     Route::post('/upload', [MediaController::class, 'store']);
 
-    Route::apiResource('recipes', RecipeController::class);
-        Route::apiResource('kitchen-tools', KitchenToolController::class);
-    Route::apiResource('meal-plans', MealPlanController::class);
-    Route::apiResource('messages', MessageController::class);
-    Route::apiResource('reviews', ReviewController::class);
-        Route::get('shopping-list', [ShoppingListController::class, 'index']);
-    });
+    // Route::apiResource('recipes', RecipeController::class);
+    Route::get('recipes', [RecipeController::class, 'index']);
+    Route::post('recipes', [RecipeController::class, 'store']);
+    Route::get('recipes/{recipe}', [RecipeController::class, 'show']);
+    Route::put('recipes/{recipe}', [RecipeController::class, 'update']);
+    Route::delete('recipes/{recipe}', [RecipeController::class, 'destroy']);
+
+    // Route::apiResource('kitchen-tools', KitchenToolController::class);
+    Route::get('kitchen-tools', [KitchenToolController::class, 'index']);
+    Route::post('kitchen-tools', [KitchenToolController::class, 'store']);
+    Route::get('kitchen-tools/{kitchen_tool}', [KitchenToolController::class, 'show']);
+    Route::put('kitchen-tools/{kitchen_tool}', [KitchenToolController::class, 'update']);
+    Route::delete('kitchen-tools/{kitchen_tool}', [KitchenToolController::class, 'destroy']);
+
+    // Route::apiResource('meal-plans', MealPlanController::class);
+    Route::get('meal-plans', [MealPlanController::class, 'index']);
+    Route::post('meal-plans', [MealPlanController::class, 'store']);
+    Route::get('meal-plans/{meal_plan}', [MealPlanController::class, 'show']);
+    Route::put('meal-plans/{meal_plan}', [MealPlanController::class, 'update']);
+    Route::delete('meal-plans/{meal_plan}', [MealPlanController::class, 'destroy']);
+
+    // Route::apiResource('messages', MessageController::class);
+    Route::get('messages', [MessageController::class, 'index']);
+    Route::post('messages', [MessageController::class, 'store']);
+    Route::get('messages/{message}', [MessageController::class, 'show']);
+    Route::put('messages/{message}', [MessageController::class, 'update']);
+    Route::delete('messages/{message}', [MessageController::class, 'destroy']);
+
+    // Route::apiResource('reviews', ReviewController::class);
+    Route::get('reviews', [ReviewController::class, 'index']);
+    Route::post('reviews', [ReviewController::class, 'store']);
+    Route::get('reviews/{review}', [ReviewController::class, 'show']);
+    Route::put('reviews/{review}', [ReviewController::class, 'update']);
+    Route::delete('reviews/{review}', [ReviewController::class, 'destroy']);
+
+    Route::get('shopping-list', [ShoppingListController::class, 'index']);
+});
