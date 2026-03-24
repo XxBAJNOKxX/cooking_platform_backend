@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 
 class ShoppingListController extends Controller
 {
-    public function index(Request $request)
+    public function generateShoppingList(Request $request)
     {
         $validated = $request->validate([
             'start_date' => ['required', 'date'],

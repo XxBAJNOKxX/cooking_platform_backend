@@ -7,12 +7,12 @@ use App\Http\Resources\UserResource;
 
 class ProfileController extends Controller
 {
-    public function show(Request $request)
+    public function getProfileDetails(Request $request)
     {
         return new UserResource($request->user());
     }
 
-    public function update(Request $request)
+    public function updateProfileDetails(Request $request)
     {
         $validated = $request->validate([
             'username' => ['sometimes', 'required', 'string', 'max:255'],

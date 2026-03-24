@@ -21,10 +21,10 @@ Route::middleware('auth:sanctum')->group(function () {
         return $request->user();
     });
 
-    Route::get('/profile', [ProfileController::class, 'show']);
-    Route::put('/profile', [ProfileController::class, 'update']);
+    Route::get('/profile', [ProfileController::class, 'getProfileDetails']);
+    Route::put('/profile', [ProfileController::class, 'updateProfileDetails']);
 
-    Route::post('/upload', [MediaController::class, 'store']);
+    Route::post('/upload', [MediaController::class, 'uploadMediaFile']);
 
     // Route::apiResource('recipes', RecipeController::class);
     Route::get('recipes', [RecipeController::class, 'index']);
@@ -61,5 +61,5 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('reviews/{review}', [ReviewController::class, 'update']);
     Route::delete('reviews/{review}', [ReviewController::class, 'destroy']);
 
-    Route::get('shopping-list', [ShoppingListController::class, 'index']);
+    Route::get('shopping-list', [ShoppingListController::class, 'generateShoppingList']);
 });
