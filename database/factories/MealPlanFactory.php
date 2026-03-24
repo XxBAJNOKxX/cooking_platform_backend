@@ -3,6 +3,8 @@
 namespace Database\Factories;
 
 use App\Models\MealPlan;
+use App\Models\User;
+use App\Models\Recipe;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,6 +20,8 @@ class MealPlanFactory extends Factory
     public function definition(): array
     {
         return [
+            'user_id' => User::factory(),
+            'recipe_id' => Recipe::factory(),
             'planned_date' => fake()->dateTimeBetween('-1 week', '+2 weeks')->format('Y-m-d'),
             'meal_type' => fake()->randomElement(['reggeli', 'ebéd', 'vacsora', 'nasi']),
         ];

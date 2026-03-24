@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\KitchenTool;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,6 +19,7 @@ class KitchenToolFactory extends Factory
     public function definition(): array
     {
         return [
+            'user_id' => User::factory(),
             'name' => fake()->word() . ' gép',
             'description' => fake()->sentence(),
             'price_per_day' => fake()->randomFloat(2, 500, 5000),
