@@ -33,13 +33,13 @@ class DatabaseSeeder extends Seeder
 
         $categories = collect(['Vegán', 'Gyors vacsora', 'Gluténmentes', 'Reggeli', 'Desszert', 'Főétel'])
             ->map(function ($name) {
-            return Category::create(['name' => $name]);
-        });
+                return Category::create(['name' => $name]);
+            });
 
         $ingredients = collect(['Liszt', 'Tojás', 'Tej', 'Csirkemell', 'Só', 'Bors', 'Cukor', 'Olívaolaj', 'Vaj', 'Hagyma'])
             ->map(function ($name) {
-            return Ingredient::create(['name' => $name]);
-        });
+                return Ingredient::create(['name' => $name]);
+            });
 
         foreach ($allUsers as $user) {
             $recipes = Recipe::factory(3)->create(['user_id' => $user->id]);

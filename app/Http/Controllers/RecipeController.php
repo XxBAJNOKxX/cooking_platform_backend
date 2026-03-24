@@ -16,15 +16,15 @@ class RecipeController extends Controller
 
         if ($request->has('search')) {
             $search = $request->input('search');
-            $query->where(function($q) use ($search) {
+            $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
-                  ->orWhere('description', 'like', "%{$search}%");
+                    ->orWhere('description', 'like', "%{$search}%");
             });
         }
 
         if ($request->has('category')) {
             $category = $request->input('category');
-            $query->whereHas('categories', function($q) use ($category) {
+            $query->whereHas('categories', function ($q) use ($category) {
                 $q->where('name', $category);
             });
         }

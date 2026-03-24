@@ -30,7 +30,7 @@ class KitchenToolController extends Controller
             'longitude' => 'nullable|numeric|between:-180,180',
             'is_available' => 'boolean',
         ]);
-        
+
         $validated['is_available'] = $validated['is_available'] ?? true;
 
         $kitchenTool = $request->user()->kitchenTools()->create($validated);
@@ -67,7 +67,7 @@ class KitchenToolController extends Controller
     public function destroy(KitchenTool $kitchenTool)
     {
         $this->authorize('delete', $kitchenTool);
-        
+
         $kitchenTool->delete();
 
         return response()->json(['message' => 'Kitchen tool deleted successfully.']);
