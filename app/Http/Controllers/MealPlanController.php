@@ -21,9 +21,9 @@ class MealPlanController extends Controller
         $this->authorize('create', MealPlan::class);
 
         $validated = $request->validate([
-            'recipe_id' => 'required|exists:recipes,id',
-            'planned_date' => 'required|date',
-            'meal_type' => 'required|string|max:255',
+            'recipe_id' => ['required', 'exists:recipes,id'],
+            'planned_date' => ['required', 'date'],
+            'meal_type' => ['required', 'string', 'max:255'],
         ]);
 
         $mealPlan = $request->user()->mealPlans()->create($validated);
@@ -44,9 +44,9 @@ class MealPlanController extends Controller
         $this->authorize('update', $mealPlan);
 
         $validated = $request->validate([
-            'recipe_id' => 'sometimes|required|exists:recipes,id',
-            'planned_date' => 'sometimes|required|date',
-            'meal_type' => 'sometimes|required|string|max:255',
+            'recipe_id' => ['sometimes', 'required', 'exists:recipes,id'],
+            'planned_date' => ['sometimes', 'required', 'date'],
+            'meal_type' => ['sometimes', 'required', 'string', 'max:255'],
         ]);
 
         $mealPlan->update($validated);

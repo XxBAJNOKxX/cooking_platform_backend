@@ -51,17 +51,17 @@ class RecipeController extends Controller
         $this->authorize('create', Recipe::class);
 
         $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'required|string',
-            'steps' => 'required|string',
-            'prep_time' => 'required|integer|min:1',
-            'difficulty' => 'required|string|in:easy,medium,hard',
-            'category_ids' => 'nullable|array',
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['required', 'string'],
+            'steps' => ['required', 'string'],
+            'prep_time' => ['required', 'integer', 'min:1'],
+            'difficulty' => ['required', 'string', 'in:easy,medium,hard'],
+            'category_ids' => ['nullable', 'array'],
             'category_ids.*' => 'exists:categories,id',
-            'ingredients' => 'nullable|array',
-            'ingredients.*.id' => 'required_with:ingredients|exists:ingredients,id',
-            'ingredients.*.quantity' => 'required_with:ingredients|numeric|min:0.1',
-            'ingredients.*.unit' => 'required_with:ingredients|string|max:50',
+            'ingredients' => ['nullable', 'array'],
+            'ingredients.*.id' => ['required_with:ingredients', 'exists:ingredients,id'],
+            'ingredients.*.quantity' => ['required_with:ingredients', 'numeric', 'min:0.1'],
+            'ingredients.*.unit' => ['required_with:ingredients', 'string', 'max:50'],
         ]);
 
         $recipe = $request->user()->recipes()->create([
@@ -111,17 +111,17 @@ class RecipeController extends Controller
         $this->authorize('update', $recipe);
 
         $validated = $request->validate([
-            'title' => 'sometimes|required|string|max:255',
-            'description' => 'sometimes|required|string',
-            'steps' => 'sometimes|required|string',
-            'prep_time' => 'sometimes|required|integer|min:1',
-            'difficulty' => 'sometimes|required|string|in:easy,medium,hard',
-            'category_ids' => 'nullable|array',
+            'title' => ['sometimes', 'required', 'string', 'max:255'],
+            'description' => ['sometimes', 'required', 'string'],
+            'steps' => ['sometimes', 'required', 'string'],
+            'prep_time' => ['sometimes', 'required', 'integer', 'min:1'],
+            'difficulty' => ['sometimes', 'required', 'string', 'in:easy,medium,hard'],
+            'category_ids' => ['nullable', 'array'],
             'category_ids.*' => 'exists:categories,id',
-            'ingredients' => 'nullable|array',
-            'ingredients.*.id' => 'required_with:ingredients|exists:ingredients,id',
-            'ingredients.*.quantity' => 'required_with:ingredients|numeric|min:0.1',
-            'ingredients.*.unit' => 'required_with:ingredients|string|max:50',
+            'ingredients' => ['nullable', 'array'],
+            'ingredients.*.id' => ['required_with:ingredients', 'exists:ingredients,id'],
+            'ingredients.*.quantity' => ['required_with:ingredients', 'numeric', 'min:0.1'],
+            'ingredients.*.unit' => ['required_with:ingredients', 'string', 'max:50'],
         ]);
 
         $recipe->update($validated);

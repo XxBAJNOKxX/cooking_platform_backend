@@ -14,10 +14,10 @@ class ProfileController extends Controller
     public function update(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'sometimes|required|string|max:255',
-            'phone' => 'nullable|string|max:20',
-            'bio' => 'nullable|string',
-            'avatar_url' => 'nullable|url|max:255',
+            'username' => ['sometimes', 'required', 'string', 'max:255'],
+            'phone' => ['nullable', 'string', 'max:20'],
+            'bio' => ['nullable', 'string'],
+            'avatar_url' => ['nullable', 'url', 'max:255'],
         ]);
 
         $user = $request->user();

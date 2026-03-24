@@ -10,8 +10,8 @@ class MediaController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'file' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
-            'folder' => 'nullable|string|in:avatars,recipes,reviews,tools'
+            'file' => ['required', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:5120'],
+            'folder' => ['nullable', 'string', 'in:avatars,recipes,reviews,tools']
         ]);
 
         $folder = $request->input('folder', 'uploads');

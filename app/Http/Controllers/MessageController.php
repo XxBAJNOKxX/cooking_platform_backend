@@ -28,8 +28,8 @@ class MessageController extends Controller
         $this->authorize('create', Message::class);
 
         $validated = $request->validate([
-            'receiver_id' => 'required|exists:users,id|different:sender_id',
-            'content' => 'required|string|max:1000',
+            'receiver_id' => ['required', 'exists:users,id', 'different:sender_id'],
+            'content' => ['required', 'string', 'max:1000'],
         ]);
 
         $message = $request->user()->sentMessages()->create([
@@ -57,7 +57,7 @@ class MessageController extends Controller
         $this->authorize('update', $message);
 
         $validated = $request->validate([
-            'is_read' => 'required|boolean',
+            'is_read' => ['required', 'boolean'],
         ]);
 
         $message->update($validated);

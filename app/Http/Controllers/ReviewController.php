@@ -28,10 +28,10 @@ class ReviewController extends Controller
         $this->authorize('create', Review::class);
 
         $validated = $request->validate([
-            'recipe_id' => 'required|exists:recipes,id',
-            'rating' => 'required|integer|min:1|max:5',
-            'comment' => 'nullable|string',
-            'photo_url' => 'nullable|url|max:255',
+            'recipe_id' => ['required', 'exists:recipes,id'],
+            'rating' => ['required', 'integer', 'min:1', 'max:5'],
+            'comment' => ['nullable', 'string'],
+            'photo_url' => ['nullable', 'url', 'max:255'],
         ]);
 
         $review = $request->user()->reviews()->create($validated);
@@ -50,9 +50,9 @@ class ReviewController extends Controller
         $this->authorize('update', $review);
 
         $validated = $request->validate([
-            'rating' => 'sometimes|required|integer|min:1|max:5',
-            'comment' => 'nullable|string',
-            'photo_url' => 'nullable|url|max:255',
+            'rating' => ['sometimes', 'required', 'integer', 'min:1', 'max:5'],
+            'comment' => ['nullable', 'string'],
+            'photo_url' => ['nullable', 'url', 'max:255'],
         ]);
 
         $review->update($validated);

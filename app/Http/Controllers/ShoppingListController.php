@@ -9,8 +9,8 @@ class ShoppingListController extends Controller
     public function index(Request $request)
     {
         $validated = $request->validate([
-            'start_date' => 'required|date',
-            'end_date' => 'required|date|after_or_equal:start_date',
+            'start_date' => ['required', 'date'],
+            'end_date' => ['required', 'date', 'after_or_equal:start_date'],
         ]);
 
         $mealPlans = $request->user()->mealPlans()

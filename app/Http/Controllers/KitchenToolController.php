@@ -21,13 +21,13 @@ class KitchenToolController extends Controller
         $this->authorize('create', KitchenTool::class);
 
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'image_url' => 'nullable|url|max:255',
-            'price_per_day' => 'required|numeric|min:0',
-            'address' => 'required|string|max:255',
-            'latitude' => 'nullable|numeric|between:-90,90',
-            'longitude' => 'nullable|numeric|between:-180,180',
+            'name' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'image_url' => ['nullable', 'url', 'max:255'],
+            'price_per_day' => ['required', 'numeric', 'min:0'],
+            'address' => ['required', 'string', 'max:255'],
+            'latitude' => ['nullable', 'numeric', 'between:-90,90'],
+            'longitude' => ['nullable', 'numeric', 'between:-180,180'],
             'is_available' => 'boolean',
         ]);
 
@@ -49,13 +49,13 @@ class KitchenToolController extends Controller
         $this->authorize('update', $kitchenTool);
 
         $validated = $request->validate([
-            'name' => 'sometimes|required|string|max:255',
-            'description' => 'nullable|string',
-            'image_url' => 'nullable|url|max:255',
-            'price_per_day' => 'sometimes|required|numeric|min:0',
-            'address' => 'sometimes|required|string|max:255',
-            'latitude' => 'nullable|numeric|between:-90,90',
-            'longitude' => 'nullable|numeric|between:-180,180',
+            'name' => ['sometimes', 'required', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'image_url' => ['nullable', 'url', 'max:255'],
+            'price_per_day' => ['sometimes', 'required', 'numeric', 'min:0'],
+            'address' => ['sometimes', 'required', 'string', 'max:255'],
+            'latitude' => ['nullable', 'numeric', 'between:-90,90'],
+            'longitude' => ['nullable', 'numeric', 'between:-180,180'],
             'is_available' => 'boolean',
         ]);
 
