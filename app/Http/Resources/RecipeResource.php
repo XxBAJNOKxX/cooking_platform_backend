@@ -21,6 +21,7 @@ class RecipeResource extends JsonResource
             'steps' => $this->steps,
             'prep_time' => $this->prep_time,
             'difficulty' => $this->difficulty,
+            'image_url' => $this->image_url,
             'author' => new UserResource($this->whenLoaded('user')),
             'categories' => CategoryResource::collection($this->whenLoaded('categories')),
             'ingredients' => IngredientResource::collection($this->whenLoaded('ingredients')),

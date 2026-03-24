@@ -16,6 +16,7 @@ class Recipe extends Model
         'steps',
         'prep_time',
         'difficulty',
+        'image_url',
     ];
 
     protected $casts = [

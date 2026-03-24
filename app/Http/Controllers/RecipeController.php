@@ -58,6 +58,7 @@ class RecipeController extends Controller
             'steps' => ['required', 'string'],
             'prep_time' => ['required', 'integer', 'min:1'],
             'difficulty' => ['required', 'string', 'in:easy,medium,hard'],
+            'image_url' => ['nullable', 'url', 'max:1024'],
             'category_ids' => ['nullable', 'array'],
             'category_ids.*' => 'exists:categories,id',
             'ingredients' => ['nullable', 'array'],
@@ -72,6 +73,7 @@ class RecipeController extends Controller
             'steps' => $validated['steps'],
             'prep_time' => $validated['prep_time'],
             'difficulty' => $validated['difficulty'],
+            'image_url' => $validated['image_url'] ?? null,
         ]);
 
         if (!empty($validated['category_ids'])) {
@@ -118,6 +120,7 @@ class RecipeController extends Controller
             'steps' => ['sometimes', 'required', 'string'],
             'prep_time' => ['sometimes', 'required', 'integer', 'min:1'],
             'difficulty' => ['sometimes', 'required', 'string', 'in:easy,medium,hard'],
+            'image_url' => ['nullable', 'url', 'max:1024'],
             'category_ids' => ['nullable', 'array'],
             'category_ids.*' => 'exists:categories,id',
             'ingredients' => ['nullable', 'array'],

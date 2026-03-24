@@ -12,6 +12,7 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ShoppingListController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\MessageController;
+use App\Http\Controllers\IngredientController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -32,6 +33,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('recipes/{recipe}', [RecipeController::class, 'show']);
     Route::put('recipes/{recipe}', [RecipeController::class, 'update']);
     Route::delete('recipes/{recipe}', [RecipeController::class, 'destroy']);
+
+    Route::get('ingredients', [IngredientController::class, 'index']);
+    Route::post('ingredients', [IngredientController::class, 'store']);
 
     // Route::apiResource('kitchen-tools', KitchenToolController::class);
     Route::get('kitchen-tools', [KitchenToolController::class, 'index']);
