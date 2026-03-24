@@ -3,12 +3,13 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Http\Resources\UserResource;
 
 class ProfileController extends Controller
 {
     public function show(Request $request)
     {
-        return response()->json($request->user());
+        return new UserResource($request->user());
     }
 
     public function update(Request $request)
@@ -23,6 +24,6 @@ class ProfileController extends Controller
         $user = $request->user();
         $user->update($validated);
 
-        return response()->json($user);
+        return new UserResource($user);
     }
 }

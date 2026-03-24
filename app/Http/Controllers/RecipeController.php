@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Recipe;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use App\Http\Resources\RecipeResource;
+use App\Services\DietaryTaggerService;
 
 class RecipeController extends Controller
 {
@@ -12,7 +14,7 @@ class RecipeController extends Controller
 
     public function index(Request $request)
     {
-        $query = Recipe::with(['user', 'categories']);
+        $query = Recipe::with(['user', 'categories', 'ingredients']);
 
         if ($request->has('search')) {
             $search = $request->input('search');
@@ -43,7 +45,7 @@ class RecipeController extends Controller
 
         $recipes->appends($request->query());
 
-        return response()->json($recipes);
+        return RecipeResource::collection($recipes);
     }
 
     public function store(Request $request)
@@ -87,7 +89,7 @@ class RecipeController extends Controller
             $recipe->ingredients()->attach($ingredientData);
         }
 
-        $tagger = app(\App\Services\DietaryTaggerService::class);
+        $tagger = app(DietaryTaggerService::class);
         $dietaryIds = $tagger->analyzeAndTag($recipe);
 
         $managedIds = \App\Models\Category::whereIn('name', $tagger->getManagedCategoryNames())->pluck('id')->toArray();
@@ -97,13 +99,13 @@ class RecipeController extends Controller
             $recipe->categories()->syncWithoutDetaching($dietaryIds);
         }
 
-        return response()->json($recipe->load(['categories', 'ingredients']), 201);
+        return new RecipeResource($recipe->load(['categories', 'ingredients']));
     }
 
     public function show(Recipe $recipe)
     {
         $recipe->load(['user', 'categories', 'ingredients', 'reviews.user']);
-        return response()->json($recipe);
+        return new RecipeResource($recipe);
     }
 
     public function update(Request $request, Recipe $recipe)
@@ -141,7 +143,7 @@ class RecipeController extends Controller
             $recipe->ingredients()->sync($ingredientData);
         }
 
-        $tagger = app(\App\Services\DietaryTaggerService::class);
+        $tagger = app(DietaryTaggerService::class);
         $dietaryIds = $tagger->analyzeAndTag($recipe);
 
         $managedIds = \App\Models\Category::whereIn('name', $tagger->getManagedCategoryNames())->pluck('id')->toArray();
@@ -151,7 +153,7 @@ class RecipeController extends Controller
             $recipe->categories()->syncWithoutDetaching($dietaryIds);
         }
 
-        return response()->json($recipe->fresh()->load(['categories', 'ingredients']));
+        return new RecipeResource($recipe->fresh()->load(['categories', 'ingredients']));
     }
 
     public function destroy(Recipe $recipe)

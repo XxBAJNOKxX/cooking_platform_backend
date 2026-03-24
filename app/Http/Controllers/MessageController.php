@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Message;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use App\Http\Resources\MessageResource;
 
 class MessageController extends Controller
 {
@@ -20,7 +21,7 @@ class MessageController extends Controller
             ->orderBy('created_at', 'desc')
             ->paginate(15);
 
-        return response()->json($messages);
+        return MessageResource::collection($messages);
     }
 
     public function store(Request $request)
@@ -38,7 +39,7 @@ class MessageController extends Controller
             'is_read' => false,
         ]);
 
-        return response()->json($message->load(['sender', 'receiver']), 201);
+        return new MessageResource($message->load(['sender', 'receiver']));
     }
 
     public function show(Request $request, Message $message)
@@ -49,7 +50,7 @@ class MessageController extends Controller
             $message->update(['is_read' => true]);
         }
 
-        return response()->json($message->load(['sender', 'receiver']));
+        return new MessageResource($message->load(['sender', 'receiver']));
     }
 
     public function update(Request $request, Message $message)
@@ -62,7 +63,7 @@ class MessageController extends Controller
 
         $message->update($validated);
 
-        return response()->json($message);
+        return new MessageResource($message);
     }
 
     public function destroy(Message $message)

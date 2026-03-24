@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\MealPlan;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use App\Http\Resources\MealPlanResource;
 
 class MealPlanController extends Controller
 {
@@ -13,7 +14,7 @@ class MealPlanController extends Controller
     public function index(Request $request)
     {
         $mealPlans = $request->user()->mealPlans()->with('recipe')->paginate(15);
-        return response()->json($mealPlans);
+        return MealPlanResource::collection($mealPlans);
     }
 
     public function store(Request $request)
@@ -28,7 +29,7 @@ class MealPlanController extends Controller
 
         $mealPlan = $request->user()->mealPlans()->create($validated);
 
-        return response()->json($mealPlan->load('recipe'), 201);
+        return new MealPlanResource($mealPlan->load('recipe'));
     }
 
     public function show(MealPlan $mealPlan)
@@ -36,7 +37,7 @@ class MealPlanController extends Controller
         $this->authorize('view', $mealPlan);
 
         $mealPlan->load('recipe');
-        return response()->json($mealPlan);
+        return new MealPlanResource($mealPlan);
     }
 
     public function update(Request $request, MealPlan $mealPlan)
@@ -51,7 +52,7 @@ class MealPlanController extends Controller
 
         $mealPlan->update($validated);
 
-        return response()->json($mealPlan->fresh()->load('recipe'));
+        return new MealPlanResource($mealPlan->fresh()->load('recipe'));
     }
 
     public function destroy(MealPlan $mealPlan)

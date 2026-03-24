@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\KitchenTool;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use App\Http\Resources\KitchenToolResource;
 
 class KitchenToolController extends Controller
 {
@@ -13,7 +14,7 @@ class KitchenToolController extends Controller
     public function index()
     {
         $kitchenTools = KitchenTool::with('user')->paginate(15);
-        return response()->json($kitchenTools);
+        return KitchenToolResource::collection($kitchenTools);
     }
 
     public function store(Request $request)
@@ -35,13 +36,13 @@ class KitchenToolController extends Controller
 
         $kitchenTool = $request->user()->kitchenTools()->create($validated);
 
-        return response()->json($kitchenTool->load('user'), 201);
+        return new KitchenToolResource($kitchenTool->load('user'));
     }
 
     public function show(KitchenTool $kitchenTool)
     {
         $kitchenTool->load('user');
-        return response()->json($kitchenTool);
+        return new KitchenToolResource($kitchenTool);
     }
 
     public function update(Request $request, KitchenTool $kitchenTool)
@@ -61,7 +62,7 @@ class KitchenToolController extends Controller
 
         $kitchenTool->update($validated);
 
-        return response()->json($kitchenTool->fresh()->load('user'));
+        return new KitchenToolResource($kitchenTool->fresh()->load('user'));
     }
 
     public function destroy(KitchenTool $kitchenTool)

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Review;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use App\Http\Resources\ReviewResource;
 
 class ReviewController extends Controller
 {
@@ -20,7 +21,7 @@ class ReviewController extends Controller
 
         $reviews = $query->paginate(15);
 
-        return response()->json($reviews);
+        return ReviewResource::collection($reviews);
     }
 
     public function store(Request $request)
@@ -36,13 +37,13 @@ class ReviewController extends Controller
 
         $review = $request->user()->reviews()->create($validated);
 
-        return response()->json($review->load(['user', 'recipe']), 201);
+        return new ReviewResource($review->load(['user', 'recipe']));
     }
 
     public function show(Review $review)
     {
         $review->load(['user', 'recipe']);
-        return response()->json($review);
+        return new ReviewResource($review);
     }
 
     public function update(Request $request, Review $review)
@@ -57,7 +58,7 @@ class ReviewController extends Controller
 
         $review->update($validated);
 
-        return response()->json($review->fresh()->load(['user', 'recipe']));
+        return new ReviewResource($review->fresh()->load(['user', 'recipe']));
     }
 
     public function destroy(Review $review)
