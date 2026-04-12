@@ -16,7 +16,7 @@ class RecipeController extends Controller
     {
         $query = Recipe::with(['user', 'categories', 'ingredients']);
 
-        if ($request->has('search')) {
+        if ($request->filled('search')) {
             $search = $request->input('search');
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
@@ -24,21 +24,25 @@ class RecipeController extends Controller
             });
         }
 
-        if ($request->has('category')) {
+        if ($request->filled('category')) {
             $category = $request->input('category');
             $query->whereHas('categories', function ($q) use ($category) {
                 $q->where('name', $category);
             });
         }
 
-        if ($request->has('max_time')) {
+        if ($request->filled('max_time')) {
             $maxTime = $request->input('max_time');
             $query->where('prep_time', '<=', $maxTime);
         }
 
-        if ($request->has('difficulty')) {
+        if ($request->filled('difficulty')) {
             $difficulty = $request->input('difficulty');
             $query->where('difficulty', $difficulty);
+        }
+
+        if ($request->filled('user_id')) {
+            $query->where('user_id', $request->input('user_id'));
         }
 
         $recipes = $query->paginate(15);

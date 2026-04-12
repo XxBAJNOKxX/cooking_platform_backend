@@ -16,6 +16,10 @@ use App\Http\Controllers\IngredientController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+
+Route::get('recipes', [RecipeController::class, 'index']);
+Route::get('recipes/{recipe}', [RecipeController::class, 'show']);
+
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', function (Request $request) {
@@ -27,10 +31,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/upload', [MediaController::class, 'uploadMediaFile']);
 
-    // Route::apiResource('recipes', RecipeController::class);
-    Route::get('recipes', [RecipeController::class, 'index']);
     Route::post('recipes', [RecipeController::class, 'store']);
-    Route::get('recipes/{recipe}', [RecipeController::class, 'show']);
     Route::put('recipes/{recipe}', [RecipeController::class, 'update']);
     Route::delete('recipes/{recipe}', [RecipeController::class, 'destroy']);
 
