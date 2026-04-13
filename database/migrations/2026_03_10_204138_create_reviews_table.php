@@ -19,6 +19,7 @@ return new class extends Migration
             $table->text('comment')->nullable();
             $table->string('photo_url')->nullable();
             $table->timestamps();
+            $table->unique(['user_id', 'recipe_id']);
         });
     }
 

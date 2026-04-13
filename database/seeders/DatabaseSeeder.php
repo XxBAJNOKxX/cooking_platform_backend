@@ -70,10 +70,15 @@ class DatabaseSeeder extends Seeder
                 ]);
             }
 
+            $reviewedRecipeIds = collect();
             for ($i = 0; $i < rand(1, 2); $i++) {
+                $available = $allRecipes->whereNotIn('id', $reviewedRecipeIds->all());
+                if ($available->isEmpty()) break;
+                $recipe = $available->random();
+                $reviewedRecipeIds->push($recipe->id);
                 Review::factory()->create([
                     'user_id' => $user->id,
-                    'recipe_id' => $allRecipes->random()->id,
+                    'recipe_id' => $recipe->id,
                 ]);
             }
 
