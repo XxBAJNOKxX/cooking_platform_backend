@@ -11,7 +11,7 @@ class IngredientController extends Controller
     {
         $query = Ingredient::query();
 
-        if ($request->has('search')) {
+        if ($request->filled('search')) {
             $query->where('name', 'like', '%' . $request->input('search') . '%');
         }
 
@@ -26,7 +26,8 @@ class IngredientController extends Controller
             'name' => 'required|string|max:255',
         ]);
 
-        $ingredient = Ingredient::firstOrCreate(['name' => $validated['name']]);
+        $normalizedName = mb_strtolower(trim($validated['name']), 'UTF-8');
+        $ingredient = Ingredient::firstOrCreate(['name' => $normalizedName]);
 
         return response()->json([
             'data' => $ingredient

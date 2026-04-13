@@ -15,7 +15,7 @@ class ProfileController extends Controller
     public function updateProfileDetails(Request $request)
     {
         $validated = $request->validate([
-            'username' => ['sometimes', 'required', 'string', 'max:255'],
+            'username' => ['sometimes', 'required', 'string', 'max:255', 'unique:users,username,' . $request->user()->id],
             'phone' => ['nullable', 'string', 'max:20'],
             'bio' => ['nullable', 'string'],
             'avatar_url' => ['nullable', 'url', 'max:255'],
