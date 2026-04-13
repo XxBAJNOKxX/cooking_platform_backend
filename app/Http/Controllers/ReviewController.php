@@ -15,7 +15,7 @@ class ReviewController extends Controller
     {
         $query = Review::with(['user', 'recipe']);
 
-        if ($request->has('recipe_id')) {
+        if ($request->filled('recipe_id')) {
             $query->where('recipe_id', $request->input('recipe_id'));
         }
 
@@ -58,7 +58,7 @@ class ReviewController extends Controller
 
         $review->update($validated);
 
-        return new ReviewResource($review->fresh()->load(['user', 'recipe']));
+        return new ReviewResource($review->load(['user', 'recipe']));
     }
 
     public function destroy(Review $review)

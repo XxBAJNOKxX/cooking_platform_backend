@@ -16,8 +16,9 @@ class MessageController extends Controller
         $userId = $request->user()->id;
 
         $messages = Message::with(['sender', 'receiver'])
-            ->where('sender_id', $userId)
-            ->orWhere('receiver_id', $userId)
+            ->where(function ($q) use ($userId) {
+                $q->where('sender_id', $userId)->orWhere('receiver_id', $userId);
+            })
             ->orderBy('created_at', 'desc')
             ->paginate(15);
 

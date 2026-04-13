@@ -160,7 +160,7 @@ class RecipeController extends Controller
             $recipe->categories()->syncWithoutDetaching($dietaryIds);
         }
 
-        return new RecipeResource($recipe->fresh()->load(['categories', 'ingredients']));
+        return new RecipeResource($recipe->load(['categories', 'ingredients']));
     }
 
     public function destroy(Recipe $recipe)

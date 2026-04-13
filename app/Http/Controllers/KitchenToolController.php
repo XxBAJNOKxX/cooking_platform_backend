@@ -62,7 +62,7 @@ class KitchenToolController extends Controller
 
         $kitchenTool->update($validated);
 
-        return new KitchenToolResource($kitchenTool->fresh()->load('user'));
+        return new KitchenToolResource($kitchenTool->load('user'));
     }
 
     public function destroy(KitchenTool $kitchenTool)

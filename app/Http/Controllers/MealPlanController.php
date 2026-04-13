@@ -52,7 +52,7 @@ class MealPlanController extends Controller
 
         $mealPlan->update($validated);
 
-        return new MealPlanResource($mealPlan->fresh()->load('recipe'));
+        return new MealPlanResource($mealPlan->load('recipe'));
     }
 
     public function destroy(MealPlan $mealPlan)
