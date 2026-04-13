@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Review;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Validation\Rule;
 use App\Http\Resources\ReviewResource;
 
 class ReviewController extends Controller
@@ -29,10 +30,16 @@ class ReviewController extends Controller
         $this->authorize('create', Review::class);
 
         $validated = $request->validate([
-            'recipe_id' => ['required', 'exists:recipes,id'],
+            'recipe_id' => [
+                'required',
+                'exists:recipes,id',
+                Rule::unique('reviews')->where(fn($q) => $q->where('user_id', $request->user()->id)),
+            ],
             'rating' => ['required', 'integer', 'min:1', 'max:5'],
             'comment' => ['nullable', 'string'],
             'photo_url' => ['nullable', 'url', 'max:255'],
+        ], [
+            'recipe_id.unique' => 'Ezt a receptet már értékelted.',
         ]);
 
         $review = $request->user()->reviews()->create($validated);
