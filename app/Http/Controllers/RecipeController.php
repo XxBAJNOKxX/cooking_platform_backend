@@ -6,7 +6,6 @@ use App\Models\Recipe;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use App\Http\Resources\RecipeResource;
-use App\Services\DietaryTaggerService;
 
 class RecipeController extends Controller
 {
@@ -97,16 +96,6 @@ class RecipeController extends Controller
             $recipe->ingredients()->attach($ingredientData);
         }
 
-        $tagger = app(DietaryTaggerService::class);
-        $dietaryIds = $tagger->analyzeAndTag($recipe);
-
-        $managedIds = \App\Models\Category::whereIn('name', $tagger->getManagedCategoryNames())->pluck('id')->toArray();
-        $recipe->categories()->detach($managedIds);
-
-        if (!empty($dietaryIds)) {
-            $recipe->categories()->syncWithoutDetaching($dietaryIds);
-        }
-
         return new RecipeResource($recipe->load(['categories', 'ingredients']));
     }
 
@@ -151,16 +140,6 @@ class RecipeController extends Controller
                 ];
             }
             $recipe->ingredients()->sync($ingredientData);
-        }
-
-        $tagger = app(DietaryTaggerService::class);
-        $dietaryIds = $tagger->analyzeAndTag($recipe);
-
-        $managedIds = \App\Models\Category::whereIn('name', $tagger->getManagedCategoryNames())->pluck('id')->toArray();
-        $recipe->categories()->detach($managedIds);
-
-        if (!empty($dietaryIds)) {
-            $recipe->categories()->syncWithoutDetaching($dietaryIds);
         }
 
         return new RecipeResource($recipe->load(['categories', 'ingredients']));

@@ -14,15 +14,27 @@ class MessageController extends Controller
     public function index(Request $request)
     {
         $userId = $request->user()->id;
+        $perPage = min($request->integer('per_page', 15), 100);
 
-        $messages = Message::with(['sender', 'receiver'])
+        $query = Message::with(['sender', 'receiver'])
             ->where(function ($q) use ($userId) {
                 $q->where('sender_id', $userId)->orWhere('receiver_id', $userId);
-            })
-            ->orderBy('created_at', 'desc')
-            ->paginate(15);
+            });
 
-        return MessageResource::collection($messages);
+        if ($request->filled('partner_id')) {
+            $partnerId = (int) $request->input('partner_id');
+            $query->where(function ($q) use ($userId, $partnerId) {
+                $q->where(function ($q2) use ($userId, $partnerId) {
+                    $q2->where('sender_id', $userId)->where('receiver_id', $partnerId);
+                })->orWhere(function ($q2) use ($userId, $partnerId) {
+                    $q2->where('sender_id', $partnerId)->where('receiver_id', $userId);
+                });
+            });
+        }
+
+        return MessageResource::collection(
+            $query->orderBy('created_at', 'desc')->paginate($perPage)
+        );
     }
 
     public function store(Request $request)

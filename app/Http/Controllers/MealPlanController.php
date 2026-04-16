@@ -13,8 +13,18 @@ class MealPlanController extends Controller
 
     public function index(Request $request)
     {
-        $mealPlans = $request->user()->mealPlans()->with('recipe')->paginate(15);
-        return MealPlanResource::collection($mealPlans);
+        $perPage = min($request->integer('per_page', 15), 100);
+
+        $query = $request->user()->mealPlans()->with('recipe')->orderBy('planned_date');
+
+        if ($request->filled('start_date')) {
+            $query->where('planned_date', '>=', $request->input('start_date'));
+        }
+        if ($request->filled('end_date')) {
+            $query->where('planned_date', '<=', $request->input('end_date'));
+        }
+
+        return MealPlanResource::collection($query->paginate($perPage));
     }
 
     public function store(Request $request)
