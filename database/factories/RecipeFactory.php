@@ -24,7 +24,7 @@ class RecipeFactory extends Factory
             'description' => fake()->paragraph(),
             'steps' => fake()->text(500),
             'prep_time' => fake()->numberBetween(15, 120),
-            'difficulty' => fake()->randomElement(['könnyű', 'közepes', 'nehéz']),
+            'difficulty' => fake()->randomElement(['Könnyű', 'Közepes', 'Nehéz']),
         ];
     }
 }

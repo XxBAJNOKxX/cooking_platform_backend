@@ -28,13 +28,23 @@ class DatabaseSeeder extends Seeder
             'password' => bcrypt('password'),
         ]);
 
-        $randomUsers = User::factory(4)->create();
+        $randomUsers = User::factory(16)->create();
         $allUsers = $randomUsers->push($testUser);
 
-        $categories = collect(['Vegán', 'Gyors vacsora', 'Gluténmentes', 'Reggeli', 'Desszert', 'Főétel'])
-            ->map(function ($name) {
-                return Category::create(['name' => $name]);
-            });
+        $categories = collect([
+            'Hó végi túlélő',
+            '20 perces vacsora',
+            'Vasárnapi klasszikus',
+            'Egytepsis mentőötlet',
+            'Reggeli',
+            'Desszert',
+            'Vegán',
+            'Gyors vacsora',
+            'Gluténmentes',
+            'Főétel',
+        ])->map(function ($name) {
+            return Category::create(['name' => $name]);
+        });
 
         $ingredients = collect(['Liszt', 'Tojás', 'Tej', 'Csirkemell', 'Só', 'Bors', 'Cukor', 'Olívaolaj', 'Vaj', 'Hagyma'])
             ->map(function ($name) {
@@ -42,12 +52,12 @@ class DatabaseSeeder extends Seeder
             });
 
         foreach ($allUsers as $user) {
-            $recipes = Recipe::factory(3)->create(['user_id' => $user->id]);
+            $recipes = Recipe::factory(24)->create(['user_id' => $user->id]);
 
             foreach ($recipes as $recipe) {
                 $recipe->categories()->attach($categories->random(rand(1, 3))->pluck('id'));
 
-                $randomIngredients = $ingredients->random(rand(3, 6));
+                $randomIngredients = $ingredients->random(rand(6, 10));
                 foreach ($randomIngredients as $ingredient) {
                     $recipe->ingredients()->attach($ingredient->id, [
                         'quantity' => rand(1, 500),
@@ -56,14 +66,14 @@ class DatabaseSeeder extends Seeder
                 }
             }
 
-            KitchenTool::factory(2)->create(['user_id' => $user->id]);
+            KitchenTool::factory(4)->create(['user_id' => $user->id]);
         }
 
         $allRecipes = Recipe::all();
 
         foreach ($allUsers as $user) {
 
-            for ($i = 0; $i < rand(3, 5); $i++) {
+            for ($i = 0; $i < rand(12, 20); $i++) {
                 MealPlan::factory()->create([
                     'user_id' => $user->id,
                     'recipe_id' => $allRecipes->random()->id,
@@ -71,7 +81,7 @@ class DatabaseSeeder extends Seeder
             }
 
             $reviewedRecipeIds = collect();
-            for ($i = 0; $i < rand(1, 2); $i++) {
+            for ($i = 0; $i < rand(8, 16); $i++) {
                 $available = $allRecipes->whereNotIn('id', $reviewedRecipeIds->all());
                 if ($available->isEmpty()) break;
                 $recipe = $available->random();
@@ -82,7 +92,7 @@ class DatabaseSeeder extends Seeder
                 ]);
             }
 
-            for ($i = 0; $i < rand(2, 3); $i++) {
+            for ($i = 0; $i < rand(16, 24); $i++) {
                 $otherUser = $allUsers->where('id', '!=', $user->id)->random();
                 Message::factory()->create([
                     'sender_id' => $user->id,
