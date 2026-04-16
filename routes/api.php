@@ -12,8 +12,11 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ShoppingListController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\MessageController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\IngredientController;
 use App\Http\Resources\UserResource;
+
+Route::get('categories', [CategoryController::class, 'index']);
 
 Route::middleware('throttle:10,1')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
