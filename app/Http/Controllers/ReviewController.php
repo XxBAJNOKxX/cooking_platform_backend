@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Recipe;
 use App\Models\Review;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
@@ -28,6 +29,13 @@ class ReviewController extends Controller
     public function store(Request $request)
     {
         $this->authorize('create', Review::class);
+
+        $recipe = Recipe::findOrFail($request->input('recipe_id'));
+        if ($recipe->user_id === $request->user()->id) {
+            return response()->json([
+                'message' => 'Nem értékelheted a saját receptedet.',
+            ], 403);
+        }
 
         $validated = $request->validate([
             'recipe_id' => [

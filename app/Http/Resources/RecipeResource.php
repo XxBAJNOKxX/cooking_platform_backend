@@ -20,6 +20,7 @@ class RecipeResource extends JsonResource
             'description' => $this->description,
             'steps' => $this->steps,
             'prep_time' => $this->prep_time,
+            'servings'  => $this->servings,
             'difficulty' => $this->difficulty,
             'image_url' => $this->image_url,
             'author' => new UserResource($this->whenLoaded('user')),

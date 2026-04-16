@@ -17,6 +17,9 @@ use App\Http\Controllers\IngredientController;
 use App\Http\Resources\UserResource;
 
 Route::get('categories', [CategoryController::class, 'index']);
+Route::get('units', fn() => response()->json([
+    'data' => ['db', 'g', 'dkg', 'kg', 'ml', 'dl', 'l', 'ek', 'tk', 'csésze', 'csipet', 'gerezd', 'szelet', 'csokor', 'marék'],
+]));
 
 Route::middleware('throttle:10,1')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);

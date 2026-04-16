@@ -61,6 +61,7 @@ class RecipeController extends Controller
             'description' => ['required', 'string'],
             'steps' => ['required', 'string'],
             'prep_time' => ['required', 'integer', 'min:1'],
+            'servings'  => ['nullable', 'integer', 'min:1', 'max:100'],
             'difficulty' => ['required', 'string', 'in:Könnyű,Közepes,Nehéz'],
             'image_url' => ['nullable', 'url', 'max:1024'],
             'category_ids' => ['nullable', 'array'],
@@ -72,12 +73,13 @@ class RecipeController extends Controller
         ]);
 
         $recipe = $request->user()->recipes()->create([
-            'title' => $validated['title'],
+            'title'       => $validated['title'],
             'description' => $validated['description'],
-            'steps' => $validated['steps'],
-            'prep_time' => $validated['prep_time'],
-            'difficulty' => $validated['difficulty'],
-            'image_url' => $validated['image_url'] ?? null,
+            'steps'       => $validated['steps'],
+            'prep_time'   => $validated['prep_time'],
+            'servings'    => $validated['servings'] ?? null,
+            'difficulty'  => $validated['difficulty'],
+            'image_url'   => $validated['image_url'] ?? null,
         ]);
 
         if (!empty($validated['category_ids'])) {
@@ -123,6 +125,7 @@ class RecipeController extends Controller
             'description' => ['sometimes', 'required', 'string'],
             'steps' => ['sometimes', 'required', 'string'],
             'prep_time' => ['sometimes', 'required', 'integer', 'min:1'],
+            'servings'  => ['nullable', 'integer', 'min:1', 'max:100'],
             'difficulty' => ['sometimes', 'required', 'string', 'in:Könnyű,Közepes,Nehéz'],
             'image_url' => ['nullable', 'url', 'max:1024'],
             'category_ids' => ['nullable', 'array'],

@@ -15,12 +15,14 @@ class Recipe extends Model
         'description',
         'steps',
         'prep_time',
+        'servings',
         'difficulty',
         'image_url',
     ];
 
     protected $casts = [
         'prep_time' => 'integer',
+        'servings'  => 'integer',
     ];
 
     public function user()
