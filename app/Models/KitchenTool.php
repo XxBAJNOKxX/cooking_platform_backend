@@ -16,6 +16,12 @@ class KitchenTool extends Model
         'image_url',
         'price_per_day',
         'address',
+        'country',
+        'county',
+        'city',
+        'postal_code',
+        'street',
+        'house_number',
         'latitude',
         'longitude',
         'is_available',
@@ -23,10 +29,18 @@ class KitchenTool extends Model
 
     protected $casts = [
         'is_available' => 'boolean',
+        'latitude' => 'float',
+        'longitude' => 'float',
+        'price_per_day' => 'float',
     ];
 
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function messages()
+    {
+        return $this->hasMany(Message::class, 'tool_id');
     }
 }

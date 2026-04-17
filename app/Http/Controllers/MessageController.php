@@ -16,7 +16,7 @@ class MessageController extends Controller
         $userId = $request->user()->id;
         $perPage = min($request->integer('per_page', 15), 100);
 
-        $query = Message::with(['sender', 'receiver'])
+        $query = Message::with(['sender', 'receiver', 'tool'])
             ->where(function ($q) use ($userId) {
                 $q->where('sender_id', $userId)->orWhere('receiver_id', $userId);
             });
@@ -43,16 +43,19 @@ class MessageController extends Controller
 
         $validated = $request->validate([
             'receiver_id' => ['required', 'exists:users,id', 'different:sender_id'],
-            'content' => ['required', 'string', 'max:1000'],
+            'content'     => ['required', 'string', 'max:1000'],
+            'tool_id'     => ['nullable', 'exists:kitchen_tools,id'],
         ]);
 
         $message = $request->user()->sentMessages()->create([
             'receiver_id' => $validated['receiver_id'],
-            'content' => $validated['content'],
-            'is_read' => false,
+            'content'     => $validated['content'],
+            'tool_id'     => $validated['tool_id'] ?? null,
+            'type'        => 'text',
+            'is_read'     => false,
         ]);
 
-        return new MessageResource($message->load(['sender', 'receiver']));
+        return new MessageResource($message->load(['sender', 'receiver', 'tool']));
     }
 
     public function show(Request $request, Message $message)
@@ -63,7 +66,7 @@ class MessageController extends Controller
             $message->update(['is_read' => true]);
         }
 
-        return new MessageResource($message->load(['sender', 'receiver']));
+        return new MessageResource($message->load(['sender', 'receiver', 'tool']));
     }
 
     public function update(Request $request, Message $message)
@@ -76,7 +79,7 @@ class MessageController extends Controller
 
         $message->update($validated);
 
-        return new MessageResource($message);
+        return new MessageResource($message->load(['sender', 'receiver', 'tool']));
     }
 
     public function destroy(Message $message)

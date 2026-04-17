@@ -29,6 +29,9 @@ Route::middleware('throttle:10,1')->group(function () {
 Route::get('recipes', [RecipeController::class, 'index']);
 Route::get('recipes/{recipe}', [RecipeController::class, 'show']);
 
+Route::get('kitchen-tools', [KitchenToolController::class, 'index']);
+Route::get('kitchen-tools/{kitchen_tool}', [KitchenToolController::class, 'show']);
+
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', fn(Request $request) => new UserResource($request->user()));
@@ -45,12 +48,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('ingredients', [IngredientController::class, 'index']);
     Route::post('ingredients', [IngredientController::class, 'store']);
 
-    // Route::apiResource('kitchen-tools', KitchenToolController::class);
-    Route::get('kitchen-tools', [KitchenToolController::class, 'index']);
     Route::post('kitchen-tools', [KitchenToolController::class, 'store']);
-    Route::get('kitchen-tools/{kitchen_tool}', [KitchenToolController::class, 'show']);
     Route::put('kitchen-tools/{kitchen_tool}', [KitchenToolController::class, 'update']);
     Route::delete('kitchen-tools/{kitchen_tool}', [KitchenToolController::class, 'destroy']);
+    Route::post('kitchen-tools/{kitchen_tool}/rent-out', [KitchenToolController::class, 'markAsRented']);
+    Route::post('kitchen-tools/{kitchen_tool}/mark-available', [KitchenToolController::class, 'markAsAvailable']);
 
     // Route::apiResource('meal-plans', MealPlanController::class);
     Route::get('meal-plans', [MealPlanController::class, 'index']);

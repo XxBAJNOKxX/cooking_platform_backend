@@ -12,11 +12,17 @@ class Message extends Model
         'sender_id',
         'receiver_id',
         'content',
+        'tool_id',
+        'type',
         'is_read',
     ];
 
     protected $casts = [
         'is_read' => 'boolean',
+    ];
+
+    protected $attributes = [
+        'type' => 'text',
     ];
 
     public function sender()
@@ -27,5 +33,10 @@ class Message extends Model
     public function receiver()
     {
         return $this->belongsTo(User::class, 'receiver_id');
+    }
+
+    public function tool()
+    {
+        return $this->belongsTo(KitchenTool::class, 'tool_id');
     }
 }
