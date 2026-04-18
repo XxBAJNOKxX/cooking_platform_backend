@@ -29,10 +29,8 @@ Route::middleware('throttle:10,1')->group(function () {
 Route::get('recipes', [RecipeController::class, 'index']);
 Route::get('recipes/{recipe}', [RecipeController::class, 'show']);
 
-Route::middleware('auth:sanctum')->group(function () {
-    Route::get('kitchen-tools', [KitchenToolController::class, 'index']);
-    Route::get('kitchen-tools/{kitchen_tool}', [KitchenToolController::class, 'show']);
-});
+Route::get('kitchen-tools', [KitchenToolController::class, 'index']);
+Route::get('kitchen-tools/{kitchen_tool}', [KitchenToolController::class, 'show']);
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -66,6 +64,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Route::apiResource('messages', MessageController::class);
     Route::get('messages/unread-count', [MessageController::class, 'unreadCount']);
+    Route::post('messages/conversations/{partner}/mark-read', [MessageController::class, 'markConversationRead'])
+        ->whereNumber('partner');
     Route::get('messages', [MessageController::class, 'index']);
     Route::post('messages', [MessageController::class, 'store']);
     Route::get('messages/{message}', [MessageController::class, 'show']);

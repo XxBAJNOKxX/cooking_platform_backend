@@ -20,6 +20,16 @@ class MessageController extends Controller
         return response()->json(['count' => $count]);
     }
 
+    public function markConversationRead(Request $request, int $partnerId)
+    {
+        $updated = Message::where('receiver_id', $request->user()->id)
+            ->where('sender_id', $partnerId)
+            ->where('is_read', false)
+            ->update(['is_read' => true]);
+
+        return response()->json(['marked' => $updated]);
+    }
+
     public function index(Request $request)
     {
         $userId = $request->user()->id;

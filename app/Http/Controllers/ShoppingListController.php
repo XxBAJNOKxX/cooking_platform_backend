@@ -148,11 +148,16 @@ class ShoppingListController extends Controller
         }
 
         [$displayUnit, $displayQty] = $this->pickDisplayUnit($row['_category'], $row['_baseUnit'], $row['_baseQty']);
+        $rounded = round($displayQty, 2);
+
+        if ($rounded <= 0) {
+            return null;
+        }
 
         return [
             'id'       => $row['id'],
             'name'     => $row['name'],
-            'quantity' => round($displayQty, 2),
+            'quantity' => $rounded,
             'unit'     => $displayUnit,
         ];
     }

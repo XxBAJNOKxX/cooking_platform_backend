@@ -27,11 +27,14 @@ class MessageResource extends JsonResource
             $tool = ['id' => $this->tool_id];
         }
 
+        $viewerId = $request->user()?->id;
+        $isReceiver = $viewerId !== null && $viewerId === $this->receiver_id;
+
         return [
             'id'       => $this->id,
             'content'  => $this->content,
             'type'     => $this->type ?? 'text',
-            'is_read'  => (bool) $this->is_read,
+            'is_read'  => $this->when($isReceiver, fn () => (bool) $this->is_read),
             'tool'     => $tool,
             'sender'   => UserResource::slim($this->whenLoaded('sender')),
             'receiver' => UserResource::slim($this->whenLoaded('receiver')),
