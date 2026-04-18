@@ -35,6 +35,7 @@ class MealPlanController extends Controller
             'recipe_id' => ['required', 'exists:recipes,id'],
             'planned_date' => ['required', 'date'],
             'meal_type' => ['required', 'string', 'in:Reggeli,Tízórai,Ebéd,Uzsonna,Vacsora'],
+            'servings' => ['nullable', 'integer', 'min:1', 'max:100'],
         ]);
 
         $exists = $request->user()->mealPlans()
@@ -70,6 +71,7 @@ class MealPlanController extends Controller
             'recipe_id' => ['sometimes', 'required', 'exists:recipes,id'],
             'planned_date' => ['sometimes', 'required', 'date'],
             'meal_type' => ['sometimes', 'required', 'string', 'in:Reggeli,Tízórai,Ebéd,Uzsonna,Vacsora'],
+            'servings' => ['nullable', 'integer', 'min:1', 'max:100'],
         ]);
 
         $mealPlan->update($validated);

@@ -15,7 +15,7 @@ class ReviewController extends Controller
 
     public function index(Request $request)
     {
-        $query = Review::with(['user', 'recipe']);
+        $query = Review::with('user');
 
         if ($request->filled('recipe_id')) {
             $query->where('recipe_id', $request->input('recipe_id'));
@@ -53,12 +53,12 @@ class ReviewController extends Controller
 
         $review = $request->user()->reviews()->create($validated);
 
-        return new ReviewResource($review->load(['user', 'recipe']));
+        return new ReviewResource($review->load('user'));
     }
 
     public function show(Review $review)
     {
-        $review->load(['user', 'recipe']);
+        $review->load('user');
         return new ReviewResource($review);
     }
 
@@ -74,7 +74,7 @@ class ReviewController extends Controller
 
         $review->update($validated);
 
-        return new ReviewResource($review->load(['user', 'recipe']));
+        return new ReviewResource($review->load('user'));
     }
 
     public function destroy(Review $review)

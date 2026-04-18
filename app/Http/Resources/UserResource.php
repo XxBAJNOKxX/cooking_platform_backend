@@ -4,17 +4,41 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Http\Resources\MissingValue;
 
 class UserResource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @return array<string, mixed>
-     */
+    protected bool $slim = false;
+    protected ?bool $forceSelf = null;
+
+    public static function slim($resource): self
+    {
+        $i = new self($resource);
+        $i->slim = true;
+        return $i;
+    }
+
+    public static function self($resource): self
+    {
+        $i = new self($resource);
+        $i->forceSelf = true;
+        return $i;
+    }
+
     public function toArray(Request $request): array
     {
-        $isSelf = $request->user()?->id === $this->id;
+        if ($this->resource instanceof MissingValue) {
+            return [];
+        }
+
+        if ($this->slim) {
+            return [
+                'id' => $this->id,
+                'username' => $this->username,
+            ];
+        }
+
+        $isSelf = $this->forceSelf ?? ($request->user()?->id === $this->id);
 
         return [
             'id' => $this->id,

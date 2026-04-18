@@ -13,10 +13,12 @@ class MealPlan extends Model
         'recipe_id',
         'planned_date',
         'meal_type',
+        'servings',
     ];
 
     protected $casts = [
         'planned_date' => 'date',
+        'servings'     => 'integer',
     ];
 
     public function user()

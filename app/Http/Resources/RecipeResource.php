@@ -4,30 +4,66 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Http\Resources\MissingValue;
 
 class RecipeResource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @return array<string, mixed>
-     */
+    protected string $mode = 'default';
+
+    public static function detailed($resource): self
+    {
+        $i = new self($resource);
+        $i->mode = 'detailed';
+        return $i;
+    }
+
+    public static function summary($resource): self
+    {
+        $i = new self($resource);
+        $i->mode = 'summary';
+        return $i;
+    }
+
     public function toArray(Request $request): array
     {
-        return [
-            'id' => $this->id,
-            'title' => $this->title,
+        if ($this->resource instanceof MissingValue) {
+            return [];
+        }
+
+        if ($this->mode === 'summary') {
+            return [
+                'id'        => $this->id,
+                'title'     => $this->title,
+                'servings'  => $this->servings,
+                'image_url' => $this->image_url,
+            ];
+        }
+
+        $data = [
+            'id'          => $this->id,
+            'title'       => $this->title,
             'description' => $this->description,
-            'steps' => $this->steps,
-            'prep_time' => $this->prep_time,
-            'servings'  => $this->servings,
-            'difficulty' => $this->difficulty,
-            'image_url' => $this->image_url,
-            'author' => new UserResource($this->whenLoaded('user')),
-            'categories' => CategoryResource::collection($this->whenLoaded('categories')),
-            'ingredients' => IngredientResource::collection($this->whenLoaded('ingredients')),
-            'reviews' => ReviewResource::collection($this->whenLoaded('reviews')),
-            'created_at' => $this->created_at?->format('Y-m-d H:i:s'),
+            'prep_time'   => $this->prep_time,
+            'difficulty'  => $this->difficulty,
+            'image_url'   => $this->image_url,
+            'author'      => UserResource::slim($this->whenLoaded('user')),
+            'categories'  => CategoryResource::collection($this->whenLoaded('categories')),
+            'created_at'  => $this->created_at?->format('Y-m-d H:i:s'),
         ];
+
+        if ($this->mode === 'detailed') {
+            $data['steps']       = $this->steps;
+            $data['servings']    = $this->servings;
+            $data['ingredients'] = IngredientResource::collection($this->whenLoaded('ingredients'));
+            $data['reviews']     = ReviewResource::collection($this->whenLoaded('reviews'));
+
+            if ($this->relationLoaded('reviews')) {
+                $count = $this->reviews->count();
+                $data['review_count']   = $count;
+                $data['average_rating'] = $count > 0 ? round($this->reviews->avg('rating'), 1) : null;
+            }
+        }
+
+        return $data;
     }
 }

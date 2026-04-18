@@ -57,13 +57,13 @@ class KitchenToolController extends Controller
 
         $kitchenTool = $request->user()->kitchenTools()->create($validated);
 
-        return new KitchenToolResource($kitchenTool->load('user'));
+        return KitchenToolResource::detailed($kitchenTool->load('user'));
     }
 
     public function show(KitchenTool $kitchenTool)
     {
         $kitchenTool->load('user');
-        return new KitchenToolResource($kitchenTool);
+        return KitchenToolResource::detailed($kitchenTool);
     }
 
     public function update(Request $request, KitchenTool $kitchenTool)
@@ -74,7 +74,7 @@ class KitchenToolController extends Controller
 
         $kitchenTool->update($validated);
 
-        return new KitchenToolResource($kitchenTool->load('user'));
+        return KitchenToolResource::detailed($kitchenTool->load('user'));
     }
 
     public function destroy(KitchenTool $kitchenTool)
@@ -150,7 +150,24 @@ class KitchenToolController extends Controller
             return new MessageResource($message->load(['sender', 'receiver', 'tool']));
         }
 
-        return new KitchenToolResource($kitchenTool->load('user'));
+        return KitchenToolResource::detailed($kitchenTool->load('user'));
+    }
+
+    /**
+     * Owner flips the is_available flag without creating a conversation —
+     * used when pausing or re-opening a listing outside of a rental flow.
+     */
+    public function toggleAvailability(Request $request, KitchenTool $kitchenTool)
+    {
+        $this->authorize('update', $kitchenTool);
+
+        $validated = $request->validate([
+            'is_available' => ['required', 'boolean'],
+        ]);
+
+        $kitchenTool->update(['is_available' => $validated['is_available']]);
+
+        return KitchenToolResource::detailed($kitchenTool->load('user'));
     }
 
     private function validateToolInput(Request $request, bool $partial = false): array

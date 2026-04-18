@@ -13,7 +13,7 @@ class RecipeController extends Controller
 
     public function index(Request $request)
     {
-        $query = Recipe::with(['user', 'categories', 'ingredients']);
+        $query = Recipe::with(['user', 'categories']);
 
         if ($request->filled('search')) {
             $search = $request->input('search');
@@ -99,13 +99,13 @@ class RecipeController extends Controller
             $recipe->ingredients()->attach($ingredientData);
         }
 
-        return new RecipeResource($recipe->load(['categories', 'ingredients']));
+        return RecipeResource::detailed($recipe->load(['user', 'categories', 'ingredients']));
     }
 
     public function show(Recipe $recipe)
     {
         $recipe->load(['user', 'categories', 'ingredients', 'reviews.user']);
-        return new RecipeResource($recipe);
+        return RecipeResource::detailed($recipe);
     }
 
     public function update(Request $request, Recipe $recipe)
@@ -145,7 +145,7 @@ class RecipeController extends Controller
             $recipe->ingredients()->sync($ingredientData);
         }
 
-        return new RecipeResource($recipe->load(['categories', 'ingredients']));
+        return RecipeResource::detailed($recipe->load(['user', 'categories', 'ingredients']));
     }
 
     public function destroy(Recipe $recipe)
