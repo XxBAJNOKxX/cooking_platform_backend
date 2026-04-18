@@ -37,7 +37,7 @@ class KitchenToolResource extends JsonResource
             // Coordinates — exact for owner, jittered for everyone else
             'latitude'         => $lat,
             'longitude'        => $lng,
-            'location_radius_m' => $isOwner ? 0 : 700,
+            'location_radius_m' => $isOwner ? 0 : 1000,
 
             'owner'            => new UserResource($this->whenLoaded('user')),
             'created_at'       => $this->created_at?->format('Y-m-d H:i:s'),
@@ -64,12 +64,19 @@ class KitchenToolResource extends JsonResource
             return [$lat, $lng];
         }
 
-        // Deterministic jitter seeded from the tool id — ~±600m at HU latitudes.
-        $seed = (int) $this->id * 7919;
-        mt_srand($seed);
-        $jLat = (mt_rand() / mt_getrandmax() - 0.5) * 0.012;
-        $jLng = (mt_rand() / mt_getrandmax() - 0.5) * 0.018;
-        mt_srand();
+        // Deterministic jitter from a hash of the tool id — stable per tool,
+        // does not touch the global RNG state.
+        $hash = hash('sha256', 'kitchen-tool:' . $this->id);
+        $r1 = hexdec(substr($hash, 0, 8)) / 0xffffffff;
+        $r2 = hexdec(substr($hash, 8, 8)) / 0xffffffff;
+
+        // Uniform sample inside a circle of radius ~900m (stays within the
+        // advertised location_radius_m so owners aren't disclosed too tightly).
+        $radiusDegLat = sqrt($r1) * (900 / 111000);
+        $angle        = $r2 * 2 * M_PI;
+        $latCos       = max(cos(deg2rad($lat)), 0.01);
+        $jLat = $radiusDegLat * cos($angle);
+        $jLng = ($radiusDegLat * sin($angle)) / $latCos;
 
         return [
             round($lat + $jLat, 6),

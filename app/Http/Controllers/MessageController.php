@@ -11,6 +11,15 @@ class MessageController extends Controller
 {
     use AuthorizesRequests;
 
+    public function unreadCount(Request $request)
+    {
+        $count = Message::where('receiver_id', $request->user()->id)
+            ->where('is_read', false)
+            ->count();
+
+        return response()->json(['count' => $count]);
+    }
+
     public function index(Request $request)
     {
         $userId = $request->user()->id;
@@ -42,7 +51,7 @@ class MessageController extends Controller
         $this->authorize('create', Message::class);
 
         $validated = $request->validate([
-            'receiver_id' => ['required', 'exists:users,id', 'different:sender_id'],
+            'receiver_id' => ['required', 'exists:users,id', 'different:' . $request->user()->id],
             'content'     => ['required', 'string', 'max:1000'],
             'tool_id'     => ['nullable', 'exists:kitchen_tools,id'],
         ]);

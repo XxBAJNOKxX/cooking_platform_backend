@@ -34,8 +34,20 @@ class MealPlanController extends Controller
         $validated = $request->validate([
             'recipe_id' => ['required', 'exists:recipes,id'],
             'planned_date' => ['required', 'date'],
-            'meal_type' => ['required', 'string', 'max:255'],
+            'meal_type' => ['required', 'string', 'in:Reggeli,Tízórai,Ebéd,Uzsonna,Vacsora'],
         ]);
+
+        $exists = $request->user()->mealPlans()
+            ->where('planned_date', $validated['planned_date'])
+            ->where('meal_type', $validated['meal_type'])
+            ->exists();
+
+        if ($exists) {
+            return response()->json([
+                'message' => 'Ezen a napon ehhez az étkezéshez már van tervezett recept.',
+                'errors' => ['meal_type' => ['Ezen a napon ehhez az étkezéshez már van tervezett recept.']],
+            ], 422);
+        }
 
         $mealPlan = $request->user()->mealPlans()->create($validated);
 
@@ -57,7 +69,7 @@ class MealPlanController extends Controller
         $validated = $request->validate([
             'recipe_id' => ['sometimes', 'required', 'exists:recipes,id'],
             'planned_date' => ['sometimes', 'required', 'date'],
-            'meal_type' => ['sometimes', 'required', 'string', 'max:255'],
+            'meal_type' => ['sometimes', 'required', 'string', 'in:Reggeli,Tízórai,Ebéd,Uzsonna,Vacsora'],
         ]);
 
         $mealPlan->update($validated);

@@ -39,7 +39,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/profile', [ProfileController::class, 'getProfileDetails']);
     Route::put('/profile', [ProfileController::class, 'updateProfileDetails']);
 
-    Route::post('/upload', [MediaController::class, 'uploadMediaFile']);
+    Route::post('/upload', [MediaController::class, 'uploadMediaFile'])->middleware('throttle:30,1');
 
     Route::post('recipes', [RecipeController::class, 'store']);
     Route::put('recipes/{recipe}', [RecipeController::class, 'update']);
@@ -62,6 +62,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('meal-plans/{meal_plan}', [MealPlanController::class, 'destroy']);
 
     // Route::apiResource('messages', MessageController::class);
+    Route::get('messages/unread-count', [MessageController::class, 'unreadCount']);
     Route::get('messages', [MessageController::class, 'index']);
     Route::post('messages', [MessageController::class, 'store']);
     Route::get('messages/{message}', [MessageController::class, 'show']);

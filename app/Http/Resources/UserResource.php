@@ -14,11 +14,13 @@ class UserResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $isSelf = $request->user()?->id === $this->id;
+
         return [
             'id' => $this->id,
             'username' => $this->username,
-            'email' => $this->email,
-            'phone' => $this->phone,
+            'email' => $isSelf ? $this->email : null,
+            'phone' => $isSelf ? $this->phone : null,
             'bio' => $this->bio,
             'avatar_url' => $this->avatar_url,
             'joined_at' => $this->created_at?->format('Y-m-d'),

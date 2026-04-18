@@ -95,6 +95,12 @@ class KitchenToolController extends Controller
     {
         $this->authorize('update', $kitchenTool);
 
+        if (!$kitchenTool->is_available) {
+            return response()->json([
+                'message' => 'Ez az eszköz már ki van adva.',
+            ], 422);
+        }
+
         $validated = $request->validate([
             'receiver_id' => ['required', 'exists:users,id', 'different:' . $request->user()->id],
         ]);
@@ -119,6 +125,12 @@ class KitchenToolController extends Controller
     public function markAsAvailable(Request $request, KitchenTool $kitchenTool)
     {
         $this->authorize('update', $kitchenTool);
+
+        if ($kitchenTool->is_available) {
+            return response()->json([
+                'message' => 'Ez az eszköz már elérhető.',
+            ], 422);
+        }
 
         $validated = $request->validate([
             'receiver_id' => ['nullable', 'exists:users,id', 'different:' . $request->user()->id],

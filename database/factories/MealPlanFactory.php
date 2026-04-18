@@ -23,7 +23,7 @@ class MealPlanFactory extends Factory
             'user_id' => User::factory(),
             'recipe_id' => Recipe::factory(),
             'planned_date' => fake()->dateTimeBetween('-1 week', '+2 weeks')->format('Y-m-d'),
-            'meal_type' => fake()->randomElement(['reggeli', 'ebéd', 'vacsora', 'nasi']),
+            'meal_type' => fake()->randomElement(['Reggeli', 'Tízórai', 'Ebéd', 'Uzsonna', 'Vacsora']),
         ];
     }
 }

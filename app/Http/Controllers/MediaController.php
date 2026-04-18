@@ -14,7 +14,7 @@ class MediaController extends Controller
             'folder' => ['nullable', 'string', 'in:avatars,recipes,reviews,tools']
         ]);
 
-        $folder = $request->input('folder', 'uploads');
+        $folder = $request->input('folder', 'recipes');
         $path = $request->file('file')->store($folder, 'public');
 
         return response()->json([

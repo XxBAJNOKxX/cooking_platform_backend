@@ -17,7 +17,7 @@ class ProfileController extends Controller
         $validated = $request->validate([
             'username' => ['sometimes', 'required', 'string', 'max:255', 'unique:users,username,' . $request->user()->id],
             'phone' => ['nullable', 'string', 'max:20'],
-            'bio' => ['nullable', 'string'],
+            'bio' => ['nullable', 'string', 'max:1000'],
             'avatar_url' => ['nullable', 'url', 'max:255'],
         ]);
 

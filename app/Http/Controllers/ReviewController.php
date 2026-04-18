@@ -21,7 +21,8 @@ class ReviewController extends Controller
             $query->where('recipe_id', $request->input('recipe_id'));
         }
 
-        $reviews = $query->paginate(15);
+        $perPage = min($request->integer('per_page', 15), 100);
+        $reviews = $query->orderByDesc('created_at')->paginate($perPage);
 
         return ReviewResource::collection($reviews);
     }
@@ -30,13 +31,6 @@ class ReviewController extends Controller
     {
         $this->authorize('create', Review::class);
 
-        $recipe = Recipe::findOrFail($request->input('recipe_id'));
-        if ($recipe->user_id === $request->user()->id) {
-            return response()->json([
-                'message' => 'Nem értékelheted a saját receptedet.',
-            ], 403);
-        }
-
         $validated = $request->validate([
             'recipe_id' => [
                 'required',
@@ -44,11 +38,18 @@ class ReviewController extends Controller
                 Rule::unique('reviews')->where(fn($q) => $q->where('user_id', $request->user()->id)),
             ],
             'rating' => ['required', 'integer', 'min:1', 'max:5'],
-            'comment' => ['nullable', 'string'],
+            'comment' => ['nullable', 'string', 'max:2000'],
             'photo_url' => ['nullable', 'url', 'max:255'],
         ], [
             'recipe_id.unique' => 'Ezt a receptet már értékelted.',
         ]);
+
+        $recipe = Recipe::findOrFail($validated['recipe_id']);
+        if ($recipe->user_id === $request->user()->id) {
+            return response()->json([
+                'message' => 'Nem értékelheted a saját receptedet.',
+            ], 403);
+        }
 
         $review = $request->user()->reviews()->create($validated);
 
@@ -67,7 +68,7 @@ class ReviewController extends Controller
 
         $validated = $request->validate([
             'rating' => ['sometimes', 'required', 'integer', 'min:1', 'max:5'],
-            'comment' => ['nullable', 'string'],
+            'comment' => ['nullable', 'string', 'max:2000'],
             'photo_url' => ['nullable', 'url', 'max:255'],
         ]);
 

@@ -37,14 +37,17 @@ class RecipeController extends Controller
 
         if ($request->filled('difficulty')) {
             $difficulty = $request->input('difficulty');
-            $query->where('difficulty', $difficulty);
+            if (\in_array($difficulty, ['Könnyű', 'Közepes', 'Nehéz'], true)) {
+                $query->where('difficulty', $difficulty);
+            }
         }
 
         if ($request->filled('user_id')) {
             $query->where('user_id', $request->input('user_id'));
         }
 
-        $recipes = $query->paginate(15);
+        $perPage = min($request->integer('per_page', 15), 100);
+        $recipes = $query->orderByDesc('created_at')->paginate($perPage);
 
         $recipes->appends($request->query());
 
@@ -57,15 +60,15 @@ class RecipeController extends Controller
 
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
-            'description' => ['required', 'string'],
-            'steps' => ['required', 'string'],
-            'prep_time' => ['required', 'integer', 'min:1'],
+            'description' => ['required', 'string', 'max:5000'],
+            'steps' => ['required', 'string', 'max:20000'],
+            'prep_time' => ['required', 'integer', 'min:1', 'max:100000'],
             'servings'  => ['nullable', 'integer', 'min:1', 'max:100'],
             'difficulty' => ['required', 'string', 'in:Könnyű,Közepes,Nehéz'],
             'image_url' => ['nullable', 'url', 'max:1024'],
-            'category_ids' => ['nullable', 'array'],
+            'category_ids' => ['nullable', 'array', 'max:20'],
             'category_ids.*' => 'exists:categories,id',
-            'ingredients' => ['nullable', 'array'],
+            'ingredients' => ['nullable', 'array', 'max:50'],
             'ingredients.*.id' => ['required_with:ingredients', 'exists:ingredients,id'],
             'ingredients.*.quantity' => ['required_with:ingredients', 'numeric', 'min:0.1'],
             'ingredients.*.unit' => ['required_with:ingredients', 'string', 'max:50'],
@@ -111,21 +114,21 @@ class RecipeController extends Controller
 
         $validated = $request->validate([
             'title' => ['sometimes', 'required', 'string', 'max:255'],
-            'description' => ['sometimes', 'required', 'string'],
-            'steps' => ['sometimes', 'required', 'string'],
-            'prep_time' => ['sometimes', 'required', 'integer', 'min:1'],
+            'description' => ['sometimes', 'required', 'string', 'max:5000'],
+            'steps' => ['sometimes', 'required', 'string', 'max:20000'],
+            'prep_time' => ['sometimes', 'required', 'integer', 'min:1', 'max:100000'],
             'servings'  => ['nullable', 'integer', 'min:1', 'max:100'],
             'difficulty' => ['sometimes', 'required', 'string', 'in:Könnyű,Közepes,Nehéz'],
             'image_url' => ['nullable', 'url', 'max:1024'],
-            'category_ids' => ['nullable', 'array'],
+            'category_ids' => ['nullable', 'array', 'max:20'],
             'category_ids.*' => 'exists:categories,id',
-            'ingredients' => ['nullable', 'array'],
+            'ingredients' => ['nullable', 'array', 'max:50'],
             'ingredients.*.id' => ['required_with:ingredients', 'exists:ingredients,id'],
             'ingredients.*.quantity' => ['required_with:ingredients', 'numeric', 'min:0.1'],
             'ingredients.*.unit' => ['required_with:ingredients', 'string', 'max:50'],
         ]);
 
-        $recipe->update($validated);
+        $recipe->update(collect($validated)->except(['category_ids', 'ingredients'])->toArray());
 
         if (isset($validated['category_ids'])) {
             $recipe->categories()->sync($validated['category_ids']);

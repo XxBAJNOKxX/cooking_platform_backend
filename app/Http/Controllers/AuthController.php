@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Http\Resources\UserResource;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
@@ -20,7 +21,7 @@ class AuthController extends Controller
 
         $user = User::create([
             'username' => $validated['username'],
-            'email' => $validated['email'],
+            'email' => mb_strtolower($validated['email'], 'UTF-8'),
             'password' => Hash::make($validated['password']),
         ]);
 
@@ -41,12 +42,29 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
-        $user = User::where('email', $request->email)->first();
+        $email = mb_strtolower((string) $request->email, 'UTF-8');
+        $throttleKey = 'login:' . sha1($email . '|' . $request->ip());
+
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+            throw ValidationException::withMessages([
+                'email' => ["Túl sok sikertelen próbálkozás. Próbáld újra {$seconds} másodperc múlva."],
+            ])->status(429);
+        }
+
+        $user = User::where('email', $email)->first();
 
         if (!$user || !Hash::check($request->password, $user->password)) {
+            RateLimiter::hit($throttleKey, 60);
             throw ValidationException::withMessages([
                 'email' => ['Az e-mail cím vagy a jelszó helytelen.'],
             ]);
+        }
+
+        RateLimiter::clear($throttleKey);
+
+        if (Hash::needsRehash($user->password)) {
+            $user->forceFill(['password' => Hash::make($request->password)])->save();
         }
 
         $token = $user->createToken('auth_token')->plainTextToken;
