@@ -19,10 +19,19 @@ return new class extends Migration
             $table->string('image_url')->nullable();
             $table->decimal('price_per_day', 10, 2)->nullable();
             $table->string('address')->nullable();
+            $table->string('country')->nullable();
+            $table->string('county')->nullable();
+            $table->string('city')->nullable();
+            $table->string('postal_code', 20)->nullable();
+            $table->string('street')->nullable();
+            $table->string('house_number', 30)->nullable();
             $table->decimal('latitude', 10, 8)->nullable();
             $table->decimal('longitude', 11, 8)->nullable();
             $table->boolean('is_available')->default(true);
             $table->timestamps();
+            
+            $table->index(['city']);
+            $table->index(['is_available']);
         });
     }
 

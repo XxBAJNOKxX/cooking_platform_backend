@@ -23,6 +23,12 @@ class IngredientResource extends JsonResource
             'unit' => $this->whenPivotLoaded('ingredient_recipe', function () {
                 return $this->pivot->unit;
             }),
+            'group' => $this->whenPivotLoaded('ingredient_recipe', function () {
+                return $this->pivot->group_name;
+            }),
+            'position' => $this->whenPivotLoaded('ingredient_recipe', function () {
+                return (int) $this->pivot->position;
+            }),
         ];
     }
 }

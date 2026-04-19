@@ -15,8 +15,10 @@ return new class extends Migration
             $table->id();
             $table->foreignId('recipe_id')->constrained()->cascadeOnDelete();
             $table->foreignId('ingredient_id')->constrained()->cascadeOnDelete();
-            $table->decimal('quantity', 8, 2);
-            $table->string('unit');
+            $table->decimal('quantity', 8, 2)->nullable();
+            $table->string('unit')->nullable();
+            $table->string('group_name', 80)->nullable();
+            $table->unsignedInteger('position')->default(0);
             $table->timestamps();
         });
     }

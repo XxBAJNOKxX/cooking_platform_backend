@@ -39,6 +39,8 @@ class RecipeResource extends JsonResource
             ];
         }
 
+        $viewer = auth('sanctum')->user();
+
         $data = [
             'id'          => $this->id,
             'title'       => $this->title,
@@ -49,6 +51,9 @@ class RecipeResource extends JsonResource
             'author'      => UserResource::slim($this->whenLoaded('user')),
             'categories'  => CategoryResource::collection($this->whenLoaded('categories')),
             'created_at'  => $this->created_at?->format('Y-m-d H:i:s'),
+            'is_favorited' => $viewer
+                ? (bool) ($this->resource->getAttributes()['is_favorited'] ?? $this->favoritedBy()->where('user_id', $viewer->id)->exists())
+                : false,
         ];
 
         if ($this->mode === 'detailed') {

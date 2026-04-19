@@ -14,6 +14,8 @@ use App\Http\Controllers\MediaController;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\IngredientController;
+use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\UserController;
 use App\Http\Resources\UserResource;
 
 Route::get('categories', [CategoryController::class, 'index']);
@@ -32,6 +34,10 @@ Route::get('recipes/{recipe}', [RecipeController::class, 'show']);
 Route::get('kitchen-tools', [KitchenToolController::class, 'index']);
 Route::get('kitchen-tools/{kitchen_tool}', [KitchenToolController::class, 'show']);
 
+Route::get('users/{user}', [UserController::class, 'show']);
+Route::get('users/{user}/recipes', [UserController::class, 'recipes']);
+Route::get('users/{user}/kitchen-tools', [UserController::class, 'kitchenTools']);
+
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', fn(Request $request) => new UserResource($request->user()));
@@ -46,7 +52,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('recipes/{recipe}', [RecipeController::class, 'destroy']);
 
     Route::get('ingredients', [IngredientController::class, 'index']);
-    Route::post('ingredients', [IngredientController::class, 'store']);
+    Route::post('ingredients', [IngredientController::class, 'store'])->middleware('throttle:20,1');
 
     Route::post('kitchen-tools', [KitchenToolController::class, 'store']);
     Route::put('kitchen-tools/{kitchen_tool}', [KitchenToolController::class, 'update']);
@@ -80,4 +86,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('reviews/{review}', [ReviewController::class, 'destroy']);
 
     Route::get('shopping-list', [ShoppingListController::class, 'generateShoppingList']);
+
+    Route::get('favorites', [FavoriteController::class, 'index']);
+    Route::post('favorites/{recipe}/toggle', [FavoriteController::class, 'toggle']);
 });

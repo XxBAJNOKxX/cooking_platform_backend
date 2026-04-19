@@ -23,10 +23,12 @@ class IngredientController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
+            'name' => ['required', 'string', 'min:2', 'max:60', 'regex:/^[\p{L}\p{N}\s\-\'\(\)\.\,\/]+$/u'],
+        ], [
+            'name.regex' => 'A hozzávaló neve csak betűket, számokat és alapvető írásjeleket tartalmazhat.',
         ]);
 
-        $normalizedName = mb_strtolower(trim($validated['name']), 'UTF-8');
+        $normalizedName = mb_strtolower(preg_replace('/\s+/u', ' ', trim($validated['name'])), 'UTF-8');
         $ingredient = Ingredient::firstOrCreate(['name' => $normalizedName]);
 
         return response()->json([

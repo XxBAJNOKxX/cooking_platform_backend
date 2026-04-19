@@ -17,7 +17,10 @@ return new class extends Migration
             $table->foreignId('recipe_id')->constrained()->cascadeOnDelete();
             $table->date('planned_date');
             $table->string('meal_type');
+            $table->unsignedTinyInteger('servings')->nullable()->default(1);
             $table->timestamps();
+            
+            $table->index(['user_id', 'planned_date']);
         });
     }
 

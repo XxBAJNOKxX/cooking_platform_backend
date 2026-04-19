@@ -80,4 +80,16 @@ class User extends Authenticatable
     {
         return $this->hasMany(Message::class, 'receiver_id');
     }
+
+    public function favorites()
+    {
+        return $this->hasMany(Favorite::class);
+    }
+
+    public function favoriteRecipes()
+    {
+        return $this->belongsToMany(Recipe::class, 'favorites')
+            ->withTimestamps()
+            ->orderByPivot('created_at', 'desc');
+    }
 }

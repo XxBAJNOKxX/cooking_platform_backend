@@ -23,6 +23,17 @@ class ScrapeStreetKitchen extends Command
     protected $description = 'Scrapes a recipe from Street Kitchen and saves it to a JSON file';
 
     /**
+     * Categories to exclude from scraping.
+     */
+    private const CATEGORY_BLACKLIST = [
+        'friss',
+        'kids',
+        'videó',
+        'videók',
+        'video',
+    ];
+
+    /**
      * Execute the console command.
      */
     public function handle()
@@ -182,57 +193,112 @@ class ScrapeStreetKitchen extends Command
         return '';
     }
 
+    /**
+     * Extract ingredients with group support.
+     *
+     * Returns an array of groups. Each group has a 'group' name (nullable)
+     * and an 'items' array of ingredients.
+     *
+     * Structure:
+     * [
+     *   { "group": "A csirkéhez", "items": [ { "name": "csirkemell", "quantity": "600", "unit": "g" }, ... ] },
+     *   { "group": null, "items": [ ... ] }  // single-group recipe
+     * ]
+     */
     private function extractIngredients(\DOMXPath $xpath)
     {
+        $groups = [];
+
+        // Find the ingredient grid container
+        $grid = $xpath->query('//div[contains(@class, "grid grid-cols-1 gap-2 pb-5")]');
+        if ($grid->length === 0) return [];
+
+        $container = $grid->item(0);
+
+        // Find all h5 group headers inside the grid
+        $h5s = $xpath->query('.//h5', $container);
+
+        if ($h5s->length === 0) {
+            // No group headers at all — flat list, extract all checkboxes
+            $items = $this->extractIngredientsFromContainer($xpath, $container);
+            if (!empty($items)) {
+                $groups[] = ['group' => null, 'items' => $items];
+            }
+        } else {
+            // Each h5's parent div contains the group header + its ingredient checkboxes
+            foreach ($h5s as $h5) {
+                $groupName = trim($h5->nodeValue);
+                $groupDiv = $h5->parentNode;
+
+                $items = $this->extractIngredientsFromContainer($xpath, $groupDiv);
+
+                // Only add non-empty groups; use null for unnamed groups
+                $groups[] = [
+                    'group' => !empty($groupName) ? $groupName : null,
+                    'items' => $items,
+                ];
+            }
+        }
+
+        return $groups;
+    }
+
+    /**
+     * Extract individual ingredient items from a DOM container using checkboxes.
+     */
+    private function extractIngredientsFromContainer(\DOMXPath $xpath, \DOMNode $container)
+    {
         $ingredients = [];
-        // Only target rows that have an actual checkbox
-        $checkboxes = $xpath->query('//input[@type="checkbox"]');
+        $checkboxes = $xpath->query('.//input[@type="checkbox"]', $container);
 
         foreach ($checkboxes as $checkbox) {
-            // Find the closest ancestor div that contains both qty and name
-            // Looking at the structure: div (outer) -> input + div (inner with qty and name)
-            $innerContainer = $xpath->query('..//div[contains(@class, "flex") or contains(@class, "gap-2")]', $checkbox);
+            $row = $checkbox->parentNode;
+            if (!$row) continue;
 
-            if ($innerContainer->length > 0) {
-                $container = $innerContainer->item(0);
+            // Find the inner flex container with qty + name
+            $innerContainer = $xpath->query('.//div[contains(@class, "flex") and contains(@class, "gap")]', $row);
+            if ($innerContainer->length === 0) {
+                $innerContainer = $xpath->query('.//div[contains(@class, "items-center")]', $row);
+            }
 
-                $nameNode = $xpath->query('.//div[contains(@class, "font-bold")]', $container);
-                $qtyUnitDiv = $xpath->query('./div[1]', $container);
+            $target = $innerContainer->length > 0 ? $innerContainer->item(0) : $row;
 
-                if ($nameNode->length > 0) {
-                    $rawName = $this->cleanText($nameNode->item(0)->nodeValue);
-                    if (empty($rawName) || strlen($rawName) > 60) continue;
+            $nameNode = $xpath->query('.//div[contains(@class, "font-bold")]', $target);
+            if ($nameNode->length === 0) continue;
 
-                    $rawQtyUnit = '';
-                    if ($qtyUnitDiv->length > 0 && $qtyUnitDiv->item(0) !== $nameNode->item(0)) {
-                        $rawQtyUnit = $qtyUnitDiv->item(0)->nodeValue;
-                        $rawQtyUnit = preg_replace('/<!--.*?-->/', ' ', $rawQtyUnit);
-                        $rawQtyUnit = trim(preg_replace('/\s+/', ' ', $rawQtyUnit));
-                    }
+            $rawName = $this->cleanText($nameNode->item(0)->nodeValue);
+            if (empty($rawName) || strlen($rawName) > 80) continue;
 
-                    $qty = '';
-                    $unit = '';
+            // Qty/Unit from the first child div (before the name div)
+            $qtyUnitDiv = $xpath->query('./div[1]', $target);
+            $rawQtyUnit = '';
+            if ($qtyUnitDiv->length > 0 && $qtyUnitDiv->item(0) !== $nameNode->item(0)) {
+                $rawQtyUnit = $qtyUnitDiv->item(0)->nodeValue;
+                $rawQtyUnit = preg_replace('/<!--.*?-->/', ' ', $rawQtyUnit);
+                $rawQtyUnit = trim(preg_replace('/\s+/', ' ', $rawQtyUnit));
+            }
 
-                    if (empty($rawQtyUnit)) {
-                        if (preg_match('/só|bors/ui', $rawName)) {
-                            $unit = 'ízlés szerint';
-                        }
-                    } elseif (preg_match('/^([\d\.,\/]+)\s*(.*)$/u', $rawQtyUnit, $matches)) {
-                        $qty = $matches[1];
-                        $unit = trim($matches[2]);
-                    } else {
-                        $unit = $rawQtyUnit;
-                    }
+            $qty = '';
+            $unit = '';
 
-                    $key = strtolower($rawName);
-                    if (!isset($ingredients[$key])) {
-                        $ingredients[$key] = [
-                            'name'     => $rawName,
-                            'quantity' => $qty,
-                            'unit'     => $unit,
-                        ];
-                    }
+            if (empty($rawQtyUnit)) {
+                if (preg_match('/\bsó\b|\bbors\b/ui', $rawName)) {
+                    $unit = 'ízlés szerint';
                 }
+            } elseif (preg_match('/^([\d\.,\/]+)\s*(.*)$/u', $rawQtyUnit, $matches)) {
+                $qty = $matches[1];
+                $unit = trim($matches[2]);
+            } else {
+                $unit = $rawQtyUnit;
+            }
+
+            $key = strtolower($rawName);
+            if (!isset($ingredients[$key])) {
+                $ingredients[$key] = [
+                    'name'     => $rawName,
+                    'quantity' => $qty,
+                    'unit'     => $unit,
+                ];
             }
         }
 
@@ -266,11 +332,14 @@ class ScrapeStreetKitchen extends Command
         $nodes = $xpath->query('//div[contains(@class, "article-tags")]//a | //div[contains(@class, "swiper-slide")]//a');
         foreach ($nodes as $node) {
             $text = $this->cleanText($node->nodeValue);
-            if (!empty($text)) {
-                // Csak az első betűt nagyítsuk, a többit ne bántsuk
-                $text = mb_strtoupper(mb_substr($text, 0, 1)) . mb_substr($text, 1);
-                $categories[] = $text;
-            }
+            if (empty($text)) continue;
+
+            // Apply blacklist filter
+            if (in_array(mb_strtolower($text, 'UTF-8'), self::CATEGORY_BLACKLIST)) continue;
+
+            // Capitalize first letter
+            $text = mb_strtoupper(mb_substr($text, 0, 1)) . mb_substr($text, 1);
+            $categories[] = $text;
         }
         return array_values(array_unique($categories));
     }

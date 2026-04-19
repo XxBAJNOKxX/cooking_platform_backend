@@ -18,8 +18,14 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->text('steps')->nullable();
             $table->integer('prep_time')->nullable()->comment('Elkészítési idő percekben');
+            $table->unsignedTinyInteger('servings')->nullable();
             $table->string('difficulty')->nullable();
+            $table->string('image_url')->nullable();
             $table->timestamps();
+            
+            $table->index('difficulty');
+            $table->index('prep_time');
+            $table->index(['user_id', 'created_at'], 'recipes_user_created_idx');
         });
     }
 

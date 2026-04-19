@@ -38,11 +38,13 @@ class Recipe extends Model
     public function ingredients()
     {
         return $this->belongsToMany(Ingredient::class)
-            ->withPivot('quantity', 'unit')
+            ->withPivot('quantity', 'unit', 'group_name', 'position')
             ->withCasts([
                 'quantity' => 'decimal:2',
+                'position' => 'integer',
             ])
-            ->withTimestamps();
+            ->withTimestamps()
+            ->orderByPivot('position');
     }
 
     public function reviews()
@@ -53,5 +55,10 @@ class Recipe extends Model
     public function mealPlans()
     {
         return $this->hasMany(MealPlan::class);
+    }
+
+    public function favoritedBy()
+    {
+        return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
     }
 }

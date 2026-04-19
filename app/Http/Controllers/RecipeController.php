@@ -15,6 +15,16 @@ class RecipeController extends Controller
     {
         $query = Recipe::with(['user', 'categories']);
 
+        $viewer = auth('sanctum')->user();
+
+        if ($viewer) {
+            $query->withExists(['favoritedBy as is_favorited' => fn ($q) => $q->where('user_id', $viewer->id)]);
+        }
+
+        if ($request->boolean('favorites_only') && $viewer) {
+            $query->whereHas('favoritedBy', fn ($q) => $q->where('user_id', $viewer->id));
+        }
+
         if ($request->filled('search')) {
             $search = $request->input('search');
             $query->where(function ($q) use ($search) {
@@ -70,8 +80,9 @@ class RecipeController extends Controller
             'category_ids.*' => 'exists:categories,id',
             'ingredients' => ['nullable', 'array', 'max:50'],
             'ingredients.*.id' => ['required_with:ingredients', 'exists:ingredients,id'],
-            'ingredients.*.quantity' => ['required_with:ingredients', 'numeric', 'min:0.1'],
-            'ingredients.*.unit' => ['required_with:ingredients', 'string', 'max:50'],
+            'ingredients.*.quantity' => ['nullable', 'numeric', 'min:0.01'],
+            'ingredients.*.unit' => ['required_with:ingredients', 'string', 'min:1', 'max:50'],
+            'ingredients.*.group' => ['nullable', 'string', 'max:80'],
         ]);
 
         $recipe = $request->user()->recipes()->create([
@@ -89,22 +100,20 @@ class RecipeController extends Controller
         }
 
         if (!empty($validated['ingredients'])) {
-            $ingredientData = [];
-            foreach ($validated['ingredients'] as $ingredient) {
-                $ingredientData[$ingredient['id']] = [
-                    'quantity' => $ingredient['quantity'],
-                    'unit' => $ingredient['unit'],
-                ];
-            }
-            $recipe->ingredients()->attach($ingredientData);
+            $recipe->ingredients()->attach($this->pivotDataFromIngredients($validated['ingredients']));
         }
 
         return RecipeResource::detailed($recipe->load(['user', 'categories', 'ingredients']));
     }
 
-    public function show(Recipe $recipe)
+    public function show(Request $request, Recipe $recipe)
     {
         $recipe->load(['user', 'categories', 'ingredients', 'reviews.user']);
+
+        if ($viewer = $request->user()) {
+            $recipe->loadExists(['favoritedBy as is_favorited' => fn ($q) => $q->where('user_id', $viewer->id)]);
+        }
+
         return RecipeResource::detailed($recipe);
     }
 
@@ -124,8 +133,9 @@ class RecipeController extends Controller
             'category_ids.*' => 'exists:categories,id',
             'ingredients' => ['nullable', 'array', 'max:50'],
             'ingredients.*.id' => ['required_with:ingredients', 'exists:ingredients,id'],
-            'ingredients.*.quantity' => ['required_with:ingredients', 'numeric', 'min:0.1'],
-            'ingredients.*.unit' => ['required_with:ingredients', 'string', 'max:50'],
+            'ingredients.*.quantity' => ['nullable', 'numeric', 'min:0.01'],
+            'ingredients.*.unit' => ['required_with:ingredients', 'string', 'min:1', 'max:50'],
+            'ingredients.*.group' => ['nullable', 'string', 'max:80'],
         ]);
 
         $recipe->update(collect($validated)->except(['category_ids', 'ingredients'])->toArray());
@@ -135,17 +145,33 @@ class RecipeController extends Controller
         }
 
         if (isset($validated['ingredients'])) {
-            $ingredientData = [];
-            foreach ($validated['ingredients'] as $ingredient) {
-                $ingredientData[$ingredient['id']] = [
-                    'quantity' => $ingredient['quantity'],
-                    'unit' => $ingredient['unit'],
-                ];
-            }
-            $recipe->ingredients()->sync($ingredientData);
+            $recipe->ingredients()->sync($this->pivotDataFromIngredients($validated['ingredients']));
         }
 
         return RecipeResource::detailed($recipe->load(['user', 'categories', 'ingredients']));
+    }
+
+    /**
+     * Build the pivot payload keyed by ingredient id. Preserves client-provided
+     * order via `position`, and normalizes empty group strings to NULL so the
+     * default (ungrouped) bucket stays consistent.
+     *
+     * @param  array<int, array{id:int,quantity:float|int|string,unit:string,group?:?string}> $items
+     * @return array<int, array{quantity:mixed,unit:string,group_name:?string,position:int}>
+     */
+    private function pivotDataFromIngredients(array $items): array
+    {
+        $data = [];
+        foreach ($items as $position => $ingredient) {
+            $group = isset($ingredient['group']) ? trim((string) $ingredient['group']) : '';
+            $data[$ingredient['id']] = [
+                'quantity'   => $ingredient['quantity'],
+                'unit'       => $ingredient['unit'],
+                'group_name' => $group !== '' ? $group : null,
+                'position'   => $position,
+            ];
+        }
+        return $data;
     }
 
     public function destroy(Recipe $recipe)

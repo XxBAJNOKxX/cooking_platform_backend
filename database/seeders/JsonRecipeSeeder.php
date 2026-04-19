@@ -50,7 +50,7 @@ class JsonRecipeSeeder extends Seeder
                     'steps'       => $data['steps'] ?? '',
                     'prep_time'   => $data['prep_time'] ?? 0,
                     'servings'    => $data['servings'] ?? 1,
-                    'difficulty'  => $data['difficulty'] ?? 'közepes',
+                    'difficulty'  => $data['difficulty'] ?? 'Közepes',
                     'image_url'   => $data['image_url'] ?? null,
                 ]
             );
@@ -65,50 +65,93 @@ class JsonRecipeSeeder extends Seeder
                 $recipe->categories()->sync($categoryIds);
             }
 
-            // Handle Ingredients
+            // Handle Ingredients (with group support)
             if (!empty($data['ingredients'])) {
                 $syncData = [];
-                foreach ($data['ingredients'] as $ing) {
-                    if (empty(trim($ing['name']))) continue;
+                $position = 0;
 
-                    $ingredient = Ingredient::firstOrCreate(['name' => mb_strtolower(trim($ing['name']), 'UTF-8')]);
-                    
-                    // Street Kitchen sometimes has quantity like "0.5" or "1/2"
-                    // Our database expects decimal:2 for quantity. 
-                    // I'll try to convert common fractions or just keep the number.
-                    $quantity = $this->normalizeQuantity($ing['quantity']);
+                foreach ($data['ingredients'] as $group) {
+                    // New format: each element has 'group' and 'items'
+                    if (isset($group['items'])) {
+                        $groupName = $group['group'] ?? null;
 
-                    $syncData[$ingredient->id] = [
-                        'quantity' => $quantity,
-                        'unit'     => $ing['unit'] ?? '',
-                    ];
+                        foreach ($group['items'] as $ing) {
+                            $pivotData = $this->buildIngredientPivot($ing, $groupName, $position);
+                            if ($pivotData) {
+                                $syncData[] = $pivotData;
+                                $position++;
+                            }
+                        }
+                    } else {
+                        // Legacy flat format (backwards compatibility)
+                        $pivotData = $this->buildIngredientPivot($group, null, $position);
+                        if ($pivotData) {
+                            $syncData[] = $pivotData;
+                            $position++;
+                        }
+                    }
                 }
-                $recipe->ingredients()->sync($syncData);
+
+                // Build sync array: since same ingredient can appear in multiple groups,
+                // we need to use attach/detach instead of sync
+                $recipe->ingredients()->detach();
+                foreach ($syncData as $entry) {
+                    $recipe->ingredients()->attach($entry['ingredient_id'], $entry['pivot']);
+                }
             }
         }
 
         $this->command->info("Seeding completed successfully!");
     }
 
-    private function normalizeQuantity($qty)
+    /**
+     * Build pivot data for a single ingredient.
+     */
+    private function buildIngredientPivot(array $ing, ?string $groupName, int $position): ?array
     {
-        if (empty($qty)) return 0;
-        
-        $qty = str_replace(',', '.', $qty);
-        
+        $name = trim($ing['name'] ?? '');
+        if (empty($name)) return null;
+
+        $ingredient = Ingredient::firstOrCreate(['name' => mb_strtolower($name, 'UTF-8')]);
+
+        $quantity = $this->normalizeQuantity($ing['quantity'] ?? '');
+        $unit = trim($ing['unit'] ?? '');
+
+        return [
+            'ingredient_id' => $ingredient->id,
+            'pivot' => [
+                'quantity'   => $quantity,
+                'unit'       => !empty($unit) ? $unit : null,
+                'group_name' => $groupName,
+                'position'   => $position,
+            ],
+        ];
+    }
+
+    /**
+     * Normalize quantity: empty/zero → null, fractions → decimal.
+     */
+    private function normalizeQuantity($qty): ?float
+    {
+        if ($qty === '' || $qty === null) return null;
+
+        $qty = str_replace(',', '.', (string) $qty);
+
         // Handle fractions like 1/2
         if (str_contains($qty, '/')) {
             $parts = explode('/', $qty);
             if (count($parts) === 2 && is_numeric($parts[0]) && is_numeric($parts[1]) && $parts[1] > 0) {
-                return round($parts[0] / $parts[1], 2);
+                $result = round($parts[0] / $parts[1], 2);
+                return $result == 0 ? null : $result;
             }
         }
 
         // Handle text with numbers
         if (preg_match('/([\d\.]+)/', $qty, $matches)) {
-            return (float) $matches[1];
+            $result = (float) $matches[1];
+            return $result == 0 ? null : $result;
         }
 
-        return 0;
+        return null;
     }
 }

@@ -9,6 +9,7 @@ use Illuminate\Http\Resources\MissingValue;
 class UserResource extends JsonResource
 {
     protected bool $slim = false;
+    protected bool $public = false;
     protected ?bool $forceSelf = null;
 
     public static function slim($resource): self
@@ -25,6 +26,13 @@ class UserResource extends JsonResource
         return $i;
     }
 
+    public static function public($resource): self
+    {
+        $i = new self($resource);
+        $i->public = true;
+        return $i;
+    }
+
     public function toArray(Request $request): array
     {
         if ($this->resource instanceof MissingValue) {
@@ -35,6 +43,17 @@ class UserResource extends JsonResource
             return [
                 'id' => $this->id,
                 'username' => $this->username,
+                'avatar_url' => $this->avatar_url,
+            ];
+        }
+
+        if ($this->public) {
+            return [
+                'id' => $this->id,
+                'username' => $this->username,
+                'bio' => $this->bio,
+                'avatar_url' => $this->avatar_url,
+                'joined_at' => $this->created_at?->format('Y-m-d'),
             ];
         }
 
