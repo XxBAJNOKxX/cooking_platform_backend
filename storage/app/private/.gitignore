@@ -1,2 +1,3 @@
 *
 !.gitignore
+!scraped_recipes.json
