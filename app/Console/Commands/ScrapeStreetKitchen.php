@@ -10,22 +10,23 @@ class ScrapeStreetKitchen extends Command
 {
     /**
      * The name and signature of the console command.
+     * Az 'input' lehet egy darab URL vagy egy txt fájl elérési útja.
      *
      * @var string
      */
-    protected $signature = 'scrape:sk {url} {--force}';
+    protected $signature = 'scrape:sk {input} {--force}';
 
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'Scrapes a recipe from Street Kitchen and saves it to a JSON file';
+    protected $description = 'Scrapes recipe(s) from Street Kitchen (URL or TXT file) and saves to a JSON file';
 
     /**
      * Categories to exclude from scraping.
      */
-    private const CATEGORY_BLACKLIST = [
+    private const CATEGORY_BLACKLIST =[
         'friss',
         'kids',
         'videó',
@@ -38,23 +39,71 @@ class ScrapeStreetKitchen extends Command
      */
     public function handle()
     {
-        $url = $this->argument('url');
-        $this->info("Scraping: {$url}");
-
+        $input = $this->argument('input');
+        $force = $this->option('force');
         $filePath = 'scraped_recipes.json';
-        $existingData = [];
 
-        if (Storage::disk('local')->exists($filePath)) {
-            $existingData = json_decode(Storage::disk('local')->get($filePath), true) ?? [];
+        $urls = $this->resolveUrls($input);
+
+        if (empty($urls)) {
+            $this->error("Nem található érvényes URL a bemenetben, vagy a fájl nem létezik.");
+            return;
         }
 
+        $existingData =[];
+        if (Storage::disk('local')->exists($filePath)) {
+            $existingData = json_decode(Storage::disk('local')->get($filePath), true) ??[];
+        }
+
+        $this->info(count($urls) . " URL feldolgozása indul...");
+
+        foreach ($urls as $url) {
+            $this->processUrl($url, $existingData, $filePath, $force);
+        }
+
+        $this->info("Minden feldolgozás befejeződött!");
+    }
+
+    /**
+     * Eldönti, hogy a bemenet URL vagy fájl, és visszaad egy tömböt az URL(ek)kel.
+     */
+    private function resolveUrls(string $input): array
+    {
+        $urls =[];
+
+        // Ha a bemenet egy létező fájl
+        if (is_file($input) && file_exists($input)) {
+            $this->info("Fájl beolvasása: {$input}");
+            $lines = file($input, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+            foreach ($lines as $line) {
+                $line = trim($line);
+                if (filter_var($line, FILTER_VALIDATE_URL)) {
+                    $urls[] = $line;
+                }
+            }
+        }
+        // Ha a bemenet egy érvényes URL
+        elseif (filter_var($input, FILTER_VALIDATE_URL)) {
+            $urls[] = $input;
+        }
+
+        // Duplikációk kiszűrése a bemeneti listából
+        return array_values(array_unique($urls));
+    }
+
+    /**
+     * Egyetlen URL letöltése, feldolgozása és mentése.
+     */
+    private function processUrl(string $url, array &$existingData, string $filePath, bool $force)
+    {
+        $this->info("Scraping: {$url}");
+
         // Check if URL already exists
-        if (!$this->option('force')) {
+        if (!$force) {
             foreach ($existingData as $index => $recipe) {
                 if (isset($recipe['source_url']) && $recipe['source_url'] === $url) {
                     $rowNumber = $index + 1;
-                    $this->warn("Ez a recept már szerepel a JSON fájlban a(z) {$rowNumber}. elemként.");
-                    $this->info("Használd a --force kapcsolót, ha mégis le akarod menteni.");
+                    $this->warn("Ez a recept már szerepel a JSON fájlban a(z) {$rowNumber}. elemként (Skipping).");
                     return;
                 }
             }
@@ -63,7 +112,7 @@ class ScrapeStreetKitchen extends Command
         $response = Http::get($url);
 
         if (!$response->successful()) {
-            $this->error("Failed to fetch the URL.");
+            $this->error("Failed to fetch the URL: {$url}");
             return;
         }
 
@@ -77,7 +126,7 @@ class ScrapeStreetKitchen extends Command
         $jsonLdData = $this->extractJsonLd($xpath);
 
         // 2. Extract Data
-        $recipeData = [
+        $recipeData =[
             'source_url'  => $url,
             'title'       => $this->cleanText($jsonLdData['name'] ?? $this->getNodeText($xpath->query('//h1[contains(@class, "entry-title")]'))),
             'description' => $this->cleanText($jsonLdData['description'] ?? $this->getNodeText($xpath->query('//div[contains(@class, "entry-lead")]'))),
@@ -94,10 +143,11 @@ class ScrapeStreetKitchen extends Command
         $recipeData['title'] = preg_replace('/\s*\|\s*Street Kitchen\s*$/i', '', $recipeData['title']);
 
         if (empty($recipeData['title'])) {
-            $this->error("Could not extract recipe title.");
+            $this->error("Could not extract recipe title. Skipping.");
             return;
         }
 
+        // Hozzáadás és mentés
         $existingData[] = $recipeData;
         Storage::disk('local')->put($filePath, json_encode($existingData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 
@@ -117,12 +167,12 @@ class ScrapeStreetKitchen extends Command
                 }
             }
         }
-        return [];
+        return[];
     }
 
     private function cleanText($text)
     {
-        return trim(html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        return trim(html_entity_decode((string)$text, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
     }
 
     private function getNodeText(\DOMNodeList $nodeList, $default = '')
@@ -158,7 +208,6 @@ class ScrapeStreetKitchen extends Command
 
     private function extractImage($jsonLd, \DOMXPath $xpath, $rawHtml)
     {
-        // 1. Regex fallback on raw HTML - MOST RELIABLE for SK's background-image
         if (preg_match('/background:\s*url\((.*?)\)/i', $rawHtml, $matches)) {
             $url = html_entity_decode($matches[1]);
             $url = str_replace(['&quot;', '"', "'"], '', $url);
@@ -169,14 +218,12 @@ class ScrapeStreetKitchen extends Command
             }
         }
 
-        // 2. Meta Tags (Og:image)
         $metaImage = $xpath->query('//meta[contains(@property, "og:image")]/@content | //meta[contains(@name, "twitter:image")]/@content');
         if ($metaImage->length > 0) {
             $url = $metaImage->item(0)->nodeValue;
             if (!empty($url)) return $url;
         }
 
-        // 3. Custom SK Style Attribute extraction
         $divs = $xpath->query('//div[contains(@style, "background")]');
         foreach ($divs as $div) {
             $style = $div->getAttribute('style');
@@ -193,47 +240,27 @@ class ScrapeStreetKitchen extends Command
         return '';
     }
 
-    /**
-     * Extract ingredients with group support.
-     *
-     * Returns an array of groups. Each group has a 'group' name (nullable)
-     * and an 'items' array of ingredients.
-     *
-     * Structure:
-     * [
-     *   { "group": "A csirkéhez", "items": [ { "name": "csirkemell", "quantity": "600", "unit": "g" }, ... ] },
-     *   { "group": null, "items": [ ... ] }  // single-group recipe
-     * ]
-     */
     private function extractIngredients(\DOMXPath $xpath)
     {
         $groups = [];
-
-        // Find the ingredient grid container
         $grid = $xpath->query('//div[contains(@class, "grid grid-cols-1 gap-2 pb-5")]');
-        if ($grid->length === 0) return [];
+        if ($grid->length === 0) return[];
 
         $container = $grid->item(0);
-
-        // Find all h5 group headers inside the grid
         $h5s = $xpath->query('.//h5', $container);
 
         if ($h5s->length === 0) {
-            // No group headers at all — flat list, extract all checkboxes
             $items = $this->extractIngredientsFromContainer($xpath, $container);
             if (!empty($items)) {
-                $groups[] = ['group' => null, 'items' => $items];
+                $groups[] =['group' => null, 'items' => $items];
             }
         } else {
-            // Each h5's parent div contains the group header + its ingredient checkboxes
             foreach ($h5s as $h5) {
                 $groupName = trim($h5->nodeValue);
                 $groupDiv = $h5->parentNode;
-
                 $items = $this->extractIngredientsFromContainer($xpath, $groupDiv);
 
-                // Only add non-empty groups; use null for unnamed groups
-                $groups[] = [
+                $groups[] =[
                     'group' => !empty($groupName) ? $groupName : null,
                     'items' => $items,
                 ];
@@ -243,9 +270,6 @@ class ScrapeStreetKitchen extends Command
         return $groups;
     }
 
-    /**
-     * Extract individual ingredient items from a DOM container using checkboxes.
-     */
     private function extractIngredientsFromContainer(\DOMXPath $xpath, \DOMNode $container)
     {
         $ingredients = [];
@@ -255,7 +279,6 @@ class ScrapeStreetKitchen extends Command
             $row = $checkbox->parentNode;
             if (!$row) continue;
 
-            // Find the inner flex container with qty + name
             $innerContainer = $xpath->query('.//div[contains(@class, "flex") and contains(@class, "gap")]', $row);
             if ($innerContainer->length === 0) {
                 $innerContainer = $xpath->query('.//div[contains(@class, "items-center")]', $row);
@@ -269,7 +292,6 @@ class ScrapeStreetKitchen extends Command
             $rawName = $this->cleanText($nameNode->item(0)->nodeValue);
             if (empty($rawName) || strlen($rawName) > 80) continue;
 
-            // Qty/Unit from the first child div (before the name div)
             $qtyUnitDiv = $xpath->query('./div[1]', $target);
             $rawQtyUnit = '';
             if ($qtyUnitDiv->length > 0 && $qtyUnitDiv->item(0) !== $nameNode->item(0)) {
@@ -294,7 +316,7 @@ class ScrapeStreetKitchen extends Command
 
             $key = strtolower($rawName);
             if (!isset($ingredients[$key])) {
-                $ingredients[$key] = [
+                $ingredients[$key] =[
                     'name'     => $rawName,
                     'quantity' => $qty,
                     'unit'     => $unit,
@@ -334,12 +356,10 @@ class ScrapeStreetKitchen extends Command
             $text = $this->cleanText($node->nodeValue);
             if (empty($text)) continue;
 
-            // Apply blacklist filter
             if (in_array(mb_strtolower($text, 'UTF-8'), self::CATEGORY_BLACKLIST)) continue;
 
-            // Capitalize first letter
             $text = mb_strtoupper(mb_substr($text, 0, 1)) . mb_substr($text, 1);
-            $categories[] = $text;
+                        $categories[] = $text;
         }
         return array_values(array_unique($categories));
     }
