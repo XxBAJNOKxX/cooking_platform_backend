@@ -218,7 +218,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Smoothie Maker (Hordozható)',
                 'price' => 1500,
-                'image' => '',
+                'image' => 'https://jatekszallito.hu/wp-content/uploads/2025/09/Hordozhato_smoothie_mixer_es_gyumolcscentrifuga_mini_turmixgep_palackkal_friss_gyumolcslevekhez_es_shake-ekhez_HS860_BBM.png',
                 'desc' => 'Közvetlenül a sportkulacsba turmixol. Csak csavard le a kést, tedd rá a kupakot és már viheted is.'
             ],
             [
