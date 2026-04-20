@@ -194,7 +194,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Fánksütő gép',
                 'price' => 1200,
-                'image' => '',
+                'image' => 'https://www.bing.com/images/blob?bcid=VSb2GpiwccgJQAqO-VFtuUkzs3f......xw',
                 'desc' => 'Mini amerikai fánkok sütéséhez. Tapadásmentes bevonat, egyszerre 7 kis fánkot tud készíteni.'
             ],
             [
