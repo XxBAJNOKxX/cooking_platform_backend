@@ -224,13 +224,13 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Digitális Precíziós Mérleg',
                 'price' => 500,
-                'image' => '',
+                'image' => 'https://assets.expondo.com/asset/product_photos/10030141_photo_1',
                 'desc' => '0.1 gramm pontosságú mérleg. Fűszerekhez, élesztőhöz vagy kávéhoz ideális.'
             ],
             [
                 'name' => 'Indukciós Főzőlap (Hordozható)',
                 'price' => 1800,
-                'image' => '',
+                'image' => 'https://media.moebelix.com/i/moebelix/PIBmTEfdoTqCXhdOdjUFonNA/?fmt=auto&%24dq%24=',
                 'desc' => 'Ha kell egy extra főzőhely a konyhába vagy rendezvényre. Gyors, energiatakarékos és könnyen tisztítható.'
             ],
             [
