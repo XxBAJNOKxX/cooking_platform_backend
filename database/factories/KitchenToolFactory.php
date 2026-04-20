@@ -152,7 +152,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Csokoládé szökőkút',
                 'price' => 2500,
-                'image' => '',
+                'image' => 'https://www.tchibo.hu/img/ggwG8XfC/900/image.jpeg',
                 'desc' => 'Partik és családi események sztárja! 3 szintes, rozsdamentes acél torony, gyümölcsökhöz és mályvacukorhoz kiváló.'
             ],
             [
