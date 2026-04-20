@@ -242,7 +242,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Kenyérszeletelő gép',
                 'price' => 1200,
-                'image' => '',
+                'image' => 'https://adukft.hu/image/cache/catalog/katkep/kenyerszeletelo-870x457.jpg',
                 'desc' => 'Masszív fémházas kivitel. Állítható szeletvastagság, kenyérhez, felvágottakhoz vagy kemény sajtokhoz.'
             ],
             [
