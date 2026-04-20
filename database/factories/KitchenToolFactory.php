@@ -122,7 +122,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Raclette Sütő (8 személyes)',
                 'price' => 2000,
-                'image' => '',
+                'image' => 'https://a.allegroimg.com/original/110002/c99cad964b769297e2f1de67a9ee/4w1-Grill-elektryczny-stolowy-raclette-opiekacz-na-8-osob-patelni-1400w-Marka-inna',
                 'desc' => 'Közösségi vacsorákhoz! Fent grillezhetsz húsokat, lent a kis lapátokon sajtot olvaszthatsz.'
             ],
             [
