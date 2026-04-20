@@ -236,7 +236,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Elektromos Fűszerdaráló',
                 'price' => 1000,
-                'image' => '',
+                'image' => 'https://s13emagst.akamaized.net/products/49680/49679213/images/res_a466993387e06013a30a1a4dcfd36ce7.jpg',
                 'desc' => 'Frissen őrölt bors, tengeri só vagy kömény. Gombnyomásra működik, beépített világítással.'
             ],
             [
