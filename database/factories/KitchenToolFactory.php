@@ -86,7 +86,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Tefal OptiGrill+',
                 'price' => 2500,
-                'image' => '',
+                'image' => 'https://img.jofogas.hu/hdimages/Tefal_Optigrill_2in1_kontaktgrill_184402781913566.jpg',
                 'desc' => 'Intelligens kontaktgrill, ami méri a hús vastagságát és automatikusan beállítja a sütési időt. Steakhez zseniális!'
             ],
             [
