@@ -44,7 +44,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Waring aszalógép',
                 'price' => 1800,
-                'image' => '',
+                'image' => 'https://aszalogepek.hu/wp-content/uploads/sites/50/2025/06/aszalogep-hasznalata.jpg',
                 'desc' => 'Gyümölcsök, zöldségek, gombák, húsok aszalására. 5 tálcás kivitel, állítható hőmérséklet (35-70 fok).'
             ],
             [
