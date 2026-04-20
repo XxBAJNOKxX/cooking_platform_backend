@@ -98,25 +98,25 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Gaggia Classic Kávéfőző',
                 'price' => 5000,
-                'image' => '',
+                'image' => 'https://i.ytimg.com/vi/d29bPgaxzE0/maxresdefault.jpg',
                 'desc' => 'Igazi olasz presszógép kávérajongóknak. Profi gőzkarral tejhabosításhoz.'
             ],
             [
                 'name' => 'Gofrisütő (Belga)',
                 'price' => 1000,
-                'image' => '',
+                'image' => 'https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=center,quality=60,width=450,height=450,dpr=2/tour_img/7c03c477b80593ff277cc3ad2457adc44707c3637479b9cce7d27c9d45751606.jpg',
                 'desc' => 'Vastag, ropogós belga gofrik sütéséhez. Tapadásmentes bevonattal.'
             ],
             [
                 'name' => 'Vattacukor készítő gép',
                 'price' => 1500,
-                'image' => '',
+                'image' => 'https://www.gulliverelmenypark.hu/images/vattacukor-fullscreen8.jpg',
                 'desc' => 'Szülinapi zsúrokra, gyerekzsúrokra tökéletes. Sima kristálycukorral is működik!'
             ],
             [
                 'name' => 'Sajtfondü készlet',
                 'price' => 1200,
-                'image' => '',
+                'image' => 'https://alfagrill.hu/uploads/p/600170000000000078-5.jpg',
                 'desc' => 'Eredeti svájci kerámia fondü edény, 6 db villával. Gyertyával és pasztával is fűthető.'
             ],
             [
