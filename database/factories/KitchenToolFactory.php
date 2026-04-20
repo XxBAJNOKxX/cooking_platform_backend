@@ -212,7 +212,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Profi Mandolin szeletelő',
                 'price' => 1000,
-                'image' => '',
+                'image' => 'https://ae01.alicdn.com/kf/H3888a95f3db24aa297fa6fe0831d7d21b/Mandoline-Slicer-Manual-Vegetable-Cutter-Professional-Grater-With-Adjustable-304-Stainless-Steel-Blades-Vegetable-Kitchen.png',
                 'desc' => 'Rozsdamentes acél váz, rendkívül éles pengék. Hajszálvékony szeleteléshez vagy julienne vágáshoz.'
             ],
             [
