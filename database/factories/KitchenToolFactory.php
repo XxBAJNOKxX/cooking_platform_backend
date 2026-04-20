@@ -182,13 +182,13 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Zöldség spirálozó',
                 'price' => 800,
-                'image' => '',
+                'image' => 'https://russellhobbs.shop.hu/img/74007/23475026002_altpic_3/ultimate-spiralozo.jpg?time=1629292433',
                 'desc' => 'Cukkini spagetti és látványos zöldségspirálok pillanatok alatt. 3 különböző cserélhető pengével.'
             ],
             [
                 'name' => 'Profi Késélező Gép',
                 'price' => 1500,
-                'image' => '',
+                'image' => 'https://pomp.cdn.shoprenter.hu/custom/pomp/image/cache/w1719h900q100/product/CHEFS-CHOICE/2100/2100.jpg.webp?lastmod=1698650214.1686316327',
                 'desc' => 'Kétfázisú élezés: csiszolás és polírozás. Minden tompa konyhai kést újra borotvaélessé tesz.'
             ],
             [
