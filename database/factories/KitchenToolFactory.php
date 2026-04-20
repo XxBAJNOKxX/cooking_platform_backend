@@ -158,55 +158,55 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Hot-dog készítő',
                 'price' => 1000,
-                'image' => 'https://s13emagst.akamaized.net/products/4605/4604517/images/res_af626d44500d606ab8530a8941781799.jpg',
+                'image' => 'https://www.diamonddeal.hu/uploads/webshop/497/49664/more1_original.jpg',
                 'desc' => 'Gőzölős kiflimelegítő tüskével és külön virslifőző tartállyal. Gyors és autentikus hot-dog élmény.'
             ],
             [
                 'name' => 'Elektromos Tojásfőző',
                 'price' => 800,
-                'image' => 'https://tse3.mm.bing.net/th/id/OIP.g_5THMCEDhqT7KC-Bts-PAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3',
+                'image' => 'https://cdn.tescoma.com/content/wysiwyg/product-detail/elektricky-varic-vajec-president.jpg',
                 'desc' => 'Akár 7 tojáshoz. Beállítható lágy, közepes vagy kemény tojáshoz is, automatikus kikapcsolással.'
             ],
             [
                 'name' => 'Kúpos Kávédaráló',
                 'price' => 1500,
-                'image' => 'https://tse2.mm.bing.net/th/id/OIP.t1XfqVVMPA5HBq-bHM71vwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3',
+                'image' => 'https://s13emagst.akamaized.net/products/52924/52923335/images/res_f20654eeb62696aaf569ad6b515c5044.jpg',
                 'desc' => 'Állítható őrlési finomság a durvától a porszerűig. Kerámia őrlőművel a tökéletes kávéillatért.'
             ],
             [
                 'name' => 'Indukciós Tejhabosító',
                 'price' => 1200,
-                'image' => 'https://s13emagst.akamaized.net/products/53123/53122995/images/res_8ced24b2b941a57c16dc4a4b7f498a35.jpg',
+                'image' => 'https://i.pinimg.com/736x/6f/8b/c7/6f8bc79398c71ad4949018ac8bf2ba93.jpg',
                 'desc' => 'Selymes tejhab hidegen és melegen is. Cappuccinohoz, lattéhoz vagy forró csokihoz elengedhetetlen.'
             ],
             [
                 'name' => 'Zöldség spirálozó',
                 'price' => 800,
-                'image' => 'https://russellhobbs.shop.hu/img/74007/23475026002_altpic_3/ultimate-spiralozo.jpg?time=1629292433',
+                'image' => 'https://kesvadasz.hu/img/3449/48000_altpic_1/MICROPLANE_zoldseg_spiralozo.jpg?time=1603114006',
                 'desc' => 'Cukkini spagetti és látványos zöldségspirálok pillanatok alatt. 3 különböző cserélhető pengével.'
             ],
             [
                 'name' => 'Profi Késélező Gép',
                 'price' => 1500,
-                'image' => 'https://pomp.cdn.shoprenter.hu/custom/pomp/image/cache/w1719h900q100/product/CHEFS-CHOICE/2100/2100.jpg.webp?lastmod=1698650214.1686316327',
+                'image' => 'https://bollershop.hu/img/72647/581_altpic_1/500x500/dick_rs-duo-150_keselezo_gep_2.webp?time=1698510191',
                 'desc' => 'Kétfázisú élezés: csiszolás és polírozás. Minden tompa konyhai kést újra borotvaélessé tesz.'
             ],
             [
                 'name' => 'Fánksütő gép',
                 'price' => 1200,
-                'image' => 'https://www.bing.com/images/blob?bcid=VSb2GpiwccgJQAqO-VFtuUkzs3f......xw',
+                'image' => 'https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://storage.googleapis.com/msgsndr/rzFqny3aQPHCTMGPqRZP/media/67f7d6d512053d899ccfdd7e.jpeg',
                 'desc' => 'Mini amerikai fánkok sütéséhez. Tapadásmentes bevonat, egyszerre 7 kis fánkot tud készíteni.'
             ],
             [
                 'name' => 'Elektromos palacsintasütő',
                 'price' => 1500,
-                'image' => 'https://s13emagst.akamaized.net/products/25791/25790506/images/res_15a99f9a8e799b4652974d52d7707cad.jpg',
+                'image' => 'https://palacsintamania.hu/wp-content/uploads/2025/04/elektromos-palacsinta.jpg',
                 'desc' => 'Nagy méretű (30cm) sütőlap, egyenletes hőelosztás. Jár hozzá a tésztasimító fa pálca is.'
             ],
             [
                 'name' => 'Instant Pot (Multicooker)',
                 'price' => 3500,
-                'image' => 'https://instantpot.com/cdn/shop/products/IB_113-1066-01_RIO-Wide-Base_ATF_Square_Tile1.jpg?v=1707412045&width=1214',
+                'image' => 'https://tse1.mm.bing.net/th/id/OIP.aVDU4LH4xmR0Zs51_e7mYwHaGp?rs=1&pid=ImgDetMain&o=7&rm=3',
                 'desc' => '7 az 1-ben: kukta, lassúfőző, rizsfőző, pároló és joghurtkészítő egyben. Meggyorsítja a főzést.'
             ],
             [
@@ -218,43 +218,43 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Smoothie Maker (Hordozható)',
                 'price' => 1500,
-                'image' => 'https://jatekszallito.hu/wp-content/uploads/2025/09/Hordozhato_smoothie_mixer_es_gyumolcscentrifuga_mini_turmixgep_palackkal_friss_gyumolcslevekhez_es_shake-ekhez_HS860_BBM.png',
+                'image' => 'https://ae01.alicdn.com/kf/H2510a213e1354fb7aa94e483fe347640C/500ML-Portable-Juicers-USB-Electric-Mixer-Fruit-Smoothie-Blender-For-Machine-Food-Processor-Maker-Juice-Extractor.jpg',
                 'desc' => 'Közvetlenül a sportkulacsba turmixol. Csak csavard le a kést, tedd rá a kupakot és már viheted is.'
             ],
             [
                 'name' => 'Digitális Precíziós Mérleg',
                 'price' => 500,
-                'image' => 'https://assets.expondo.com/asset/product_photos/10030141_photo_1',
+                'image' => 'https://aucash.hu/img/tartalom/digitalis-merlegek.jpg',
                 'desc' => '0.1 gramm pontosságú mérleg. Fűszerekhez, élesztőhöz vagy kávéhoz ideális.'
             ],
             [
                 'name' => 'Indukciós Főzőlap (Hordozható)',
                 'price' => 1800,
-                'image' => 'https://media.moebelix.com/i/moebelix/PIBmTEfdoTqCXhdOdjUFonNA/?fmt=auto&%24dq%24=',
+                'image' => 'https://ratinglab.desigusxpro.com/wp-content/uploads/2020/03/kakuyu-vybrat-indukczionnuyu-varochnuyu-panel-800x445.png',
                 'desc' => 'Ha kell egy extra főzőhely a konyhába vagy rendezvényre. Gyors, energiatakarékos és könnyen tisztítható.'
             ],
             [
                 'name' => 'Elektromos Fűszerdaráló',
                 'price' => 1000,
-                'image' => 'https://s13emagst.akamaized.net/products/49680/49679213/images/res_a466993387e06013a30a1a4dcfd36ce7.jpg',
+                'image' => 'https://www.lampak.hu/coleamp-mason-elektromos-fuszerdaralo-witney-classic-6xaaa-20-6-cm-img-gg471_03-fd-11.jpg',
                 'desc' => 'Frissen őrölt bors, tengeri só vagy kömény. Gombnyomásra működik, beépített világítással.'
             ],
             [
                 'name' => 'Kenyérszeletelő gép',
                 'price' => 1200,
-                'image' => 'https://adukft.hu/image/cache/catalog/katkep/kenyerszeletelo-870x457.jpg',
+                'image' => 'https://kenyerszeletelogep.hu/wp-content/uploads/2022/03/automata-26-kenyer-02.jpg',
                 'desc' => 'Masszív fémházas kivitel. Állítható szeletvastagság, kenyérhez, felvágottakhoz vagy kemény sajtokhoz.'
             ],
             [
                 'name' => 'Automata Teafőző',
                 'price' => 3000,
-                'image' => 'https://s13emagst.akamaized.net/products/8153/8152001/images/res_d8b4efb8739d5c3a3bcce6a66479190f.jpg',
+                'image' => 'https://teafozok.hu/wp-content/uploads/sites/29/2025/05/1746899205306x799639164204104100-feature.jpg',
                 'desc' => 'Beállítható áztatási idő és hőfok. A kosár automatikusan leereszkedik és felemelkedik, ha kész a tea.'
             ],
             [
                 'name' => 'Sous-vide Vízfürdő (Kombinált)',
                 'price' => 4500,
-                'image' => 'https://sousvidechef.hu/wp-content/uploads/2017/02/Hendi-sous-vide.jpg',
+                'image' => 'https://blog-content.omahasteaks.com/wp-content/uploads/2022/12/blogwp_sous-vide-king-cuts-scaled.jpg',
                 'desc' => 'Nem csak egy rúd, hanem egy komplett hőszigetelt tartály. Még pontosabb hőmérséklet-tartás profi húsokhoz.'
             ]
         ];
