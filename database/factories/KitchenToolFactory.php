@@ -116,7 +116,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Sajtfondü készlet',
                 'price' => 1200,
-                'image' => '',
+                'image' => 'https://alfagrill.hu/uploads/p/600170000000000078-5.jpg',
                 'desc' => 'Eredeti svájci kerámia fondü edény, 6 db villával. Gyertyával és pasztával is fűthető.'
             ],
             [
