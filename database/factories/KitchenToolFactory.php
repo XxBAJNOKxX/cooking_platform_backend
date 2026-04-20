@@ -80,7 +80,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Crockpot Lassúfőző (Slow Cooker)',
                 'price' => 1800,
-                'image' => '',
+                'image' => 'https://tudatosvasarlo.hu/wp-content/uploads/slowcooker_edeny.jpg',
                 'desc' => 'Tedd bele a hozzávalókat reggel, és estére kész a tökéletes omlós hús. 4.7 literes kerámia tál.'
             ],
             [
