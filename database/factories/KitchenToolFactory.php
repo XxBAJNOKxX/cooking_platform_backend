@@ -26,7 +26,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'G3Ferrari Pizzasütő',
                 'price' => 2500,
-                'image' => '',
+                'image' => 'https://cdn.hifi-station.hu/images/products/origin/12334-g3-ferrari-g10006-g3ferrari-pizzasuto-kek-szin-8056095874844-f785063403ae6583',
                 'desc' => 'Érj el 400°C-ot otthon! Eredeti nápolyi pizza sütéséhez kiváló, tűzálló kővel. Gyorsan felmelegszik.'
             ],
             [
