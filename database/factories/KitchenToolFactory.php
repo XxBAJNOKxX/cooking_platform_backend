@@ -68,13 +68,13 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Profi Vákuumfóliázó',
                 'price' => 1500,
-                'image' => '',
+                'image' => 'https://www.inkbird.com/cdn/shop/articles/3-best-vacuum-sealers-to-save-food-in-2025-188545_26649953-f2ee-4fc6-aa0f-d02e36d240e8.jpg?v=1747020204',
                 'desc' => 'Sous-vide-hoz vagy fagyasztós tartósításhoz elengedhetetlen. Pár darab ajándék fóliatasakot is adok hozzá.'
             ],
             [
                 'name' => 'Elektromos Húsdaráló',
                 'price' => 2200,
-                'image' => '',
+                'image' => 'https://cyberbazaar.org/cdn/shop/files/rn-image_picker_lib_temp_ad0197c4-f00b-4663-83c9-a58aab490651.png?v=1748570521&width=1445',
                 'desc' => 'Nagy teljesítményű húsdaráló, 3 különböző lyukméretű tárcsával és kolbásztöltő rátéttel.'
             ],
             [
