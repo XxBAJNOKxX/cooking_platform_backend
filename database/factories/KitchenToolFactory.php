@@ -134,7 +134,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Fagylaltgép (Kompresszoros)',
                 'price' => 4000,
-                'image' => '',
+                'image' => 'https://hazravalo.hu/img/60391/FAGYIGEP_840349982298_altpic_7/Kompresszoros-fagylaltkeszito-fagylaltkeszito-2-L.webp?time=1749202825',
                 'desc' => 'Készíts házi fagyit, jégkrémet, sorbet-t! Kompresszoros működés, nem kell előhűteni. 1.5 literes tál.'
             ],
             [
