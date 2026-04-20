@@ -92,7 +92,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Vitamix Turmixgép',
                 'price' => 4500,
-                'image' => '',
+                'image' => 'https://pix11.com/wp-content/uploads/sites/25/2022/08/000_best-vitamix-blenders-700c4a-2.jpg?w=1280',
                 'desc' => 'Ipari teljesítményű turmixgép. Magvajak, forró krémlevesek és jégkása készítésére is alkalmas.'
             ],
             [
