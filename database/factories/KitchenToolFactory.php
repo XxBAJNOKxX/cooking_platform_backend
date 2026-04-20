@@ -140,7 +140,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Popcorn készítő gép',
                 'price' => 1500,
-                'image' => '',
+                'image' => 'https://popcorngepek.hu/wp-content/uploads/sites/55/2025/06/1750788580956x527739096299184400-feature-1024x585.jpg',
                 'desc' => 'Moziélmény otthon! Forrólevegős működés, olaj és zsiradék nélkül is pillanatok alatt kipattogtatja a kukoricát.'
             ],
             [
