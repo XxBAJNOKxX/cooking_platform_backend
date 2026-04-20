@@ -115002,7 +115002,7 @@
                     {
                         "name": "liszt",
                         "quantity": "100",
-                        "unit": "120 g"
+                        "unit": "g"
                     },
                     {
                         "name": "kenyérszalonna",
@@ -122385,7 +122385,7 @@
                     {
                         "name": "római saláta",
                         "quantity": "12",
-                        "unit": "14 levél"
+                        "unit": "levél"
                     },
                     {
                         "name": "kígyóuborka",
@@ -127224,7 +127224,7 @@
                     {
                         "name": "cm friss gyömbér",
                         "quantity": "4",
-                        "unit": "5"
+                        "unit": ""
                     },
                     {
                         "name": "nyers, füstölt lapocka",
@@ -130912,7 +130912,7 @@
                     {
                         "name": "kg-os egész liba",
                         "quantity": "3.5",
-                        "unit": "5"
+                        "unit": ""
                     },
                     {
                         "name": "fokhagyma",
@@ -140952,7 +140952,7 @@
                     {
                         "name": "liter alaplé vagy víz",
                         "quantity": "2",
-                        "unit": "2.5"
+                        "unit": ""
                     },
                     {
                         "name": "fagyasztott zöldbab",
@@ -149650,7 +149650,7 @@
                     {
                         "name": "liszt",
                         "quantity": "200",
-                        "unit": "220 g"
+                        "unit": "g"
                     },
                     {
                         "name": "só",
@@ -176007,7 +176007,7 @@
                     {
                         "name": "sült sütőtök",
                         "quantity": "130",
-                        "unit": "140 g"
+                        "unit": "g"
                     }
                 ]
             }
@@ -185384,7 +185384,7 @@
                     {
                         "name": "bacon",
                         "quantity": "12",
-                        "unit": "14 szelet"
+                        "unit": "szelet"
                     }
                 ]
             },
@@ -191339,7 +191339,7 @@
                     {
                         "name": "babapiskóta",
                         "quantity": "24",
-                        "unit": "26 db"
+                        "unit": "db"
                     }
                 ]
             },
@@ -208016,7 +208016,7 @@
                     {
                         "name": "finomliszt",
                         "quantity": "100",
-                        "unit": "120 g"
+                        "unit": "g"
                     },
                     {
                         "name": "só, bors",
@@ -215499,7 +215499,7 @@
                     {
                         "name": "babapiskóta",
                         "quantity": "24",
-                        "unit": "26 db"
+                        "unit": "db"
                     },
                     {
                         "name": "lemon curd",
@@ -225767,7 +225767,7 @@
                     {
                         "name": "ek. olaj",
                         "quantity": "3",
-                        "unit": "4"
+                        "unit": ""
                     },
                     {
                         "name": "kakukkfű",
@@ -225797,7 +225797,7 @@
                     {
                         "name": "bazsalikomlevél",
                         "quantity": "10",
-                        "unit": "15"
+                        "unit": ""
                     },
                     {
                         "name": "tojás",
@@ -243264,7 +243264,7 @@
                     {
                         "name": "kókusztejszín",
                         "quantity": "550",
-                        "unit": "570 ml"
+                        "unit": "ml"
                     }
                 ]
             }
@@ -255215,7 +255215,7 @@
                     {
                         "name": "fehérrépa",
                         "quantity": "4",
-                        "unit": "5"
+                        "unit": ""
                     },
                     {
                         "name": "olaj",
@@ -261084,7 +261084,7 @@
                     {
                         "name": "cm gyömbér",
                         "quantity": "2",
-                        "unit": "3"
+                        "unit": ""
                     },
                     {
                         "name": "vöröshagyma",
@@ -271941,7 +271941,7 @@
                     {
                         "name": "00-s pizzaliszt",
                         "quantity": "800",
-                        "unit": "850 g"
+                        "unit": "g"
                     },
                     {
                         "name": "kukoricadara a formázáshoz",
@@ -273273,7 +273273,7 @@
                     {
                         "name": "kristálycukor",
                         "quantity": "120",
-                        "unit": "140 g"
+                        "unit": "g"
                     },
                     {
                         "name": "habtejszín",
@@ -276927,7 +276927,7 @@
                     {
                         "name": "babapiskóta",
                         "quantity": "24",
-                        "unit": "26 db"
+                        "unit": "db"
                     }
                 ]
             },
@@ -280495,7 +280495,7 @@
                     {
                         "name": "víz",
                         "quantity": "120",
-                        "unit": "130 ml"
+                        "unit": "ml"
                     },
                     {
                         "name": "cukor",
@@ -313503,7 +313503,7 @@
                     {
                         "name": "réteslap",
                         "quantity": "16",
-                        "unit": "18 db"
+                        "unit": "db"
                     },
                     {
                         "name": "olvasztott vaj",
@@ -318724,7 +318724,7 @@
                     {
                         "name": "babapiskóta",
                         "quantity": "24",
-                        "unit": "26 db"
+                        "unit": "db"
                     }
                 ]
             },
@@ -328674,7 +328674,7 @@
                     {
                         "name": "előfőzés nélkül készíthető lasagnetészta",
                         "quantity": "12",
-                        "unit": "14 lap"
+                        "unit": "lap"
                     },
                     {
                         "name": "picante provolone sajt",
@@ -341287,7 +341287,7 @@
                     {
                         "name": "kg-os ponty",
                         "quantity": "2",
-                        "unit": "2.5"
+                        "unit": ""
                     },
                     {
                         "name": "só",
@@ -345123,7 +345123,7 @@
                     {
                         "name": "fejes káposzta",
                         "quantity": "100",
-                        "unit": "120 g"
+                        "unit": "g"
                     },
                     {
                         "name": "só",
@@ -358874,7 +358874,7 @@
                     {
                         "name": "csemegeuborka",
                         "quantity": "12",
-                        "unit": "14 db"
+                        "unit": "db"
                     },
                     {
                         "name": "lila hagyma",
@@ -368091,7 +368091,7 @@
                     {
                         "name": "00-ás pizzaliszt",
                         "quantity": "800",
-                        "unit": "850 g"
+                        "unit": "g"
                     },
                     {
                         "name": "só",
@@ -369896,7 +369896,7 @@
                     {
                         "name": "evőkanál tej",
                         "quantity": "5",
-                        "unit": "6"
+                        "unit": ""
                     }
                 ]
             },
@@ -382197,7 +382197,7 @@
                     {
                         "name": "cm-nyi friss gyömbér",
                         "quantity": "1",
-                        "unit": "2"
+                        "unit": ""
                     },
                     {
                         "name": "fagyasztott áfonya",
@@ -392837,7 +392837,7 @@
                     {
                         "name": "cukor",
                         "quantity": "90",
-                        "unit": "110 g"
+                        "unit": "g"
                     },
                     {
                         "name": "mentalevél",
@@ -409813,7 +409813,7 @@
                     {
                         "name": "ek. vaj",
                         "quantity": "1",
-                        "unit": "2"
+                        "unit": ""
                     }
                 ]
             }
@@ -446648,7 +446648,7 @@
                     {
                         "name": "magozott olívabogyó",
                         "quantity": "20",
-                        "unit": "22 db"
+                        "unit": "db"
                     },
                     {
                         "name": "olívaolaj",
@@ -447304,7 +447304,7 @@
                     {
                         "name": "babapiskóta",
                         "quantity": "24",
-                        "unit": "26 db"
+                        "unit": "db"
                     }
                 ]
             },
@@ -450956,7 +450956,7 @@
                     {
                         "name": "babapiskóta",
                         "quantity": "24",
-                        "unit": "26 db"
+                        "unit": "db"
                     }
                 ]
             },
@@ -456980,7 +456980,7 @@
                     {
                         "name": "babérlevél",
                         "quantity": "2",
-                        "unit": "3"
+                        "unit": ""
                     },
                     {
                         "name": "fokhagyma",
@@ -463308,7 +463308,7 @@
                     {
                         "name": "mozzarellagolyó",
                         "quantity": "12",
-                        "unit": "13 szem"
+                        "unit": "szem"
                     },
                     {
                         "name": "tojás",
@@ -464911,7 +464911,7 @@
                     {
                         "name": "bolti leveles tészta",
                         "quantity": "250",
-                        "unit": "270 g"
+                        "unit": "g"
                     }
                 ]
             },
@@ -473070,7 +473070,7 @@
                     {
                         "name": "savanyított jalapeno paprika",
                         "quantity": "12",
-                        "unit": "14 db"
+                        "unit": "db"
                     }
                 ]
             },
@@ -474556,7 +474556,7 @@
                     {
                         "name": "chilipaprika",
                         "quantity": "3",
-                        "unit": "4"
+                        "unit": ""
                     }
                 ]
             }
@@ -474713,7 +474713,7 @@
                     {
                         "name": "fekete olívabogyó",
                         "quantity": "12",
-                        "unit": "14 szem"
+                        "unit": "szem"
                     },
                     {
                         "name": "cheddar",
@@ -476376,7 +476376,7 @@
                     {
                         "name": "fújásnyi folyékony füst",
                         "quantity": "7",
-                        "unit": "8"
+                        "unit": ""
                     }
                 ]
             }
@@ -476873,7 +476873,7 @@
                     {
                         "name": "paprikás szalámi",
                         "quantity": "12",
-                        "unit": "14 szelet"
+                        "unit": "szelet"
                     },
                     {
                         "name": "pepperoni paprika",
@@ -479297,7 +479297,7 @@
                     {
                         "name": "savanyított jalapeno paprika",
                         "quantity": "12",
-                        "unit": "14 karika"
+                        "unit": "karika"
                     },
                     {
                         "name": "petrezselyem",
@@ -535476,7 +535476,7 @@
                     {
                         "name": "csemegeuborka",
                         "quantity": "4",
-                        "unit": "5"
+                        "unit": ""
                     },
                     {
                         "name": "lila hagyma",
@@ -557789,7 +557789,7 @@
                     {
                         "name": "darab pikáns nachos",
                         "quantity": "12",
-                        "unit": "14"
+                        "unit": ""
                     }
                 ]
             }
@@ -561236,7 +561236,7 @@
                     {
                         "name": "liter zöldségalaplé",
                         "quantity": "1.8",
-                        "unit": "2"
+                        "unit": ""
                     },
                     {
                         "name": "fagyasztott zöldborsó",
@@ -581727,7 +581727,7 @@
                     {
                         "name": "zöldség vagy csirke alaplé zselé",
                         "quantity": "1",
-                        "unit": "2"
+                        "unit": ""
                     },
                     {
                         "name": "friss kapor",
@@ -583000,7 +583000,7 @@
                     {
                         "name": "főtt rizs",
                         "quantity": "200",
-                        "unit": "220 g"
+                        "unit": "g"
                     },
                     {
                         "name": "gouda sajt",
@@ -589923,7 +589923,7 @@
                     {
                         "name": "babapiskóta",
                         "quantity": "24",
-                        "unit": "26 db"
+                        "unit": "db"
                     }
                 ]
             },
@@ -595339,7 +595339,7 @@
                     {
                         "name": "00-s pizzaliszt",
                         "quantity": "800",
-                        "unit": "850 g"
+                        "unit": "g"
                     },
                     {
                         "name": "darabolt paradicsom",
@@ -601590,7 +601590,7 @@
                     {
                         "name": "cm friss gyömbér",
                         "quantity": "1",
-                        "unit": "2"
+                        "unit": ""
                     },
                     {
                         "name": "olívaolaj",
@@ -607488,7 +607488,7 @@
                     {
                         "name": "mandula",
                         "quantity": "20",
-                        "unit": "22 szem"
+                        "unit": "szem"
                     }
                 ]
             }
@@ -608414,7 +608414,7 @@
                     {
                         "name": "mandulatej",
                         "quantity": "100",
-                        "unit": "120 ml"
+                        "unit": "ml"
                     },
                     {
                         "name": "zsemlemorzsa a tetejére",
@@ -608618,7 +608618,7 @@
                     {
                         "name": "portobello gomba",
                         "quantity": "2",
-                        "unit": "3"
+                        "unit": ""
                     },
                     {
                         "name": "paradicsompüré",
