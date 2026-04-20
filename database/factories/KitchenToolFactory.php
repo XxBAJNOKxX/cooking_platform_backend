@@ -104,7 +104,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Gofrisütő (Belga)',
                 'price' => 1000,
-                'image' => '',
+                'image' => 'https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=center,quality=60,width=450,height=450,dpr=2/tour_img/7c03c477b80593ff277cc3ad2457adc44707c3637479b9cce7d27c9d45751606.jpg',
                 'desc' => 'Vastag, ropogós belga gofrik sütéséhez. Tapadásmentes bevonattal.'
             ],
             [
