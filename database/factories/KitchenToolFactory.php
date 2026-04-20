@@ -44,205 +44,205 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Waring aszalógép',
                 'price' => 1800,
-                'image' => '',
+                'image' => 'https://aszalogepek.hu/wp-content/uploads/sites/50/2025/06/aszalogep-hasznalata.jpg',
                 'desc' => 'Gyümölcsök, zöldségek, gombák, húsok aszalására. 5 tálcás kivitel, állítható hőmérséklet (35-70 fok).'
             ],
             [
                 'name' => 'Anova Sous-vide rúd',
                 'price' => 3000,
-                'image' => '',
+                'image' => 'https://m.media-amazon.com/images/I/611GIDeWkML.jpg',
                 'desc' => 'Professzionális sous-vide ételkészítéshez. Vízfürdőbe állítható, applikációval is vezérelhető Bluetooth-on keresztül.'
             ],
             [
                 'name' => 'Öntöttvas Wok (32cm)',
                 'price' => 1200,
-                'image' => '',
+                'image' => 'https://acdn.hu/arvar/2021/11/02/Konco-Pure-Iron-wok-cast-iron-pan-Non-coated-Pot-General-use-for-Gas-and-Induction-1.jpg',
                 'desc' => 'Nehéz, kiváló hőelosztású wok serpenyő ázsiai ételekhez. Indukciós főzőlapon is tökéletesen működik.'
             ],
             [
                 'name' => 'Panasonic Kenyérsütőgép',
                 'price' => 2000,
-                'image' => '',
+                'image' => 'https://panasonic.scene7.com/is/image/Panasonic/ast-2484352-9?fmt=jpeg&wid=644&hei=644',
                 'desc' => 'Többféle program (gluténmentes, teljes kiőrlésű). Magától dagaszt, keleszt és süt, időzítővel is rendelkezik.'
             ],
             [
                 'name' => 'Profi Vákuumfóliázó',
                 'price' => 1500,
-                'image' => '',
+                'image' => 'https://www.inkbird.com/cdn/shop/articles/3-best-vacuum-sealers-to-save-food-in-2025-188545_26649953-f2ee-4fc6-aa0f-d02e36d240e8.jpg?v=1747020204',
                 'desc' => 'Sous-vide-hoz vagy fagyasztós tartósításhoz elengedhetetlen. Pár darab ajándék fóliatasakot is adok hozzá.'
             ],
             [
                 'name' => 'Elektromos Húsdaráló',
                 'price' => 2200,
-                'image' => '',
+                'image' => 'https://cyberbazaar.org/cdn/shop/files/rn-image_picker_lib_temp_ad0197c4-f00b-4663-83c9-a58aab490651.png?v=1748570521&width=1445',
                 'desc' => 'Nagy teljesítményű húsdaráló, 3 különböző lyukméretű tárcsával és kolbásztöltő rátéttel.'
             ],
             [
                 'name' => 'Crockpot Lassúfőző (Slow Cooker)',
                 'price' => 1800,
-                'image' => '',
+                'image' => 'https://tudatosvasarlo.hu/wp-content/uploads/slowcooker_edeny.jpg',
                 'desc' => 'Tedd bele a hozzávalókat reggel, és estére kész a tökéletes omlós hús. 4.7 literes kerámia tál.'
             ],
             [
                 'name' => 'Tefal OptiGrill+',
                 'price' => 2500,
-                'image' => '',
+                'image' => 'https://img.jofogas.hu/hdimages/Tefal_Optigrill_2in1_kontaktgrill_184402781913566.jpg',
                 'desc' => 'Intelligens kontaktgrill, ami méri a hús vastagságát és automatikusan beállítja a sütési időt. Steakhez zseniális!'
             ],
             [
                 'name' => 'Vitamix Turmixgép',
                 'price' => 4500,
-                'image' => '',
+                'image' => 'https://pix11.com/wp-content/uploads/sites/25/2022/08/000_best-vitamix-blenders-700c4a-2.jpg?w=1280',
                 'desc' => 'Ipari teljesítményű turmixgép. Magvajak, forró krémlevesek és jégkása készítésére is alkalmas.'
             ],
             [
                 'name' => 'Gaggia Classic Kávéfőző',
                 'price' => 5000,
-                'image' => '',
+                'image' => 'https://i.ytimg.com/vi/d29bPgaxzE0/maxresdefault.jpg',
                 'desc' => 'Igazi olasz presszógép kávérajongóknak. Profi gőzkarral tejhabosításhoz.'
             ],
             [
                 'name' => 'Gofrisütő (Belga)',
                 'price' => 1000,
-                'image' => '',
+                'image' => 'https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=center,quality=60,width=450,height=450,dpr=2/tour_img/7c03c477b80593ff277cc3ad2457adc44707c3637479b9cce7d27c9d45751606.jpg',
                 'desc' => 'Vastag, ropogós belga gofrik sütéséhez. Tapadásmentes bevonattal.'
             ],
             [
                 'name' => 'Vattacukor készítő gép',
                 'price' => 1500,
-                'image' => '',
+                'image' => 'https://www.gulliverelmenypark.hu/images/vattacukor-fullscreen8.jpg',
                 'desc' => 'Szülinapi zsúrokra, gyerekzsúrokra tökéletes. Sima kristálycukorral is működik!'
             ],
             [
                 'name' => 'Sajtfondü készlet',
                 'price' => 1200,
-                'image' => '',
+                'image' => 'https://alfagrill.hu/uploads/p/600170000000000078-5.jpg',
                 'desc' => 'Eredeti svájci kerámia fondü edény, 6 db villával. Gyertyával és pasztával is fűthető.'
             ],
             [
                 'name' => 'Raclette Sütő (8 személyes)',
                 'price' => 2000,
-                'image' => '',
+                'image' => 'https://a.allegroimg.com/original/110002/c99cad964b769297e2f1de67a9ee/4w1-Grill-elektryczny-stolowy-raclette-opiekacz-na-8-osob-patelni-1400w-Marka-inna',
                 'desc' => 'Közösségi vacsorákhoz! Fent grillezhetsz húsokat, lent a kis lapátokon sajtot olvaszthatsz.'
             ],
             [
                 'name' => 'Rizsfőző (Rice Cooker)',
                 'price' => 1000,
-                'image' => '',
+                'image' => 'https://gammo.hu/storage/product/2694/php33G9hD',
                 'desc' => 'Tökéletes, ragadásmentes rizs minden alkalommal. Melegen tartó funkcióval.'
             ],
             [
                 'name' => 'Fagylaltgép (Kompresszoros)',
                 'price' => 4000,
-                'image' => '',
+                'image' => 'https://hazravalo.hu/img/60391/FAGYIGEP_840349982298_altpic_7/Kompresszoros-fagylaltkeszito-fagylaltkeszito-2-L.webp?time=1749202825',
                 'desc' => 'Készíts házi fagyit, jégkrémet, sorbet-t! Kompresszoros működés, nem kell előhűteni. 1.5 literes tál.'
             ],
             [
                 'name' => 'Popcorn készítő gép',
                 'price' => 1500,
-                'image' => '',
+                'image' => 'https://popcorngepek.hu/wp-content/uploads/sites/55/2025/06/1750788580956x527739096299184400-feature-1024x585.jpg',
                 'desc' => 'Moziélmény otthon! Forrólevegős működés, olaj és zsiradék nélkül is pillanatok alatt kipattogtatja a kukoricát.'
             ],
             [
                 'name' => 'Joghurtkészítő gép',
                 'price' => 1200,
-                'image' => '',
+                'image' => 'https://img.joomcdn.net/c61ee0fdfee4d146f5b5604ed252c5d9dfff4404_original.jpeg',
                 'desc' => 'Készíts házi, adalékmentes joghurtot vagy kefirt. 7 darab kis üvegpohárral, automatikus hőmérséklet-tartással.'
             ],
             [
                 'name' => 'Csokoládé szökőkút',
                 'price' => 2500,
-                'image' => '',
+                'image' => 'https://www.tchibo.hu/img/ggwG8XfC/900/image.jpeg',
                 'desc' => 'Partik és családi események sztárja! 3 szintes, rozsdamentes acél torony, gyümölcsökhöz és mályvacukorhoz kiváló.'
             ],
             [
                 'name' => 'Hot-dog készítő',
                 'price' => 1000,
-                'image' => '',
+                'image' => 'https://s13emagst.akamaized.net/products/4605/4604517/images/res_af626d44500d606ab8530a8941781799.jpg',
                 'desc' => 'Gőzölős kiflimelegítő tüskével és külön virslifőző tartállyal. Gyors és autentikus hot-dog élmény.'
             ],
             [
                 'name' => 'Elektromos Tojásfőző',
                 'price' => 800,
-                'image' => '',
+                'image' => 'https://tse3.mm.bing.net/th/id/OIP.g_5THMCEDhqT7KC-Bts-PAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3',
                 'desc' => 'Akár 7 tojáshoz. Beállítható lágy, közepes vagy kemény tojáshoz is, automatikus kikapcsolással.'
             ],
             [
                 'name' => 'Kúpos Kávédaráló',
                 'price' => 1500,
-                'image' => '',
+                'image' => 'https://tse2.mm.bing.net/th/id/OIP.t1XfqVVMPA5HBq-bHM71vwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3',
                 'desc' => 'Állítható őrlési finomság a durvától a porszerűig. Kerámia őrlőművel a tökéletes kávéillatért.'
             ],
             [
                 'name' => 'Indukciós Tejhabosító',
                 'price' => 1200,
-                'image' => '',
+                'image' => 'https://s13emagst.akamaized.net/products/53123/53122995/images/res_8ced24b2b941a57c16dc4a4b7f498a35.jpg',
                 'desc' => 'Selymes tejhab hidegen és melegen is. Cappuccinohoz, lattéhoz vagy forró csokihoz elengedhetetlen.'
             ],
             [
                 'name' => 'Zöldség spirálozó',
                 'price' => 800,
-                'image' => '',
+                'image' => 'https://russellhobbs.shop.hu/img/74007/23475026002_altpic_3/ultimate-spiralozo.jpg?time=1629292433',
                 'desc' => 'Cukkini spagetti és látványos zöldségspirálok pillanatok alatt. 3 különböző cserélhető pengével.'
             ],
             [
                 'name' => 'Profi Késélező Gép',
                 'price' => 1500,
-                'image' => '',
+                'image' => 'https://pomp.cdn.shoprenter.hu/custom/pomp/image/cache/w1719h900q100/product/CHEFS-CHOICE/2100/2100.jpg.webp?lastmod=1698650214.1686316327',
                 'desc' => 'Kétfázisú élezés: csiszolás és polírozás. Minden tompa konyhai kést újra borotvaélessé tesz.'
             ],
             [
                 'name' => 'Fánksütő gép',
                 'price' => 1200,
-                'image' => '',
+                'image' => 'https://www.bing.com/images/blob?bcid=VSb2GpiwccgJQAqO-VFtuUkzs3f......xw',
                 'desc' => 'Mini amerikai fánkok sütéséhez. Tapadásmentes bevonat, egyszerre 7 kis fánkot tud készíteni.'
             ],
             [
                 'name' => 'Elektromos palacsintasütő',
                 'price' => 1500,
-                'image' => '',
+                'image' => 'https://s13emagst.akamaized.net/products/25791/25790506/images/res_15a99f9a8e799b4652974d52d7707cad.jpg',
                 'desc' => 'Nagy méretű (30cm) sütőlap, egyenletes hőelosztás. Jár hozzá a tésztasimító fa pálca is.'
             ],
             [
                 'name' => 'Instant Pot (Multicooker)',
                 'price' => 3500,
-                'image' => '',
+                'image' => 'https://instantpot.com/cdn/shop/products/IB_113-1066-01_RIO-Wide-Base_ATF_Square_Tile1.jpg?v=1707412045&width=1214',
                 'desc' => '7 az 1-ben: kukta, lassúfőző, rizsfőző, pároló és joghurtkészítő egyben. Meggyorsítja a főzést.'
             ],
             [
                 'name' => 'Profi Mandolin szeletelő',
                 'price' => 1000,
-                'image' => '',
+                'image' => 'https://ae01.alicdn.com/kf/H3888a95f3db24aa297fa6fe0831d7d21b/Mandoline-Slicer-Manual-Vegetable-Cutter-Professional-Grater-With-Adjustable-304-Stainless-Steel-Blades-Vegetable-Kitchen.png',
                 'desc' => 'Rozsdamentes acél váz, rendkívül éles pengék. Hajszálvékony szeleteléshez vagy julienne vágáshoz.'
             ],
             [
                 'name' => 'Smoothie Maker (Hordozható)',
                 'price' => 1500,
-                'image' => '',
+                'image' => 'https://jatekszallito.hu/wp-content/uploads/2025/09/Hordozhato_smoothie_mixer_es_gyumolcscentrifuga_mini_turmixgep_palackkal_friss_gyumolcslevekhez_es_shake-ekhez_HS860_BBM.png',
                 'desc' => 'Közvetlenül a sportkulacsba turmixol. Csak csavard le a kést, tedd rá a kupakot és már viheted is.'
             ],
             [
                 'name' => 'Digitális Precíziós Mérleg',
                 'price' => 500,
-                'image' => '',
+                'image' => 'https://assets.expondo.com/asset/product_photos/10030141_photo_1',
                 'desc' => '0.1 gramm pontosságú mérleg. Fűszerekhez, élesztőhöz vagy kávéhoz ideális.'
             ],
             [
                 'name' => 'Indukciós Főzőlap (Hordozható)',
                 'price' => 1800,
-                'image' => '',
+                'image' => 'https://media.moebelix.com/i/moebelix/PIBmTEfdoTqCXhdOdjUFonNA/?fmt=auto&%24dq%24=',
                 'desc' => 'Ha kell egy extra főzőhely a konyhába vagy rendezvényre. Gyors, energiatakarékos és könnyen tisztítható.'
             ],
             [
                 'name' => 'Elektromos Fűszerdaráló',
                 'price' => 1000,
-                'image' => '',
+                'image' => 'https://s13emagst.akamaized.net/products/49680/49679213/images/res_a466993387e06013a30a1a4dcfd36ce7.jpg',
                 'desc' => 'Frissen őrölt bors, tengeri só vagy kömény. Gombnyomásra működik, beépített világítással.'
             ],
             [
                 'name' => 'Kenyérszeletelő gép',
                 'price' => 1200,
-                'image' => '',
+                'image' => 'https://adukft.hu/image/cache/catalog/katkep/kenyerszeletelo-870x457.jpg',
                 'desc' => 'Masszív fémházas kivitel. Állítható szeletvastagság, kenyérhez, felvágottakhoz vagy kemény sajtokhoz.'
             ],
             [
