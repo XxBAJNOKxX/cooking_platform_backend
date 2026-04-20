@@ -86,13 +86,13 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Tefal OptiGrill+',
                 'price' => 2500,
-                'image' => '',
+                'image' => 'https://img.jofogas.hu/hdimages/Tefal_Optigrill_2in1_kontaktgrill_184402781913566.jpg',
                 'desc' => 'Intelligens kontaktgrill, ami méri a hús vastagságát és automatikusan beállítja a sütési időt. Steakhez zseniális!'
             ],
             [
                 'name' => 'Vitamix Turmixgép',
                 'price' => 4500,
-                'image' => '',
+                'image' => 'https://pix11.com/wp-content/uploads/sites/25/2022/08/000_best-vitamix-blenders-700c4a-2.jpg?w=1280',
                 'desc' => 'Ipari teljesítményű turmixgép. Magvajak, forró krémlevesek és jégkása készítésére is alkalmas.'
             ],
             [
