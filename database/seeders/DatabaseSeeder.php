@@ -10,6 +10,7 @@ use App\Models\Message;
 use App\Models\Recipe;
 use App\Models\Review;
 use App\Models\User;
+use App\Models\Unit;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -31,11 +32,11 @@ class DatabaseSeeder extends Seeder
             ]);
 
             // Név adatbázis
-            $firstNamesM =['Péter', 'Gábor', 'László', 'Zoltán', 'Tamás', 'Dávid', 'Máté', 'Bence', 'Balázs', 'Attila', 'Márton', 'Levente', 'Ádám', 'Milán', 'Dominik', 'Marcell', 'Bálint', 'Krisztián', 'András', 'Csaba', 'Norbert', 'Roland', 'István', 'Sándor', 'Gergő', 'Viktor'];
-            $firstNamesF =['Anna', 'Zsófia', 'Katalin', 'Eszter', 'Viktória', 'Réka', 'Dóra', 'Boglárka', 'Lilla', 'Nóra', 'Laura', 'Janka', 'Fanni', 'Vivien', 'Zita', 'Petra', 'Orsolya', 'Tímea', 'Anita', 'Andrea', 'Mária', 'Éva', 'Judit', 'Ildikó', 'Ágnes', 'Gabriella', 'Erika'];
-            $lastNames =['Kovács', 'Szabó', 'Tóth', 'Farkas', 'Nagy', 'Kiss', 'Molnár', 'Horváth', 'Varga', 'Balogh', 'Papp', 'Takács', 'Juhász', 'Mészáros', 'Németh', 'Simon', 'Rácz', 'Fekete', 'Szilágyi', 'Török', 'Fehér', 'Balázs', 'Gál', 'Pintér'];
+            $firstNamesM = ['Péter', 'Gábor', 'László', 'Zoltán', 'Tamás', 'Dávid', 'Máté', 'Bence', 'Balázs', 'Attila', 'Márton', 'Levente', 'Ádám', 'Milán', 'Dominik', 'Marcell', 'Bálint', 'Krisztián', 'András', 'Csaba', 'Norbert', 'Roland', 'István', 'Sándor', 'Gergő', 'Viktor'];
+            $firstNamesF = ['Anna', 'Zsófia', 'Katalin', 'Eszter', 'Viktória', 'Réka', 'Dóra', 'Boglárka', 'Lilla', 'Nóra', 'Laura', 'Janka', 'Fanni', 'Vivien', 'Zita', 'Petra', 'Orsolya', 'Tímea', 'Anita', 'Andrea', 'Mária', 'Éva', 'Judit', 'Ildikó', 'Ágnes', 'Gabriella', 'Erika'];
+            $lastNames = ['Kovács', 'Szabó', 'Tóth', 'Farkas', 'Nagy', 'Kiss', 'Molnár', 'Horváth', 'Varga', 'Balogh', 'Papp', 'Takács', 'Juhász', 'Mészáros', 'Németh', 'Simon', 'Rácz', 'Fekete', 'Szilágyi', 'Török', 'Fehér', 'Balázs', 'Gál', 'Pintér'];
 
-            $bios =[
+            $bios = [
                 'Hobbikonyhás vagyok, leginkább magyaros ételeket készítek.',
                 'Szenvedélyem a sütés, imádom a desszerteket!',
                 'Csak gyorsan, finomat. Ez az én mottóm.',
@@ -44,7 +45,9 @@ class DatabaseSeeder extends Seeder
                 'A nagymamám receptjeit gyűjtöm digitális formában.',
                 'Grillmester a hátsó kertből.',
                 'Minden, ami olasz konyha!',
-                '', '', '' // Néha üres bio
+                '',
+                '',
+                '' // Néha üres bio
             ];
 
             $users = collect([$mainUser]);
@@ -55,7 +58,7 @@ class DatabaseSeeder extends Seeder
                 $last = fake()->randomElement($lastNames);
 
                 // Változatos felhasználónevek (pl. KovacsPeti, GastroNora89, SzGabor)
-                $usernameFormats =[
+                $usernameFormats = [
                     Str::slug($last . $first, ''),
                     Str::slug($last . $first, '') . rand(70, 99),
                     Str::slug(substr($last, 0, 2) . $first, ''),
@@ -64,7 +67,7 @@ class DatabaseSeeder extends Seeder
                 ];
 
                 $users->push(User::factory()->create([
-                    'username' => fake()->randomElement($usernameFormats) . rand(10,99), // egyediség garantálása
+                    'username' => fake()->randomElement($usernameFormats) . rand(10, 99), // egyediség garantálása
                     'email' => fake()->unique()->safeEmail(),
                     'password' => bcrypt('password'),
                     'bio' => fake()->randomElement($bios),
@@ -82,7 +85,6 @@ class DatabaseSeeder extends Seeder
 
             $recipesData = json_decode(Storage::disk('local')->get($filePath), true);
             $allRecipes = collect();
-
 
             if (!empty($recipesData)) {
                 $total = count($recipesData);
@@ -117,12 +119,16 @@ class DatabaseSeeder extends Seeder
 
                     // Hozzávalók szinkronizálása
                     if (!empty($data['ingredients'])) {
-                        $syncData = [];
                         $pos = 0;
                         foreach ($data['ingredients'] as $group) {
                             $items = isset($group['items']) ? $group['items'] : [$group];
-                            $groupName = isset($group['group']) ? $group['group'] : null;
+                            $groupName = $group['group'] ?? null;
                             foreach ($items as $ing) {
+                                $unit = trim($ing['unit'] ?? '');
+                                if ($unit) {
+                                    $collectedUnits[] = mb_strtolower($unit, 'UTF-8');
+                                }
+
                                 if ($pivot = $this->buildIngredientPivot($ing, $groupName, $pos)) {
                                     $recipe->ingredients()->attach($pivot['ingredient_id'], $pivot['pivot']);
                                     $pos++;
@@ -136,6 +142,19 @@ class DatabaseSeeder extends Seeder
 
                 $bar->finish();
                 $this->command->info("\nReceptek sikeresen importálva!");
+
+
+
+                $uniqueUnits = array_values(array_unique($collectedUnits));
+                $unitsToInsert = [];
+                foreach ($uniqueUnits as $unitName) {
+                    if ($unitName) {
+                        $unitsToInsert[] = ['name' => $unitName];
+                    }
+                }
+                if (!empty($unitsToInsert)) {
+                    Unit::upsert($unitsToInsert, ['name'], ['name']);
+                }
             }
 
             // 3. Eszközök generálása
@@ -151,12 +170,17 @@ class DatabaseSeeder extends Seeder
             // 4. Értékelések és Naptár
             $this->command->info("4. Értékelések és naptárbejegyzések szimulálása...");
 
-            $reviewComments =[
-                'Nagyon finom lett, a család is imádta!', 'Könnyű volt elkészíteni, a leírás tökéletes.',
-                'Kicsit több sót raktam bele, de így is szuper.', 'Köszönöm a receptet, bekerült a kedvencek közé!',
-                'Hétvégén megcsináltam, vendégvárónak is tökéletes.', 'Egy kis extrával megbolondítottam, de az alap recept is hibátlan.',
-                'Zseniális! Életem legjobbja lett.', 'Soha nem gondoltam volna, hogy ez ilyen egyszerű.',
-                'Köszi a megosztást, tegnap ez volt a vacsora.', 'Nálunk állandó szereplő lett a vasárnapi asztalon.'
+            $reviewComments = [
+                'Nagyon finom lett, a család is imádta!',
+                'Könnyű volt elkészíteni, a leírás tökéletes.',
+                'Kicsit több sót raktam bele, de így is szuper.',
+                'Köszönöm a receptet, bekerült a kedvencek közé!',
+                'Hétvégén megcsináltam, vendégvárónak is tökéletes.',
+                'Egy kis extrával megbolondítottam, de az alap recept is hibátlan.',
+                'Zseniális! Életem legjobbja lett.',
+                'Soha nem gondoltam volna, hogy ez ilyen egyszerű.',
+                'Köszi a megosztást, tegnap ez volt a vacsora.',
+                'Nálunk állandó szereplő lett a vasárnapi asztalon.'
             ];
 
             foreach ($users as $user) {
@@ -166,12 +190,13 @@ class DatabaseSeeder extends Seeder
                         $recipe = $allRecipes->random();
                         if ($recipe->user_id !== $user->id) {
                             Review::firstOrCreate(
-                                ['user_id' => $user->id, 'recipe_id' => $recipe->id],[
+                                ['user_id' => $user->id, 'recipe_id' => $recipe->id],
+                                [
                                     'rating' => rand(3, 5),
                                     'comment' => fake()->boolean(80) ? fake()->randomElement($reviewComments) : null,
                                 ]
                             );
-                            if(rand(0,1)) $user->favorites()->firstOrCreate(['recipe_id' => $recipe->id]);
+                            if (rand(0, 1)) $user->favorites()->firstOrCreate(['recipe_id' => $recipe->id]);
                         }
                     }
 
@@ -274,7 +299,7 @@ class DatabaseSeeder extends Seeder
 
         return [
             'ingredient_id' => $ingredient->id,
-            'pivot' =>[
+            'pivot' => [
                 'quantity'   => $finalQty == 0 ? null : $finalQty,
                 'unit'       => !empty(trim($ing['unit'] ?? '')) ? trim($ing['unit']) : null,
                 'group_name' => $groupName,
