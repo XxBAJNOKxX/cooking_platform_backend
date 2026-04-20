@@ -62,7 +62,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Panasonic Kenyérsütőgép',
                 'price' => 2000,
-                'image' => '',
+                'image' => 'https://panasonic.scene7.com/is/image/Panasonic/ast-2484352-9?fmt=jpeg&wid=644&hei=644',
                 'desc' => 'Többféle program (gluténmentes, teljes kiőrlésű). Magától dagaszt, keleszt és süt, időzítővel is rendelkezik.'
             ],
             [
