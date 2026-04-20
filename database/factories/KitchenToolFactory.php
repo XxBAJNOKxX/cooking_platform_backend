@@ -254,7 +254,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Sous-vide Vízfürdő (Kombinált)',
                 'price' => 4500,
-                'image' => '',
+                'image' => 'https://sousvidechef.hu/wp-content/uploads/2017/02/Hendi-sous-vide.jpg',
                 'desc' => 'Nem csak egy rúd, hanem egy komplett hőszigetelt tartály. Még pontosabb hőmérséklet-tartás profi húsokhoz.'
             ]
         ];
