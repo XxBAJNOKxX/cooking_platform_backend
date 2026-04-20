@@ -26,7 +26,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'G3Ferrari Pizzasütő',
                 'price' => 2500,
-                'image' => 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpFtmoHdurKNL1apfwZ2R5D5Or1j3AXFxwIg&s',
+                'image' => 'https://i.ytimg.com/vi/YHJrbgvjriI/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLC5D3H9j0tPKwDcv-aiN-aPOgXYiw',
                 'desc' => 'Érj el 400°C-ot otthon! Eredeti nápolyi pizza sütéséhez kiváló, tűzálló kővel. Gyorsan felmelegszik.'
             ],
             [
