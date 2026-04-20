@@ -200,13 +200,13 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Elektromos palacsintasütő',
                 'price' => 1500,
-                'image' => '',
+                'image' => 'https://s13emagst.akamaized.net/products/25791/25790506/images/res_15a99f9a8e799b4652974d52d7707cad.jpg',
                 'desc' => 'Nagy méretű (30cm) sütőlap, egyenletes hőelosztás. Jár hozzá a tésztasimító fa pálca is.'
             ],
             [
                 'name' => 'Instant Pot (Multicooker)',
                 'price' => 3500,
-                'image' => '',
+                'image' => 'https://instantpot.com/cdn/shop/products/IB_113-1066-01_RIO-Wide-Base_ATF_Square_Tile1.jpg?v=1707412045&width=1214',
                 'desc' => '7 az 1-ben: kukta, lassúfőző, rizsfőző, pároló és joghurtkészítő egyben. Meggyorsítja a főzést.'
             ],
             [
