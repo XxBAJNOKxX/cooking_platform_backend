@@ -14,19 +14,19 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'KitchenAid Artisan Robotgép',
                 'price' => 3500,
-                'image' => '',
+                'image' => 'https://images.fizz.hu/api/image/5f9a75b9-4457-41c7-ae97-446c5d250993.png?width=2000&height=2000&method=contain',
                 'desc' => 'Kiváló állapotú asztali robotgép. Dagasztáshoz, habveréshez tökéletes. Habverő, krémkeverő és dagasztókar jár hozzá. Csak személyes átvétel!'
             ],
             [
                 'name' => 'Philips Botmixer szett',
                 'price' => 1000,
-                'image' => '',
+                'image' => 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShEkWZSR650thk7M4XVNd3jFEdIsngz3A-VA&s',
                 'desc' => 'Erős 800W-os motor, aprító és habverő fejjel. Krémlevesekhez, pesztóhoz, szószókhoz tökéletes választás.'
             ],
             [
                 'name' => 'G3Ferrari Pizzasütő',
                 'price' => 2500,
-                'image' => '',
+                'image' => 'https://cdn.hifi-station.hu/images/products/origin/12334-g3-ferrari-g10006-g3ferrari-pizzasuto-kek-szin-8056095874844-f785063403ae6583',
                 'desc' => 'Érj el 400°C-ot otthon! Eredeti nápolyi pizza sütéséhez kiváló, tűzálló kővel. Gyorsan felmelegszik.'
             ],
             [
