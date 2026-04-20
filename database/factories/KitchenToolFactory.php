@@ -56,7 +56,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Öntöttvas Wok (32cm)',
                 'price' => 1200,
-                'image' => '',
+                'image' => 'https://acdn.hu/arvar/2021/11/02/Konco-Pure-Iron-wok-cast-iron-pan-Non-coated-Pot-General-use-for-Gas-and-Induction-1.jpg',
                 'desc' => 'Nehéz, kiváló hőelosztású wok serpenyő ázsiai ételekhez. Indukciós főzőlapon is tökéletesen működik.'
             ],
             [
