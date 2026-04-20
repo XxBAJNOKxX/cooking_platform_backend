@@ -110,7 +110,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Vattacukor készítő gép',
                 'price' => 1500,
-                'image' => '',
+                'image' => 'https://www.gulliverelmenypark.hu/images/vattacukor-fullscreen8.jpg',
                 'desc' => 'Szülinapi zsúrokra, gyerekzsúrokra tökéletes. Sima kristálycukorral is működik!'
             ],
             [
