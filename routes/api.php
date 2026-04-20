@@ -14,14 +14,13 @@ use App\Http\Controllers\MediaController;
 use App\Http\Controllers\MessageController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\IngredientController;
+use App\Http\Controllers\UnitController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\UserController;
 use App\Http\Resources\UserResource;
 
 Route::get('categories', [CategoryController::class, 'index']);
-Route::get('units', fn() => response()->json([
-    'data' => ['db', 'g', 'dkg', 'kg', 'ml', 'dl', 'l', 'ek', 'tk', 'csésze', 'csipet', 'gerezd', 'szelet', 'csokor', 'marék'],
-]));
+Route::get('units', [UnitController::class, 'index']);
 
 Route::middleware('throttle:10,1')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
@@ -53,6 +52,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('ingredients', [IngredientController::class, 'index']);
     Route::post('ingredients', [IngredientController::class, 'store'])->middleware('throttle:20,1');
+
+    Route::post('units', [UnitController::class, 'store'])->middleware('throttle:20,1');
+    Route::post('categories', [CategoryController::class, 'store'])->middleware('throttle:20,1');
 
     Route::post('kitchen-tools', [KitchenToolController::class, 'store']);
     Route::put('kitchen-tools/{kitchen_tool}', [KitchenToolController::class, 'update']);

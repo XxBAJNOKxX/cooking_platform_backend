@@ -18,7 +18,7 @@ class IngredientResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'quantity' => $this->whenPivotLoaded('ingredient_recipe', function () {
-                return (float) $this->pivot->quantity;
+                return $this->pivot->quantity !== null ? (float) $this->pivot->quantity : null;
             }),
             'unit' => $this->whenPivotLoaded('ingredient_recipe', function () {
                 return $this->pivot->unit;

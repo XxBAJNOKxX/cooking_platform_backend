@@ -80,8 +80,8 @@ class RecipeController extends Controller
             'category_ids.*' => 'exists:categories,id',
             'ingredients' => ['nullable', 'array', 'max:50'],
             'ingredients.*.id' => ['required_with:ingredients', 'exists:ingredients,id'],
-            'ingredients.*.quantity' => ['nullable', 'numeric', 'min:0.01'],
-            'ingredients.*.unit' => ['required_with:ingredients', 'string', 'min:1', 'max:50'],
+            'ingredients.*.quantity' => ['nullable', 'numeric', 'min:0'],
+            'ingredients.*.unit' => ['nullable', 'string', 'max:50'],
             'ingredients.*.group' => ['nullable', 'string', 'max:80'],
         ]);
 
@@ -133,8 +133,8 @@ class RecipeController extends Controller
             'category_ids.*' => 'exists:categories,id',
             'ingredients' => ['nullable', 'array', 'max:50'],
             'ingredients.*.id' => ['required_with:ingredients', 'exists:ingredients,id'],
-            'ingredients.*.quantity' => ['nullable', 'numeric', 'min:0.01'],
-            'ingredients.*.unit' => ['required_with:ingredients', 'string', 'min:1', 'max:50'],
+            'ingredients.*.quantity' => ['nullable', 'numeric', 'min:0'],
+            'ingredients.*.unit' => ['nullable', 'string', 'max:50'],
             'ingredients.*.group' => ['nullable', 'string', 'max:80'],
         ]);
 
@@ -164,9 +164,10 @@ class RecipeController extends Controller
         $data = [];
         foreach ($items as $position => $ingredient) {
             $group = isset($ingredient['group']) ? trim((string) $ingredient['group']) : '';
+            $unit = isset($ingredient['unit']) ? trim((string) $ingredient['unit']) : '';
             $data[$ingredient['id']] = [
-                'quantity'   => $ingredient['quantity'],
-                'unit'       => $ingredient['unit'],
+                'quantity'   => isset($ingredient['quantity']) && $ingredient['quantity'] !== '' ? $ingredient['quantity'] : null,
+                'unit'       => $unit !== '' ? $unit : null,
                 'group_name' => $group !== '' ? $group : null,
                 'position'   => $position,
             ];
