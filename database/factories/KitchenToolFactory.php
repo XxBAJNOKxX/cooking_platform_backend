@@ -128,7 +128,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Rizsfőző (Rice Cooker)',
                 'price' => 1000,
-                'image' => '',
+                'image' => 'https://gammo.hu/storage/product/2694/php33G9hD',
                 'desc' => 'Tökéletes, ragadásmentes rizs minden alkalommal. Melegen tartó funkcióval.'
             ],
             [
