@@ -164,7 +164,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Elektromos Tojásfőző',
                 'price' => 800,
-                'image' => '',
+                'image' => 'https://tse3.mm.bing.net/th/id/OIP.g_5THMCEDhqT7KC-Bts-PAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3',
                 'desc' => 'Akár 7 tojáshoz. Beállítható lágy, közepes vagy kemény tojáshoz is, automatikus kikapcsolással.'
             ],
             [
