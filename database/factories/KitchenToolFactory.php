@@ -98,7 +98,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Gaggia Classic Kávéfőző',
                 'price' => 5000,
-                'image' => '',
+                'image' => 'https://i.ytimg.com/vi/d29bPgaxzE0/maxresdefault.jpg',
                 'desc' => 'Igazi olasz presszógép kávérajongóknak. Profi gőzkarral tejhabosításhoz.'
             ],
             [
