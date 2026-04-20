@@ -170,13 +170,13 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Kúpos Kávédaráló',
                 'price' => 1500,
-                'image' => '',
+                'image' => 'https://tse2.mm.bing.net/th/id/OIP.t1XfqVVMPA5HBq-bHM71vwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3',
                 'desc' => 'Állítható őrlési finomság a durvától a porszerűig. Kerámia őrlőművel a tökéletes kávéillatért.'
             ],
             [
                 'name' => 'Indukciós Tejhabosító',
                 'price' => 1200,
-                'image' => '',
+                'image' => 'https://s13emagst.akamaized.net/products/53123/53122995/images/res_8ced24b2b941a57c16dc4a4b7f498a35.jpg',
                 'desc' => 'Selymes tejhab hidegen és melegen is. Cappuccinohoz, lattéhoz vagy forró csokihoz elengedhetetlen.'
             ],
             [
