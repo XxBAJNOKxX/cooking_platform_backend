@@ -14,13 +14,13 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'KitchenAid Artisan Robotgép',
                 'price' => 3500,
-                'image' => 'https://images.fizz.hu/api/image/5f9a75b9-4457-41c7-ae97-446c5d250993.png?width=2000&height=2000&method=contain',
+                'image' => 'https://image-api.nosalty.hu/nosalty/images/articles/ui/ph/SHhL6Yw8ZibNToi817d10ntF1RB9NpFis8ZbckMp.jpeg?w=1200&h=920&s=633011890e47374ef34c128ebfb98c96',
                 'desc' => 'Kiváló állapotú asztali robotgép. Dagasztáshoz, habveréshez tökéletes. Habverő, krémkeverő és dagasztókar jár hozzá. Csak személyes átvétel!'
             ],
             [
                 'name' => 'Philips Botmixer szett',
                 'price' => 1000,
-                'image' => 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShEkWZSR650thk7M4XVNd3jFEdIsngz3A-VA&s',
+                'image' => 'https://www.220volt.hu/img/52588/HR3705-00_altpic_5/HR3705-00.webp?time=1632235383',
                 'desc' => 'Erős 800W-os motor, aprító és habverő fejjel. Krémlevesekhez, pesztóhoz, szószókhoz tökéletes választás.'
             ],
             [
@@ -38,7 +38,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Marcato Atlas 150 Tésztagép',
                 'price' => 1500,
-                'image' => '',
+                'image' => 'https://kifozom.hu/wp-content/uploads/2021/11/MArcato-pastadrive-motor-atlas150-tesztagep-kifozom.png',
                 'desc' => 'Eredeti olasz kézi tésztagép házi lasagne, tagliatelle és spagetti készítéséhez. Asztalhoz rögzíthető.'
             ],
             [
