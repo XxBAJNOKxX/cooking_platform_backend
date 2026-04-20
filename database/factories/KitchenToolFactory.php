@@ -158,7 +158,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Hot-dog készítő',
                 'price' => 1000,
-                'image' => '',
+                'image' => 'https://s13emagst.akamaized.net/products/4605/4604517/images/res_af626d44500d606ab8530a8941781799.jpg',
                 'desc' => 'Gőzölős kiflimelegítő tüskével és külön virslifőző tartállyal. Gyors és autentikus hot-dog élmény.'
             ],
             [
