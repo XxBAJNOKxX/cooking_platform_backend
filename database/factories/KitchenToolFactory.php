@@ -146,13 +146,13 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Joghurtkészítő gép',
                 'price' => 1200,
-                'image' => '',
+                'image' => 'https://img.joomcdn.net/c61ee0fdfee4d146f5b5604ed252c5d9dfff4404_original.jpeg',
                 'desc' => 'Készíts házi, adalékmentes joghurtot vagy kefirt. 7 darab kis üvegpohárral, automatikus hőmérséklet-tartással.'
             ],
             [
                 'name' => 'Csokoládé szökőkút',
                 'price' => 2500,
-                'image' => '',
+                'image' => 'https://www.tchibo.hu/img/ggwG8XfC/900/image.jpeg',
                 'desc' => 'Partik és családi események sztárja! 3 szintes, rozsdamentes acél torony, gyümölcsökhöz és mályvacukorhoz kiváló.'
             ],
             [
