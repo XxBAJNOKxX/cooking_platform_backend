@@ -26,13 +26,13 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'G3Ferrari Pizzasütő',
                 'price' => 2500,
-                'image' => 'https://cdn.hifi-station.hu/images/products/origin/12334-g3-ferrari-g10006-g3ferrari-pizzasuto-kek-szin-8056095874844-f785063403ae6583',
+                'image' => 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpFtmoHdurKNL1apfwZ2R5D5Or1j3AXFxwIg&s',
                 'desc' => 'Érj el 400°C-ot otthon! Eredeti nápolyi pizza sütéséhez kiváló, tűzálló kővel. Gyorsan felmelegszik.'
             ],
             [
                 'name' => 'Tefal XXL Air Fryer (5L)',
                 'price' => 2000,
-                'image' => '',
+                'image' => 'https://magyal.hu/wp-content/uploads/2021/01/IMG_20210125_092755-gepketto.jpg',
                 'desc' => 'Nagy kapacitású forrólevegős fritőz. Olaj nélküli sütéshez, rántott húshoz, sültkrumplihoz ideális egy egész családnak.'
             ],
             [
