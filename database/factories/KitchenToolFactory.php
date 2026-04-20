@@ -248,7 +248,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Automata Teafőző',
                 'price' => 3000,
-                'image' => '',
+                'image' => 'https://s13emagst.akamaized.net/products/8153/8152001/images/res_d8b4efb8739d5c3a3bcce6a66479190f.jpg',
                 'desc' => 'Beállítható áztatási idő és hőfok. A kosár automatikusan leereszkedik és felemelkedik, ha kész a tea.'
             ],
             [
