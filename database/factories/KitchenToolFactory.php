@@ -50,7 +50,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Anova Sous-vide rúd',
                 'price' => 3000,
-                'image' => '',
+                'image' => 'https://m.media-amazon.com/images/I/611GIDeWkML.jpg',
                 'desc' => 'Professzionális sous-vide ételkészítéshez. Vízfürdőbe állítható, applikációval is vezérelhető Bluetooth-on keresztül.'
             ],
             [
