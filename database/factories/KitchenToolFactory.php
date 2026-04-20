@@ -146,7 +146,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Joghurtkészítő gép',
                 'price' => 1200,
-                'image' => '',
+                'image' => 'https://img.joomcdn.net/c61ee0fdfee4d146f5b5604ed252c5d9dfff4404_original.jpeg',
                 'desc' => 'Készíts házi, adalékmentes joghurtot vagy kefirt. 7 darab kis üvegpohárral, automatikus hőmérséklet-tartással.'
             ],
             [
