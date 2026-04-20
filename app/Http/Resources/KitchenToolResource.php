@@ -20,13 +20,14 @@ class KitchenToolResource extends JsonResource
     public function toArray(Request $request): array
     {
         if ($this->resource instanceof MissingValue) {
-            return [];
+            return[];
         }
 
-        $authId  = $request->user()?->id;
+        $user = auth('sanctum')->user();
+        $authId  = $user?->id;
         $isOwner = $authId !== null && $authId === $this->user_id;
 
-        $data = [
+        $data =[
             'id'            => $this->id,
             'name'          => $this->name,
             'image_url'     => $this->image_url,
@@ -82,7 +83,7 @@ class KitchenToolResource extends JsonResource
         $jLat = $radiusDegLat * cos($angle);
         $jLng = ($radiusDegLat * sin($angle)) / $latCos;
 
-        return [
+        return[
             round($lat + $jLat, 6),
             round($lng + $jLng, 6),
         ];
