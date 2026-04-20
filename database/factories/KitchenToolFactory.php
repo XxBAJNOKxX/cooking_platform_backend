@@ -136,6 +136,126 @@ class KitchenToolFactory extends Factory
                 'price' => 4000,
                 'image' => '',
                 'desc' => 'Készíts házi fagyit, jégkrémet, sorbet-t! Kompresszoros működés, nem kell előhűteni. 1.5 literes tál.'
+            ],
+            [
+                'name' => 'Popcorn készítő gép',
+                'price' => 1500,
+                'image' => '',
+                'desc' => 'Moziélmény otthon! Forrólevegős működés, olaj és zsiradék nélkül is pillanatok alatt kipattogtatja a kukoricát.'
+            ],
+            [
+                'name' => 'Joghurtkészítő gép',
+                'price' => 1200,
+                'image' => '',
+                'desc' => 'Készíts házi, adalékmentes joghurtot vagy kefirt. 7 darab kis üvegpohárral, automatikus hőmérséklet-tartással.'
+            ],
+            [
+                'name' => 'Csokoládé szökőkút',
+                'price' => 2500,
+                'image' => '',
+                'desc' => 'Partik és családi események sztárja! 3 szintes, rozsdamentes acél torony, gyümölcsökhöz és mályvacukorhoz kiváló.'
+            ],
+            [
+                'name' => 'Hot-dog készítő',
+                'price' => 1000,
+                'image' => '',
+                'desc' => 'Gőzölős kiflimelegítő tüskével és külön virslifőző tartállyal. Gyors és autentikus hot-dog élmény.'
+            ],
+            [
+                'name' => 'Elektromos Tojásfőző',
+                'price' => 800,
+                'image' => '',
+                'desc' => 'Akár 7 tojáshoz. Beállítható lágy, közepes vagy kemény tojáshoz is, automatikus kikapcsolással.'
+            ],
+            [
+                'name' => 'Kúpos Kávédaráló',
+                'price' => 1500,
+                'image' => '',
+                'desc' => 'Állítható őrlési finomság a durvától a porszerűig. Kerámia őrlőművel a tökéletes kávéillatért.'
+            ],
+            [
+                'name' => 'Indukciós Tejhabosító',
+                'price' => 1200,
+                'image' => '',
+                'desc' => 'Selymes tejhab hidegen és melegen is. Cappuccinohoz, lattéhoz vagy forró csokihoz elengedhetetlen.'
+            ],
+            [
+                'name' => 'Zöldség spirálozó',
+                'price' => 800,
+                'image' => '',
+                'desc' => 'Cukkini spagetti és látványos zöldségspirálok pillanatok alatt. 3 különböző cserélhető pengével.'
+            ],
+            [
+                'name' => 'Profi Késélező Gép',
+                'price' => 1500,
+                'image' => '',
+                'desc' => 'Kétfázisú élezés: csiszolás és polírozás. Minden tompa konyhai kést újra borotvaélessé tesz.'
+            ],
+            [
+                'name' => 'Fánksütő gép',
+                'price' => 1200,
+                'image' => '',
+                'desc' => 'Mini amerikai fánkok sütéséhez. Tapadásmentes bevonat, egyszerre 7 kis fánkot tud készíteni.'
+            ],
+            [
+                'name' => 'Elektromos palacsintasütő',
+                'price' => 1500,
+                'image' => '',
+                'desc' => 'Nagy méretű (30cm) sütőlap, egyenletes hőelosztás. Jár hozzá a tésztasimító fa pálca is.'
+            ],
+            [
+                'name' => 'Instant Pot (Multicooker)',
+                'price' => 3500,
+                'image' => '',
+                'desc' => '7 az 1-ben: kukta, lassúfőző, rizsfőző, pároló és joghurtkészítő egyben. Meggyorsítja a főzést.'
+            ],
+            [
+                'name' => 'Profi Mandolin szeletelő',
+                'price' => 1000,
+                'image' => '',
+                'desc' => 'Rozsdamentes acél váz, rendkívül éles pengék. Hajszálvékony szeleteléshez vagy julienne vágáshoz.'
+            ],
+            [
+                'name' => 'Smoothie Maker (Hordozható)',
+                'price' => 1500,
+                'image' => '',
+                'desc' => 'Közvetlenül a sportkulacsba turmixol. Csak csavard le a kést, tedd rá a kupakot és már viheted is.'
+            ],
+            [
+                'name' => 'Digitális Precíziós Mérleg',
+                'price' => 500,
+                'image' => '',
+                'desc' => '0.1 gramm pontosságú mérleg. Fűszerekhez, élesztőhöz vagy kávéhoz ideális.'
+            ],
+            [
+                'name' => 'Indukciós Főzőlap (Hordozható)',
+                'price' => 1800,
+                'image' => '',
+                'desc' => 'Ha kell egy extra főzőhely a konyhába vagy rendezvényre. Gyors, energiatakarékos és könnyen tisztítható.'
+            ],
+            [
+                'name' => 'Elektromos Fűszerdaráló',
+                'price' => 1000,
+                'image' => '',
+                'desc' => 'Frissen őrölt bors, tengeri só vagy kömény. Gombnyomásra működik, beépített világítással.'
+            ],
+            [
+                'name' => 'Kenyérszeletelő gép',
+                'price' => 1200,
+                'image' => '',
+                'desc' => 'Masszív fémházas kivitel. Állítható szeletvastagság, kenyérhez, felvágottakhoz vagy kemény sajtokhoz.'
+            ],
+            [
+                'name' => 'Automata Teafőző',
+                'price' => 3000,
+                'image' => '',
+                'desc' => 'Beállítható áztatási idő és hőfok. A kosár automatikusan leereszkedik és felemelkedik, ha kész a tea.'
+            ],
+            [
+                'name' => 'Sous-vide Vízfürdő (Kombinált)',
+                'price' => 4500,
+                'image' => '',
+                'desc' => 'Nem csak egy rúd, hanem egy komplett hőszigetelt tartály. Még pontosabb hőmérséklet-tartás profi húsokhoz.'
             ]
         ];
 
