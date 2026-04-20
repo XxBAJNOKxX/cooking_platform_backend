@@ -122,19 +122,19 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Raclette Sütő (8 személyes)',
                 'price' => 2000,
-                'image' => '',
+                'image' => 'https://a.allegroimg.com/original/110002/c99cad964b769297e2f1de67a9ee/4w1-Grill-elektryczny-stolowy-raclette-opiekacz-na-8-osob-patelni-1400w-Marka-inna',
                 'desc' => 'Közösségi vacsorákhoz! Fent grillezhetsz húsokat, lent a kis lapátokon sajtot olvaszthatsz.'
             ],
             [
                 'name' => 'Rizsfőző (Rice Cooker)',
                 'price' => 1000,
-                'image' => '',
+                'image' => 'https://gammo.hu/storage/product/2694/php33G9hD',
                 'desc' => 'Tökéletes, ragadásmentes rizs minden alkalommal. Melegen tartó funkcióval.'
             ],
             [
                 'name' => 'Fagylaltgép (Kompresszoros)',
                 'price' => 4000,
-                'image' => '',
+                'image' => 'https://hazravalo.hu/img/60391/FAGYIGEP_840349982298_altpic_7/Kompresszoros-fagylaltkeszito-fagylaltkeszito-2-L.webp?time=1749202825',
                 'desc' => 'Készíts házi fagyit, jégkrémet, sorbet-t! Kompresszoros működés, nem kell előhűteni. 1.5 literes tál.'
             ],
             [
