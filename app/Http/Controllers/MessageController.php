@@ -107,6 +107,6 @@ class MessageController extends Controller
 
         $message->delete();
 
-        return response()->json(['message' => 'Message deleted successfully.'], 200);
+        return response()->json(['message' => 'Az üzenet sikeresen törölve lett.'], 200);
     }
 }

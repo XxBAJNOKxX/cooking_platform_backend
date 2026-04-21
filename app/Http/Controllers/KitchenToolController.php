@@ -83,7 +83,7 @@ class KitchenToolController extends Controller
 
         $kitchenTool->delete();
 
-        return response()->json(['message' => 'Kitchen tool deleted successfully.']);
+        return response()->json(['message' => 'Az eszköz sikeresen törölve lett.']);
     }
 
     /**

@@ -18,7 +18,7 @@ class MediaController extends Controller
         $path = $request->file('file')->store($folder, 'public');
 
         return response()->json([
-            'message' => 'File uploaded successfully',
+            'message' => 'Fájl sikeresen feltöltve.',
             'url' => url(Storage::url($path)),
             'path' => $path
         ], 201);

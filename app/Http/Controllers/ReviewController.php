@@ -83,6 +83,6 @@ class ReviewController extends Controller
 
         $review->delete();
 
-        return response()->json(['message' => 'Review deleted successfully.']);
+        return response()->json(['message' => 'Az értékelés sikeresen törölve lett.']);
     }
 }

@@ -181,6 +181,6 @@ class RecipeController extends Controller
 
         $recipe->delete();
 
-        return response()->json(['message' => 'Recipe deleted successfully.']);
+        return response()->json(['message' => 'A recept sikeresen törölve lett.']);
     }
 }

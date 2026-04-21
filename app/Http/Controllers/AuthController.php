@@ -28,7 +28,7 @@ class AuthController extends Controller
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
-            'message' => 'Registration successful',
+            'message' => 'Sikeres regisztráció',
             'access_token' => $token,
             'token_type' => 'Bearer',
             'user' => UserResource::self($user)
@@ -70,7 +70,7 @@ class AuthController extends Controller
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
-            'message' => 'Login successful',
+            'message' => 'Sikeres bejelentkezés',
             'access_token' => $token,
             'token_type' => 'Bearer',
             'user' => UserResource::self($user)
@@ -82,7 +82,7 @@ class AuthController extends Controller
         $request->user()->currentAccessToken()->delete();
 
         return response()->json([
-            'message' => 'Logged out successfully'
+            'message' => 'Sikeres kijelentkezés'
         ]);
     }
 }
