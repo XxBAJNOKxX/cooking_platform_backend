@@ -38,17 +38,17 @@ class MealPlanController extends Controller
             'servings' => ['nullable', 'integer', 'min:1', 'max:100'],
         ]);
 
-        $exists = $request->user()->mealPlans()
-            ->where('planned_date', $validated['planned_date'])
-            ->where('meal_type', $validated['meal_type'])
-            ->exists();
+        // $exists = $request->user()->mealPlans()
+        //     ->where('planned_date', $validated['planned_date'])
+        //     ->where('meal_type', $validated['meal_type'])
+        //     ->exists();
 
-        if ($exists) {
-            return response()->json([
-                'message' => 'Ezen a napon ehhez az étkezéshez már van tervezett recept.',
-                'errors' => ['meal_type' => ['Ezen a napon ehhez az étkezéshez már van tervezett recept.']],
-            ], 422);
-        }
+        // if ($exists) {
+        //     return response()->json([
+        //         'message' => 'Ezen a napon ehhez az étkezéshez már van tervezett recept.',
+        //         'errors' => ['meal_type' => ['Ezen a napon ehhez az étkezéshez már van tervezett recept.']],
+        //     ], 422);
+        // }
 
         $mealPlan = $request->user()->mealPlans()->create($validated);
 
