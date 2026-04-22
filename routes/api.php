@@ -75,7 +75,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('messages/conversations/{partner}/mark-read', [MessageController::class, 'markConversationRead'])
         ->whereNumber('partner');
     Route::get('messages', [MessageController::class, 'index']);
-    Route::post('messages', [MessageController::class, 'store']);
+    Route::post('messages', [MessageController::class, 'store'])->middleware('throttle:60,1');
     Route::get('messages/{message}', [MessageController::class, 'show']);
     Route::put('messages/{message}', [MessageController::class, 'update']);
     Route::delete('messages/{message}', [MessageController::class, 'destroy']);

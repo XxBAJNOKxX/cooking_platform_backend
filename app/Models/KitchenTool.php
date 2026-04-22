@@ -2,9 +2,12 @@
 
 namespace App\Models;
 
+use App\Observers\KitchenToolObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+#[ObservedBy(KitchenToolObserver::class)]
 class KitchenTool extends Model
 {
     use HasFactory;

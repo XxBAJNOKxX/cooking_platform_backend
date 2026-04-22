@@ -20,7 +20,8 @@ class ShoppingListController extends Controller
 
         $mealPlans = $request->user()->mealPlans()
             ->with(['recipe.ingredients'])
-            ->whereBetween('planned_date', [$validated['start_date'], $validated['end_date']])
+            ->whereDate('planned_date', '>=', $validated['start_date'])
+            ->whereDate('planned_date', '<=', $validated['end_date'])
             ->orderBy('planned_date')
             ->get();
 
