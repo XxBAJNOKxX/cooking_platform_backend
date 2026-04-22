@@ -59,14 +59,21 @@ class UserResource extends JsonResource
 
         $isSelf = $this->forceSelf ?? ($request->user()?->id === $this->id);
 
+        $viewer = $request->user();
+        $viewerIsAdmin = $viewer && (bool) ($viewer->getAttributes()['is_admin'] ?? false);
+        $selfIsAdmin = (bool) ($this->resource->getAttributes()['is_admin'] ?? false);
+        $verifiedAt = $this->resource->getAttributes()['email_verified_at'] ?? null;
+
         return [
             'id' => $this->id,
             'username' => $this->username,
-            'email' => $isSelf ? $this->email : null,
+            'email' => ($isSelf || $viewerIsAdmin) ? $this->email : null,
             'phone' => $isSelf ? $this->phone : null,
             'bio' => $this->bio,
             'avatar_url' => $this->avatar_url,
             'joined_at' => $this->created_at?->format('Y-m-d'),
+            'is_verified' => $isSelf ? ($verifiedAt !== null) : null,
+            'is_admin' => ($isSelf || $viewerIsAdmin) ? $selfIsAdmin : null,
         ];
     }
 }

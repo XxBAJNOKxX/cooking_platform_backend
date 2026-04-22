@@ -23,13 +23,22 @@ class DatabaseSeeder extends Seeder
     {
         DB::transaction(function () {
 
-            // 1. Tesztfelhasználó
-            $this->command->info("1. TesztElek és felhasználók létrehozása...");
+            // 1. Tesztfelhasználó + admin
+            $this->command->info("1. TesztElek, admin és felhasználók létrehozása...");
             $mainUser = User::factory()->create([
                 'username' => 'TesztElek',
                 'email' => 'test@test.com',
                 'password' => bcrypt('password'),
                 'bio' => 'Imádok főzni, gyere nézd meg a receptjeimet!',
+                'is_admin' => false,
+            ]);
+
+            $adminUser = User::factory()->create([
+                'username' => 'admin',
+                'email' => 'admin@test.com',
+                'password' => bcrypt('admin'),
+                'bio' => 'Adminisztrátor.',
+                'is_admin' => true,
             ]);
 
             // Név adatbázis
@@ -77,7 +86,7 @@ class DatabaseSeeder extends Seeder
 
             // 2. Receptek beolvasása
             $this->command->info("2. Receptek beolvasása a JSON fájlból...");
-            $filePath = 'scraped_recipes.json';
+            $filePath = 'scraped_recipes_clean.json';
 
             if (!Storage::disk('local')->exists($filePath)) {
                 $this->command->error("Hiba: {$filePath} nem található!");

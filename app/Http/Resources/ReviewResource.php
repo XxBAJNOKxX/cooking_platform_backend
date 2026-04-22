@@ -19,6 +19,11 @@ class ReviewResource extends JsonResource
             'rating'     => (int) $this->rating,
             'comment'    => $this->comment,
             'photo_url'  => $this->photo_url,
+            'recipe_id'  => $this->recipe_id,
+            'recipe'     => $this->whenLoaded('recipe', fn () => [
+                'id'    => $this->recipe->id,
+                'title' => $this->recipe->title,
+            ]),
             'user'       => UserResource::slim($this->whenLoaded('user')),
             'created_at' => $this->created_at?->format('Y-m-d H:i:s'),
         ];

@@ -3,16 +3,26 @@
 namespace App\Http\Controllers;
 
 use App\Models\Ingredient;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
 class IngredientController extends Controller
 {
+    use AuthorizesRequests;
+
     public function index(Request $request)
     {
         $query = Ingredient::query();
 
         if ($request->filled('search')) {
             $query->where('name', 'like', '%' . $request->input('search') . '%');
+        }
+
+        $perPage = (int) $request->input('per_page', 0);
+        if ($perPage > 0) {
+            return response()->json(
+                $query->orderBy('name')->paginate(min($perPage, 100))
+            );
         }
 
         return response()->json([
@@ -34,5 +44,29 @@ class IngredientController extends Controller
         return response()->json([
             'data' => $ingredient
         ], 201);
+    }
+
+    public function update(Request $request, Ingredient $ingredient)
+    {
+        $this->authorize('update', $ingredient);
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'min:2', 'max:60'],
+        ]);
+
+        $ingredient->update([
+            'name' => mb_strtolower(trim($validated['name']), 'UTF-8'),
+        ]);
+
+        return response()->json(['data' => $ingredient]);
+    }
+
+    public function destroy(Ingredient $ingredient)
+    {
+        $this->authorize('delete', $ingredient);
+
+        $ingredient->delete();
+
+        return response()->json(['message' => 'Hozzávaló törölve.']);
     }
 }

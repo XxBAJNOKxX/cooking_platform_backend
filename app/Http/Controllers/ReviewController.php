@@ -15,10 +15,19 @@ class ReviewController extends Controller
 
     public function index(Request $request)
     {
-        $query = Review::with('user');
+        $query = Review::with(['user', 'recipe:id,title']);
 
         if ($request->filled('recipe_id')) {
             $query->where('recipe_id', $request->input('recipe_id'));
+        }
+
+        if ($request->filled('search')) {
+            $s = $request->input('search');
+            $query->where(function ($w) use ($s) {
+                $w->where('comment', 'like', "%{$s}%")
+                    ->orWhereHas('user', fn ($q) => $q->where('username', 'like', "%{$s}%"))
+                    ->orWhereHas('recipe', fn ($q) => $q->where('title', 'like', "%{$s}%"));
+            });
         }
 
         $perPage = min($request->integer('per_page', 15), 100);

@@ -3,11 +3,32 @@
 namespace App\Http\Controllers;
 
 use App\Models\Unit;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Http\Request;
 
 class UnitController extends Controller
 {
-    public function index()
+    use AuthorizesRequests;
+
+    public function index(Request $request)
     {
+        // Admin tab: paginated with search, returns full rows with IDs.
+        if ($request->boolean('paginate') || $request->filled('search')) {
+            $q = Unit::query();
+            if ($request->filled('search')) {
+                $q->where('name', 'like', '%' . $request->input('search') . '%');
+            }
+            $perPage = min($request->integer('per_page', 20), 100);
+            return response()->json($q->orderBy('name')->paginate($perPage));
+        }
+
+        // Admin panel "full" fetch — whole list with IDs in one shot.
+        if ($request->boolean('full')) {
+            return response()->json([
+                'data' => Unit::orderBy('name')->get(['id', 'name']),
+            ]);
+        }
+
         return response()->json([
             'data' => Unit::orderBy('name')->pluck('name'),
         ]);
@@ -24,5 +45,27 @@ class UnitController extends Controller
         $unit = Unit::firstOrCreate(['name' => $name]);
 
         return response()->json(['data' => $unit->name], 201);
+    }
+
+    public function update(Request $request, Unit $unit)
+    {
+        $this->authorize('update', $unit);
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'min:1', 'max:50'],
+        ]);
+
+        $unit->update(['name' => mb_strtolower(trim($validated['name']))]);
+
+        return response()->json(['data' => $unit]);
+    }
+
+    public function destroy(Unit $unit)
+    {
+        $this->authorize('delete', $unit);
+
+        $unit->delete();
+
+        return response()->json(['message' => 'Egység törölve.']);
     }
 }

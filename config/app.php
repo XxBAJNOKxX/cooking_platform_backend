@@ -82,6 +82,12 @@ return [
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
+    /*
+    | SPA frontend base URL used when building links inside emails
+    | (password reset, OTP, etc).
+    */
+    'frontend_url' => env('APP_FRONTEND_URL', 'http://localhost:5173'),
+
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
     /*
