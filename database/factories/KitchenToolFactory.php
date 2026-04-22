@@ -7,6 +7,73 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 class KitchenToolFactory extends Factory
 {
+    /** @var array<int, array{city:string, county:string, lat:float, lng:float}>|null */
+    private static ?array $placesCache = null;
+
+    /**
+     * Catalog of seed addresses shared with seeders so that multiple tools
+     * belonging to the same user can live at the same address.
+     *
+     * @return array<int, array{city:string, county:string, lat:float, lng:float}>
+     */
+    public static function placesCatalog(): array
+    {
+        return self::$placesCache ??= [
+            ['city' => 'Budapest, XI. kerület', 'county' => 'Pest', 'lat' => 47.4760, 'lng' => 19.0435],
+            ['city' => 'Budapest, XIII. kerület', 'county' => 'Pest', 'lat' => 47.5186, 'lng' => 19.0682],
+            ['city' => 'Budapest, III. kerület', 'county' => 'Pest', 'lat' => 47.5404, 'lng' => 19.0551],
+            ['city' => 'Budapest, XIV. kerület', 'county' => 'Pest', 'lat' => 47.5300, 'lng' => 19.0831],
+            ['city' => 'Budapest, II. kerület', 'county' => 'Pest', 'lat' => 47.5255, 'lng' => 19.0064],
+            ['city' => 'Budapest, VII. kerület', 'county' => 'Pest', 'lat' => 47.5015, 'lng' => 19.0768],
+            ['city' => 'Budapest, VIII. kerület', 'county' => 'Pest', 'lat' => 47.5005, 'lng' => 19.0664],
+            ['city' => 'Debrecen', 'county' => 'Hajdú-Bihar', 'lat' => 47.5316, 'lng' => 21.6273],
+            ['city' => 'Szeged', 'county' => 'Csongrád-Csanád', 'lat' => 46.2530, 'lng' => 20.1414],
+            ['city' => 'Pécs', 'county' => 'Baranya', 'lat' => 46.0727, 'lng' => 18.2323],
+            ['city' => 'Győr', 'county' => 'Győr-Moson-Sopron', 'lat' => 47.6875, 'lng' => 17.6504],
+            ['city' => 'Miskolc', 'county' => 'Borsod-Abaúj-Zemplén', 'lat' => 48.1035, 'lng' => 20.7784],
+            ['city' => 'Eger', 'county' => 'Heves', 'lat' => 47.9025, 'lng' => 20.3772],
+            ['city' => 'Veszprém', 'county' => 'Veszprém', 'lat' => 47.0931, 'lng' => 17.9093],
+            ['city' => 'Székesfehérvár', 'county' => 'Fejér', 'lat' => 47.1899, 'lng' => 18.4103],
+            ['city' => 'Kecskemét', 'county' => 'Bács-Kiskun', 'lat' => 46.9061, 'lng' => 19.6912],
+            ['city' => 'Nyíregyháza', 'county' => 'Szabolcs-Szatmár-Bereg', 'lat' => 47.9553, 'lng' => 21.7167],
+            ['city' => 'Sopron', 'county' => 'Győr-Moson-Sopron', 'lat' => 47.6833, 'lng' => 16.5833],
+            ['city' => 'Békéscsaba', 'county' => 'Békés', 'lat' => 46.6833, 'lng' => 21.1000],
+            ['city' => 'Szolnok', 'county' => 'Jász-Nagykun-Szolnok', 'lat' => 47.1667, 'lng' => 20.2000],
+            ['city' => 'Kaposvár', 'county' => 'Somogy', 'lat' => 46.3667, 'lng' => 17.8000],
+        ];
+    }
+
+    /**
+     * Build a single full address row (with street/number/postal code + jitter).
+     * Used by both the factory and seeders — the latter so that every tool
+     * belonging to one user lands at the same address.
+     *
+     * @return array{country:string, county:string, city:string, postal_code:string, street:string, house_number:string, address:string, latitude:float, longitude:float}
+     */
+    public static function pickAddress(): array
+    {
+        $p = fake()->randomElement(self::placesCatalog());
+
+        $jitterLat = (mt_rand() / mt_getrandmax() - 0.5) * 0.05;
+        $jitterLng = (mt_rand() / mt_getrandmax() - 0.5) * 0.05;
+
+        $street = fake()->streetName();
+        $houseNumber = (string) fake()->numberBetween(1, 150);
+        $postalCode = str_pad((string) fake()->numberBetween(1000, 9999), 4, '0', STR_PAD_LEFT);
+
+        return [
+            'country'      => 'Magyarország',
+            'county'       => $p['county'],
+            'city'         => $p['city'],
+            'postal_code'  => $postalCode,
+            'street'       => $street,
+            'house_number' => $houseNumber,
+            'address'      => "{$p['city']}, {$street} {$houseNumber}",
+            'latitude'     => round($p['lat'] + $jitterLat, 6),
+            'longitude'    => round($p['lng'] + $jitterLng, 6),
+        ];
+    }
+
     public function definition(): array
     {
         // 30+ valós konyhagép konkrét képekkel
@@ -259,57 +326,15 @@ class KitchenToolFactory extends Factory
             ]
         ];
 
-        // 20+ város és kerület
-        $places = [
-            ['city' => 'Budapest, XI. kerület', 'county' => 'Pest', 'lat' => 47.4760, 'lng' => 19.0435],
-            ['city' => 'Budapest, XIII. kerület', 'county' => 'Pest', 'lat' => 47.5186, 'lng' => 19.0682],
-            ['city' => 'Budapest, III. kerület', 'county' => 'Pest', 'lat' => 47.5404, 'lng' => 19.0551],
-            ['city' => 'Budapest, XIV. kerület', 'county' => 'Pest', 'lat' => 47.5300, 'lng' => 19.0831],
-            ['city' => 'Budapest, II. kerület', 'county' => 'Pest', 'lat' => 47.5255, 'lng' => 19.0064],
-            ['city' => 'Budapest, VII. kerület', 'county' => 'Pest', 'lat' => 47.5015, 'lng' => 19.0768],
-            ['city' => 'Budapest, VIII. kerület', 'county' => 'Pest', 'lat' => 47.5005, 'lng' => 19.0664],
-            ['city' => 'Debrecen', 'county' => 'Hajdú-Bihar', 'lat' => 47.5316, 'lng' => 21.6273],
-            ['city' => 'Szeged', 'county' => 'Csongrád-Csanád', 'lat' => 46.2530, 'lng' => 20.1414],
-            ['city' => 'Pécs', 'county' => 'Baranya', 'lat' => 46.0727, 'lng' => 18.2323],
-            ['city' => 'Győr', 'county' => 'Győr-Moson-Sopron', 'lat' => 47.6875, 'lng' => 17.6504],
-            ['city' => 'Miskolc', 'county' => 'Borsod-Abaúj-Zemplén', 'lat' => 48.1035, 'lng' => 20.7784],
-            ['city' => 'Eger', 'county' => 'Heves', 'lat' => 47.9025, 'lng' => 20.3772],
-            ['city' => 'Veszprém', 'county' => 'Veszprém', 'lat' => 47.0931, 'lng' => 17.9093],
-            ['city' => 'Székesfehérvár', 'county' => 'Fejér', 'lat' => 47.1899, 'lng' => 18.4103],
-            ['city' => 'Kecskemét', 'county' => 'Bács-Kiskun', 'lat' => 46.9061, 'lng' => 19.6912],
-            ['city' => 'Nyíregyháza', 'county' => 'Szabolcs-Szatmár-Bereg', 'lat' => 47.9553, 'lng' => 21.7167],
-            ['city' => 'Sopron', 'county' => 'Győr-Moson-Sopron', 'lat' => 47.6833, 'lng' => 16.5833],
-            ['city' => 'Békéscsaba', 'county' => 'Békés', 'lat' => 46.6833, 'lng' => 21.1000],
-            ['city' => 'Szolnok', 'county' => 'Jász-Nagykun-Szolnok', 'lat' => 47.1667, 'lng' => 20.2000],
-            ['city' => 'Kaposvár', 'county' => 'Somogy', 'lat' => 46.3667, 'lng' => 17.8000],
-        ];
-
         $tool = fake()->randomElement($realTools);
-        $p = fake()->randomElement($places);
 
-        $jitterLat = (mt_rand() / mt_getrandmax() - 0.5) * 0.05;
-        $jitterLng = (mt_rand() / mt_getrandmax() - 0.5) * 0.05;
-
-        $street = fake()->streetName();
-        $houseNumber = (string) fake()->numberBetween(1, 150);
-        $postalCode = str_pad((string) fake()->numberBetween(1000, 9999), 4, '0', STR_PAD_LEFT);
-
-        return [
+        return array_merge(self::pickAddress(), [
             'user_id' => User::factory(),
             'name' => $tool['name'],
             'description' => $tool['desc'],
             'image_url' => $tool['image'],
             'price_per_day' => $tool['price'] + fake()->randomElement([-500, -200, 0, 500, 1000]),
-            'country' => 'Magyarország',
-            'county' => $p['county'],
-            'city' => $p['city'],
-            'postal_code' => $postalCode,
-            'street' => $street,
-            'house_number' => $houseNumber,
-            'address' => "{$p['city']}, {$street} {$houseNumber}",
-            'latitude' => round($p['lat'] + $jitterLat, 6),
-            'longitude' => round($p['lng'] + $jitterLng, 6),
             'is_available' => fake()->boolean(80),
-        ];
+        ]);
     }
 }

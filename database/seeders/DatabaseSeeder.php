@@ -11,6 +11,7 @@ use App\Models\Recipe;
 use App\Models\Review;
 use App\Models\User;
 use App\Models\Unit;
+use Database\Factories\KitchenToolFactory;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -160,9 +161,13 @@ class DatabaseSeeder extends Seeder
             // 3. Eszközök generálása
             $this->command->info("3. Eszközpiac feltöltése...");
             foreach ($users as $user) {
-                // kb a felhasználók 70%-a ad bérbe 1-4 eszközt
+                // kb a felhasználók 70%-a ad bérbe 1-4 eszközt — egy felhasználó
+                // minden eszköze ugyanarra a címre kerüljön.
                 if (rand(1, 100) <= 70) {
-                    KitchenTool::factory(rand(1, 4))->create(['user_id' => $user->id]);
+                    $address = KitchenToolFactory::pickAddress();
+                    KitchenTool::factory(rand(1, 4))->create(array_merge($address, [
+                        'user_id' => $user->id,
+                    ]));
                 }
             }
             $allTools = KitchenTool::all();
