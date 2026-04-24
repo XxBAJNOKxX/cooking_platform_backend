@@ -7,6 +7,9 @@ use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use App\Http\Resources\MessageResource;
 
+/**
+ * Privát üzenetek (beszélgetések, küldés, olvasottság).
+ */
 class MessageController extends Controller
 {
     use AuthorizesRequests;

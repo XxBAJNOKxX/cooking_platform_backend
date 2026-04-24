@@ -7,6 +7,9 @@ use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use App\Http\Resources\MealPlanResource;
 
+/**
+ * Heti étkezési terv (naptár) CRUD.
+ */
 class MealPlanController extends Controller
 {
     use AuthorizesRequests;

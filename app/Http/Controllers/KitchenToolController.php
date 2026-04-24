@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\EscapesLikeSearch;
 use App\Models\KitchenTool;
 use App\Models\Message;
 use Illuminate\Http\Request;
@@ -9,16 +10,20 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use App\Http\Resources\KitchenToolResource;
 use App\Http\Resources\MessageResource;
 
+/**
+ * Konyhai eszköz-kölcsönzés CRUD + állapotváltások (elérhető / kikölcsönözve).
+ */
 class KitchenToolController extends Controller
 {
     use AuthorizesRequests;
+    use EscapesLikeSearch;
 
     public function index(Request $request)
     {
         $query = KitchenTool::with('user');
 
         if ($request->filled('search')) {
-            $search = $request->input('search');
+            $search = $this->escapeLike($request->input('search'));
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
                     ->orWhere('description', 'like', "%{$search}%")
@@ -172,29 +177,28 @@ class KitchenToolController extends Controller
 
     private function validateToolInput(Request $request, bool $partial = false): array
     {
-        $required = $partial ? 'sometimes|required' : 'required';
-        $nullable = 'nullable';
+        $required = $partial ? ['sometimes', 'required'] : ['required'];
 
         return $request->validate([
-            'name'          => ["{$required}", 'string', 'max:255'],
-            'description'   => [$nullable, 'string'],
-            'image_url'     => [$nullable, 'url', 'max:1024'],
-            'price_per_day' => ["{$required}", 'numeric', 'min:0'],
+            'name'          => [...$required, 'string', 'max:255'],
+            'description'   => ['nullable', 'string'],
+            'image_url'     => ['nullable', 'url', 'max:1024'],
+            'price_per_day' => [...$required, 'numeric', 'min:0'],
 
             // Structured address
-            'country'       => [$nullable, 'string', 'max:100'],
-            'county'        => [$nullable, 'string', 'max:120'],
-            'city'          => [$partial ? 'sometimes' : 'required', 'string', 'max:120'],
-            'postal_code'   => [$nullable, 'string', 'max:20'],
-            'street'        => [$nullable, 'string', 'max:200'],
-            'house_number'  => [$nullable, 'string', 'max:30'],
+            'country'       => ['nullable', 'string', 'max:100'],
+            'county'        => ['nullable', 'string', 'max:120'],
+            'city'          => [...$required, 'string', 'max:120'],
+            'postal_code'   => ['nullable', 'string', 'max:20'],
+            'street'        => ['nullable', 'string', 'max:200'],
+            'house_number'  => ['nullable', 'string', 'max:30'],
 
             // Kept for backwards compatibility / one-line display
-            'address'       => [$nullable, 'string', 'max:255'],
+            'address'       => ['nullable', 'string', 'max:255'],
 
-            'latitude'      => [$partial ? 'sometimes' : 'required', 'numeric', 'between:-90,90'],
-            'longitude'     => [$partial ? 'sometimes' : 'required', 'numeric', 'between:-180,180'],
-            'is_available'  => [$nullable, 'boolean'],
+            'latitude'      => [...$required, 'numeric', 'between:-90,90'],
+            'longitude'     => [...$required, 'numeric', 'between:-180,180'],
+            'is_available'  => ['nullable', 'boolean'],
         ]);
     }
 }

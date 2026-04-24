@@ -6,6 +6,9 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\MissingValue;
 
+/**
+ * Eszköz szerializáció — detailed módban címmel és (nem-tulajdonos esetén) zajosított koordinátával.
+ */
 class KitchenToolResource extends JsonResource
 {
     protected bool $detailed = false;

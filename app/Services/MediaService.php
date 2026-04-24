@@ -4,6 +4,9 @@ namespace App\Services;
 
 use Illuminate\Support\Facades\Storage;
 
+/**
+ * Media-fájl törlés segéd — csak a saját public disk-en lévő URL-ek esetén.
+ */
 class MediaService
 {
     /**

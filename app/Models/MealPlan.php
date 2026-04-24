@@ -5,6 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * Tervezett étkezés — felhasználó × recept × dátum × típus.
+ */
 class MealPlan extends Model
 {
     use HasFactory;

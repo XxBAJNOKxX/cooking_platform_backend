@@ -2,20 +2,25 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\EscapesLikeSearch;
 use App\Models\Ingredient;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
+/**
+ * Hozzávalók katalógusa (autocomplete + admin CRUD).
+ */
 class IngredientController extends Controller
 {
     use AuthorizesRequests;
+    use EscapesLikeSearch;
 
     public function index(Request $request)
     {
         $query = Ingredient::query();
 
         if ($request->filled('search')) {
-            $query->where('name', 'like', '%' . $request->input('search') . '%');
+            $query->where('name', 'like', '%' . $this->escapeLike($request->input('search')) . '%');
         }
 
         $perPage = (int) $request->input('per_page', 0);

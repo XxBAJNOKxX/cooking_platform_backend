@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
+/**
+ * Alkalmazás service provider — strict Eloquent + admin Gate::before bypass.
+ */
 class AppServiceProvider extends ServiceProvider
 {
     /**

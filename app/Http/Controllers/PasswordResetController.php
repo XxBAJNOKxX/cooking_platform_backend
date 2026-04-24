@@ -8,6 +8,9 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * Elfelejtett jelszó folyamat: reset-link küldés + új jelszó beállítás.
+ */
 class PasswordResetController extends Controller
 {
     /**

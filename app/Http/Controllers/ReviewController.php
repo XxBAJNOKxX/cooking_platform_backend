@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\EscapesLikeSearch;
 use App\Models\Recipe;
 use App\Models\Review;
 use Illuminate\Http\Request;
@@ -9,9 +10,13 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Validation\Rule;
 use App\Http\Resources\ReviewResource;
 
+/**
+ * Recept-értékelések (csillag + komment) CRUD.
+ */
 class ReviewController extends Controller
 {
     use AuthorizesRequests;
+    use EscapesLikeSearch;
 
     public function index(Request $request)
     {
@@ -22,7 +27,7 @@ class ReviewController extends Controller
         }
 
         if ($request->filled('search')) {
-            $s = $request->input('search');
+            $s = $this->escapeLike($request->input('search'));
             $query->where(function ($w) use ($s) {
                 $w->where('comment', 'like', "%{$s}%")
                     ->orWhereHas('user', fn ($q) => $q->where('username', 'like', "%{$s}%"))

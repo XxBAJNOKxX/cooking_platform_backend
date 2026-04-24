@@ -2,13 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\EscapesLikeSearch;
 use App\Models\Unit;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
+/**
+ * Mértékegységek katalógusa (ek, tk, g, stb.) — publikus lista + admin CRUD.
+ */
 class UnitController extends Controller
 {
     use AuthorizesRequests;
+    use EscapesLikeSearch;
 
     public function index(Request $request)
     {
@@ -16,7 +21,7 @@ class UnitController extends Controller
         if ($request->boolean('paginate') || $request->filled('search')) {
             $q = Unit::query();
             if ($request->filled('search')) {
-                $q->where('name', 'like', '%' . $request->input('search') . '%');
+                $q->where('name', 'like', '%' . $this->escapeLike($request->input('search')) . '%');
             }
             $perPage = min($request->integer('per_page', 20), 100);
             return response()->json($q->orderBy('name')->paginate($perPage));

@@ -6,6 +6,9 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\MissingValue;
 
+/**
+ * Recept szerializáció — summary / default / detailed módokkal.
+ */
 class RecipeResource extends JsonResource
 {
     protected string $mode = 'default';

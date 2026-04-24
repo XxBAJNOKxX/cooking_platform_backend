@@ -6,6 +6,9 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\MissingValue;
 
+/**
+ * Értékelés szerializáció (csillag + komment + fotó + szerző).
+ */
 class ReviewResource extends JsonResource
 {
     public function toArray(Request $request): array

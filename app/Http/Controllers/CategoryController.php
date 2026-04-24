@@ -2,14 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\EscapesLikeSearch;
 use App\Models\Category;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 
+/**
+ * Recept-kategóriák listázása és admin kezelése.
+ */
 class CategoryController extends Controller
 {
     use AuthorizesRequests;
+    use EscapesLikeSearch;
 
     public function index(Request $request)
     {
@@ -18,7 +23,7 @@ class CategoryController extends Controller
         if ($request->boolean('paginate') || $request->filled('search')) {
             $q = Category::query();
             if ($request->filled('search')) {
-                $q->where('name', 'like', '%' . $request->input('search') . '%');
+                $q->where('name', 'like', '%' . $this->escapeLike($request->input('search')) . '%');
             }
             $perPage = min($request->integer('per_page', 20), 100);
             return response()->json($q->orderBy('name')->paginate($perPage));

@@ -5,6 +5,9 @@ namespace App\Observers;
 use App\Models\User;
 use App\Observers\Concerns\CleansMediaAttribute;
 
+/**
+ * User update/delete esetén törli a régi/árva avatar fájlt a public storage-ból.
+ */
 class UserObserver
 {
     use CleansMediaAttribute;

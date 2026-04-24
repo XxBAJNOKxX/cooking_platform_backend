@@ -8,6 +8,8 @@ use App\Models\Recipe;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
+ * Seed factory étkezési tervekhez (random dátum + étkezés-típus).
+ *
  * @extends Factory<MealPlan>
  */
 class MealPlanFactory extends Factory

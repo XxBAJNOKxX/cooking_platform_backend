@@ -7,6 +7,9 @@ use App\Models\User;
 use App\Notifications\OtpCodeNotification;
 use Illuminate\Support\Facades\Hash;
 
+/**
+ * OTP kód generálás (kibocsátás) és ellenőrzés (hash-alapú).
+ */
 class OtpService
 {
     public const EXPIRES_MINUTES = 10;

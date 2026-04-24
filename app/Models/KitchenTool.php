@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 #[ObservedBy(KitchenToolObserver::class)]
+/**
+ * Kölcsönözhető konyhai eszköz (cím, ár, GPS, tulajdonos).
+ */
 class KitchenTool extends Model
 {
     use HasFactory;

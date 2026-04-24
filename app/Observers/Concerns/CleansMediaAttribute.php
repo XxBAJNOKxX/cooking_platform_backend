@@ -5,6 +5,9 @@ namespace App\Observers\Concerns;
 use App\Services\MediaService;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * Observer helper: média-attribútum változása/törlése esetén törli a régi fájlt.
+ */
 trait CleansMediaAttribute
 {
     /**

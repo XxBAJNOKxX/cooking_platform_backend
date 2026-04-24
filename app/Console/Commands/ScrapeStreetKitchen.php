@@ -6,6 +6,9 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 
+/**
+ * Street Kitchen receptek scrape-elése és JSON-be mentése (dev seed forrás).
+ */
 class ScrapeStreetKitchen extends Command
 {
     /**

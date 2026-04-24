@@ -6,6 +6,9 @@ use App\Http\Resources\RecipeResource;
 use App\Models\Recipe;
 use Illuminate\Http\Request;
 
+/**
+ * Kedvenc receptek listázása és toggle művelet.
+ */
 class FavoriteController extends Controller
 {
     public function index(Request $request)

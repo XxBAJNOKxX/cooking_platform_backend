@@ -5,6 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * Hozzávaló (pl. „liszt”) — many-to-many a receptekkel, pivot: mennyiség + egység.
+ */
 class Ingredient extends Model
 {
     use HasFactory;

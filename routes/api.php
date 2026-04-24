@@ -31,6 +31,7 @@ Route::middleware('throttle:10,1')->group(function () {
 });
 
 Route::get('recipes', [RecipeController::class, 'index']);
+Route::get('recipes/daily', [RecipeController::class, 'daily']);
 Route::get('recipes/{recipe}', [RecipeController::class, 'show']);
 
 Route::get('kitchen-tools', [KitchenToolController::class, 'index']);
@@ -59,7 +60,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('reviews/{review}', [ReviewController::class, 'show']);
     Route::get('shopping-list', [ShoppingListController::class, 'generateShoppingList']);
     Route::get('favorites', [FavoriteController::class, 'index']);
-    Route::post('favorites/{recipe}/toggle', [FavoriteController::class, 'toggle']);
+    Route::post('favorites/{recipe}/toggle', [FavoriteController::class, 'toggle'])->middleware('throttle:60,1');
 
     Route::get('messages/unread-count', [MessageController::class, 'unreadCount']);
     Route::get('messages', [MessageController::class, 'index']);
@@ -75,35 +76,36 @@ Route::middleware(['auth:sanctum', 'verified.otp'])->group(function () {
 
     Route::post('/upload', [MediaController::class, 'uploadMediaFile'])->middleware('throttle:30,1');
 
-    Route::post('recipes', [RecipeController::class, 'store']);
-    Route::put('recipes/{recipe}', [RecipeController::class, 'update']);
-    Route::delete('recipes/{recipe}', [RecipeController::class, 'destroy']);
+    Route::post('recipes', [RecipeController::class, 'store'])->middleware('throttle:30,1');
+    Route::put('recipes/{recipe}', [RecipeController::class, 'update'])->middleware('throttle:60,1');
+    Route::delete('recipes/{recipe}', [RecipeController::class, 'destroy'])->middleware('throttle:30,1');
 
     Route::post('ingredients', [IngredientController::class, 'store'])->middleware('throttle:20,1');
 
     Route::post('units', [UnitController::class, 'store'])->middleware('throttle:20,1');
     Route::post('categories', [CategoryController::class, 'store'])->middleware('throttle:20,1');
 
-    Route::post('kitchen-tools', [KitchenToolController::class, 'store']);
-    Route::put('kitchen-tools/{kitchen_tool}', [KitchenToolController::class, 'update']);
-    Route::delete('kitchen-tools/{kitchen_tool}', [KitchenToolController::class, 'destroy']);
-    Route::post('kitchen-tools/{kitchen_tool}/rent-out', [KitchenToolController::class, 'markAsRented']);
-    Route::post('kitchen-tools/{kitchen_tool}/mark-available', [KitchenToolController::class, 'markAsAvailable']);
-    Route::put('kitchen-tools/{kitchen_tool}/toggle-availability', [KitchenToolController::class, 'toggleAvailability']);
+    Route::post('kitchen-tools', [KitchenToolController::class, 'store'])->middleware('throttle:20,1');
+    Route::put('kitchen-tools/{kitchen_tool}', [KitchenToolController::class, 'update'])->middleware('throttle:60,1');
+    Route::delete('kitchen-tools/{kitchen_tool}', [KitchenToolController::class, 'destroy'])->middleware('throttle:20,1');
+    Route::post('kitchen-tools/{kitchen_tool}/rent-out', [KitchenToolController::class, 'markAsRented'])->middleware('throttle:30,1');
+    Route::post('kitchen-tools/{kitchen_tool}/mark-available', [KitchenToolController::class, 'markAsAvailable'])->middleware('throttle:30,1');
+    Route::put('kitchen-tools/{kitchen_tool}/toggle-availability', [KitchenToolController::class, 'toggleAvailability'])->middleware('throttle:30,1');
 
-    Route::post('meal-plans', [MealPlanController::class, 'store']);
-    Route::put('meal-plans/{meal_plan}', [MealPlanController::class, 'update']);
-    Route::delete('meal-plans/{meal_plan}', [MealPlanController::class, 'destroy']);
+    Route::post('meal-plans', [MealPlanController::class, 'store'])->middleware('throttle:60,1');
+    Route::put('meal-plans/{meal_plan}', [MealPlanController::class, 'update'])->middleware('throttle:60,1');
+    Route::delete('meal-plans/{meal_plan}', [MealPlanController::class, 'destroy'])->middleware('throttle:60,1');
 
     Route::post('messages/conversations/{partner}/mark-read', [MessageController::class, 'markConversationRead'])
-        ->whereNumber('partner');
+        ->whereNumber('partner')
+        ->middleware('throttle:60,1');
     Route::post('messages', [MessageController::class, 'store'])->middleware('throttle:60,1');
     Route::put('messages/{message}', [MessageController::class, 'update']);
     Route::delete('messages/{message}', [MessageController::class, 'destroy']);
 
-    Route::post('reviews', [ReviewController::class, 'store']);
-    Route::put('reviews/{review}', [ReviewController::class, 'update']);
-    Route::delete('reviews/{review}', [ReviewController::class, 'destroy']);
+    Route::post('reviews', [ReviewController::class, 'store'])->middleware('throttle:20,1');
+    Route::put('reviews/{review}', [ReviewController::class, 'update'])->middleware('throttle:30,1');
+    Route::delete('reviews/{review}', [ReviewController::class, 'destroy'])->middleware('throttle:30,1');
 
     // ── Admin-only lookup + user management (guarded by policies + Gate::before) ──
     Route::put('categories/{category}', [CategoryController::class, 'update']);

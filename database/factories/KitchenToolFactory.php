@@ -5,6 +5,9 @@ namespace Database\Factories;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
+/**
+ * Seed factory eszközökhöz (név, kép, magyar címek katalógusával, GPS koordinátákkal).
+ */
 class KitchenToolFactory extends Factory
 {
     /** @var array<int, array{city:string, county:string, lat:float, lng:float}>|null */
@@ -285,7 +288,7 @@ class KitchenToolFactory extends Factory
             [
                 'name' => 'Smoothie Maker (Hordozható)',
                 'price' => 1500,
-                'image' => 'https://ae01.alicdn.com/kf/H2510a213e1354fb7aa94e483fe347640C/500ML-Portable-Juicers-USB-Electric-Mixer-Fruit-Smoothie-Blender-For-Machine-Food-Processor-Maker-Juice-Extractor.jpg',
+                'image' => 'https://www.schwua.net/cdn/shop/files/wireless-juicer_3cb68bf2-f066-44cd-8a98-2f9384191c23_1024x.jpg?v=1736237560',
                 'desc' => 'Közvetlenül a sportkulacsba turmixol. Csak csavard le a kést, tedd rá a kupakot és már viheted is.'
             ],
             [

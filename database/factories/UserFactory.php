@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
+ * Seed factory felhasználókhoz (random username/email + hash-elt jelszó).
+ *
  * @extends Factory<User>
  */
 class UserFactory extends Factory

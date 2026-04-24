@@ -6,6 +6,9 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\MissingValue;
 
+/**
+ * Üzenet szerializáció — viewer-függő (`is_read` csak a címzettnek).
+ */
 class MessageResource extends JsonResource
 {
     public function toArray(Request $request): array

@@ -6,6 +6,9 @@ use App\Models\Review;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
+/**
+ * Értékelés jogosultságok — szerző szerkesztheti/törölheti, mindenki láthat.
+ */
 class ReviewPolicy
 {
     /**

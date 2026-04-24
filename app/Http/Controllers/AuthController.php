@@ -10,6 +10,9 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * Regisztráció, bejelentkezés, OTP email-verifikáció és kijelentkezés.
+ */
 class AuthController extends Controller
 {
     public function __construct(private OtpService $otp)

@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
+/**
+ * Bevásárlólista-generálás a tervezett étkezésekből (aggregált + receptenként).
+ */
 class ShoppingListController extends Controller
 {
     private const MASS_UNITS = ['g' => 1.0, 'dkg' => 10.0, 'kg' => 1000.0];

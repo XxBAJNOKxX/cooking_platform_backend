@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\EscapesLikeSearch;
 use App\Http\Resources\KitchenToolResource;
 use App\Http\Resources\RecipeResource;
 use App\Http\Resources\UserResource;
@@ -10,9 +11,13 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * Nyilvános user-profil, saját receptek/eszközök listázása + admin kezelés.
+ */
 class UserController extends Controller
 {
     use AuthorizesRequests;
+    use EscapesLikeSearch;
 
     public function show(User $user)
     {
@@ -60,7 +65,7 @@ class UserController extends Controller
         $q = User::query()->withCount(['recipes', 'kitchenTools']);
 
         if ($request->filled('search')) {
-            $s = $request->input('search');
+            $s = $this->escapeLike($request->input('search'));
             $q->where(function ($w) use ($s) {
                 $w->where('username', 'like', "%{$s}%")
                     ->orWhere('email', 'like', "%{$s}%");

@@ -8,6 +8,8 @@ use App\Models\Recipe;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
+ * Seed factory értékelésekhez (csillag + opcionális komment).
+ *
  * @extends Factory<Review>
  */
 class ReviewFactory extends Factory

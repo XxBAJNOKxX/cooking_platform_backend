@@ -6,6 +6,9 @@ use App\Models\KitchenTool;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
+/**
+ * Eszköz jogosultságok — tulajdonos szerkeszthet/törölhet, mindenki láthat.
+ */
 class KitchenToolPolicy
 {
     /**

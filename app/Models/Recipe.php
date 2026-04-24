@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 #[ObservedBy(RecipeObserver::class)]
+/**
+ * Recept — kategóriák, hozzávalók (pivot: mennyiség/egység/csoport), értékelések, kedvencek.
+ */
 class Recipe extends Model
 {
     use HasFactory;

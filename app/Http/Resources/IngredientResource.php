@@ -5,6 +5,9 @@ namespace App\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * Hozzávaló szerializáció — recepthez csatolva a pivot mezők (mennyiség, egység, csoport) is.
+ */
 class IngredientResource extends JsonResource
 {
     /**

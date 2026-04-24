@@ -5,6 +5,9 @@ namespace App\Notifications;
 use Illuminate\Auth\Notifications\ResetPassword as BaseResetPassword;
 use Illuminate\Notifications\Messages\MailMessage;
 
+/**
+ * Jelszó-visszaállító link a frontend reset oldalára (nem a Laravel default).
+ */
 class ResetPasswordNotification extends BaseResetPassword
 {
     public function toMail($notifiable): MailMessage

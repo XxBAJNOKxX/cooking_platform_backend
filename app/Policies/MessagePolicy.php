@@ -6,6 +6,9 @@ use App\Models\Message;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
+/**
+ * Üzenet jogosultságok — feladó/címzett látja+törölheti, címzett jelölheti olvasottnak.
+ */
 class MessagePolicy
 {
     /**

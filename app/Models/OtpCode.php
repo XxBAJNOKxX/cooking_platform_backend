@@ -4,6 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * Email-verifikációs OTP kód (hash-elve tárolva, lejárattal).
+ */
 class OtpCode extends Model
 {
     protected $fillable = [

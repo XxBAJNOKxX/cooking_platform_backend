@@ -5,6 +5,9 @@ namespace App\Observers;
 use App\Models\Review;
 use App\Observers\Concerns\CleansMediaAttribute;
 
+/**
+ * Értékelés update/delete esetén törli a régi/árva fotót a public storage-ból.
+ */
 class ReviewObserver
 {
     use CleansMediaAttribute;

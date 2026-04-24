@@ -13,6 +13,9 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
 #[ObservedBy(UserObserver::class)]
+/**
+ * Alkalmazás-felhasználó — receptek, eszközök, kedvencek, üzenetek tulajdonosa.
+ */
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */

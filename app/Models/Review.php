@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 #[ObservedBy(ReviewObserver::class)]
+/**
+ * Recept-értékelés (1–5 csillag + opcionális komment és fotó).
+ */
 class Review extends Model
 {
     use HasFactory;

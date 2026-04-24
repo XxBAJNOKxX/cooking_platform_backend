@@ -6,6 +6,9 @@ use App\Models\MealPlan;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
+/**
+ * Étkezési terv jogosultságok — csak a saját tulajdonos fér hozzá.
+ */
 class MealPlanPolicy
 {
     /**

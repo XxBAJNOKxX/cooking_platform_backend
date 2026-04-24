@@ -2,14 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\EscapesLikeSearch;
 use App\Models\Recipe;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use App\Http\Resources\RecipeResource;
 
+/**
+ * Receptek CRUD, listázás keresés/szűrés/rendezés támogatással.
+ */
 class RecipeController extends Controller
 {
     use AuthorizesRequests;
+    use EscapesLikeSearch;
 
     public function index(Request $request)
     {
@@ -26,7 +31,7 @@ class RecipeController extends Controller
         }
 
         if ($request->filled('search')) {
-            $search = $request->input('search');
+            $search = $this->escapeLike($request->input('search'));
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
                     ->orWhere('description', 'like', "%{$search}%");
@@ -34,10 +39,15 @@ class RecipeController extends Controller
         }
 
         if ($request->filled('category')) {
-            $category = $request->input('category');
-            $query->whereHas('categories', function ($q) use ($category) {
-                $q->where('name', $category);
-            });
+            $raw = $request->input('category');
+            $names = is_array($raw) ? $raw : explode(',', (string) $raw);
+            $names = array_values(array_filter(array_map('trim', $names), fn ($n) => $n !== ''));
+
+            foreach ($names as $name) {
+                $query->whereHas('categories', function ($q) use ($name) {
+                    $q->where('name', $name);
+                });
+            }
         }
 
         if ($request->filled('max_time')) {
@@ -62,6 +72,22 @@ class RecipeController extends Controller
         $recipes->appends($request->query());
 
         return RecipeResource::collection($recipes);
+    }
+
+    public function daily()
+    {
+        $today = now()->startOfDay();
+        $query = Recipe::with(['user', 'categories'])->where('created_at', '<', $today);
+        $count = $query->count();
+        if ($count === 0) {
+            return response()->json(['data' => null]);
+        }
+
+        $seed = (int) hexdec(substr(md5($today->toDateString()), 0, 8));
+        $offset = $seed % $count;
+        $recipe = $query->orderBy('id')->skip($offset)->take(1)->first();
+
+        return new RecipeResource($recipe);
     }
 
     public function store(Request $request)

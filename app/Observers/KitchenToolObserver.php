@@ -5,6 +5,9 @@ namespace App\Observers;
 use App\Models\KitchenTool;
 use App\Observers\Concerns\CleansMediaAttribute;
 
+/**
+ * Eszköz update/delete esetén törli a régi/árva képfájlt a public storage-ból.
+ */
 class KitchenToolObserver
 {
     use CleansMediaAttribute;

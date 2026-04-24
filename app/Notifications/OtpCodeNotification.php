@@ -6,6 +6,9 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
+/**
+ * 6-jegyű OTP kódot küld emailben (email-verifikáció folyamat).
+ */
 class OtpCodeNotification extends Notification
 {
     use Queueable;

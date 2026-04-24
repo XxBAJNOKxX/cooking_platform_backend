@@ -6,6 +6,9 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\MissingValue;
 
+/**
+ * Étkezési terv szerializáció (dátum, típus, recept summary).
+ */
 class MealPlanResource extends JsonResource
 {
     public function toArray(Request $request): array

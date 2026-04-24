@@ -9,6 +9,9 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
 
+/**
+ * Scrape-elt JSON-ből tölti fel a recepteket (kategóriák + hozzávalók feloldásával).
+ */
 class JsonRecipeSeeder extends Seeder
 {
     /**

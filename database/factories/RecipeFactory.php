@@ -7,6 +7,8 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
+ * Seed factory receptekhez (title/leírás/lépések/prep_time/difficulty).
+ *
  * @extends Factory<Recipe>
  */
 class RecipeFactory extends Factory

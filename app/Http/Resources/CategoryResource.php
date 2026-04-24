@@ -5,6 +5,9 @@ namespace App\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * Kategória API-szerializáció (id + név).
+ */
 class CategoryResource extends JsonResource
 {
     /**

@@ -6,6 +6,9 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * OTP-verifikáció ellenőrzése — nem-hitelesített user-t 403-mal dob vissza.
+ */
 class EnsureVerified
 {
     /**

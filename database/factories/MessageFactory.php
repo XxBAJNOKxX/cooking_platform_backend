@@ -7,6 +7,8 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
+ * Seed factory üzenetekhez (random feladó/címzett + tartalom).
+ *
  * @extends Factory<Message>
  */
 class MessageFactory extends Factory

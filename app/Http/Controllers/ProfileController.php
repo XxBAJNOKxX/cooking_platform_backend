@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Http\Resources\UserResource;
 
+/**
+ * Saját profil lekérdezés és szerkesztés (bio, avatar, jelszó).
+ */
 class ProfileController extends Controller
 {
     public function getProfileDetails(Request $request)

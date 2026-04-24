@@ -6,6 +6,9 @@ use App\Models\Recipe;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
+/**
+ * Recept jogosultságok — szerző szerkeszthet/törölhet, mindenki láthat.
+ */
 class RecipePolicy
 {
     /**

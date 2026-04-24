@@ -17,6 +17,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
+/**
+ * Fő seeder — teszt-fiókok + random receptek/eszközök/üzenetek feltöltése egy tranzakcióban.
+ */
 class DatabaseSeeder extends Seeder
 {
     public function run(): void

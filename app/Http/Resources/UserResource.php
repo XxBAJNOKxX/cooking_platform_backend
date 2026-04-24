@@ -6,6 +6,9 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Resources\MissingValue;
 
+/**
+ * User szerializáció — slim / public / self / default nézetekkel (email csak self-nek vagy adminnak).
+ */
 class UserResource extends JsonResource
 {
     protected bool $slim = false;
