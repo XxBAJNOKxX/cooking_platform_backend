@@ -14,10 +14,7 @@ class OtpService
 {
     public const EXPIRES_MINUTES = 10;
 
-    /**
-     * Generate a fresh 6-digit code, invalidate previous unconsumed codes,
-     * store the hash, and email the plain code to the user.
-     */
+    // Új 6 jegyű OTP generálása, régiek érvénytelenítése és emailben kiküldése
     public function issueFor(User $user): string
     {
         OtpCode::where('user_id', $user->id)
@@ -38,11 +35,7 @@ class OtpService
         return $code;
     }
 
-    /**
-     * Verify the submitted code against the latest active OTP for the user.
-     * Returns true and marks both the OTP consumed + the user verified; false
-     * on wrong / expired / missing code.
-     */
+    // Beküldött kód ellenőrzése az utolsó aktív OTP-vel; siker esetén usert és OTP-t megjelöli felhasználtként
     public function verify(User $user, string $code): bool
     {
         $otp = OtpCode::where('user_id', $user->id)

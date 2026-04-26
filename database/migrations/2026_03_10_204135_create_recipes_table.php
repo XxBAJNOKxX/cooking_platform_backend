@@ -4,6 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+// Receptek tábla — szöveges leírás, lépések, prep_time/szervírozás/nehézség indexekkel
 return new class extends Migration
 {
     /**

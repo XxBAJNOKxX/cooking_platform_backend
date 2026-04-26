@@ -12,24 +12,16 @@ use Illuminate\Support\ServiceProvider;
  */
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
         Model::shouldBeStrict(!app()->isProduction());
 
-        // Admin users bypass every policy check — lets the moderator edit
-        // and delete any resource via the existing controllers. Read the raw
-        // attributes array to stay safe under Model::shouldBeStrict().
+        // Admin user minden Policy-t megkerül; nyers attribútumot olvasunk strict mode miatt
         Gate::before(function (User $user) {
             return ($user->getAttributes()['is_admin'] ?? 0) ? true : null;
         });

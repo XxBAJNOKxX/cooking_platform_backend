@@ -4,6 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+// Konyhai eszköz hirdetések — strukturált cím + GPS + napi ár + elérhetőségi flag
 return new class extends Migration
 {
     /**

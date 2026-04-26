@@ -4,6 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+// Recept ↔ hozzávaló pivot — mennyiség, egység, csoportnév és sorrend
 return new class extends Migration
 {
     /**

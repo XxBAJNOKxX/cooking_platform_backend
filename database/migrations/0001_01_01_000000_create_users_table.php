@@ -4,6 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+// Felhasználók + jelszó-reset tokenek + sessionök Laravel default táblái
 return new class extends Migration
 {
     /**

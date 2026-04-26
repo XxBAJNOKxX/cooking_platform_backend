@@ -74,6 +74,7 @@ class RecipeController extends Controller
         return RecipeResource::collection($recipes);
     }
 
+    // Nap receptje — determinisztikus választás a dátum hash-éből, hogy mindenki ugyanazt lássa
     public function daily()
     {
         $today = now()->startOfDay();
@@ -177,14 +178,7 @@ class RecipeController extends Controller
         return RecipeResource::detailed($recipe->load(['user', 'categories', 'ingredients']));
     }
 
-    /**
-     * Build the pivot payload keyed by ingredient id. Preserves client-provided
-     * order via `position`, and normalizes empty group strings to NULL so the
-     * default (ungrouped) bucket stays consistent.
-     *
-     * @param  array<int, array{id:int,quantity:float|int|string,unit:string,group?:?string}> $items
-     * @return array<int, array{quantity:mixed,unit:string,group_name:?string,position:int}>
-     */
+    // Pivot tömb építése a hozzávalókhoz: őrzi a sorrendet és üres csoportot null-ra normalizál
     private function pivotDataFromIngredients(array $items): array
     {
         $data = [];

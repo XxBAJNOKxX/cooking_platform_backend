@@ -11,24 +11,12 @@ use Illuminate\Support\Facades\Storage;
  */
 class ScrapeStreetKitchen extends Command
 {
-    /**
-     * The name and signature of the console command.
-     * Az 'input' lehet egy darab URL vagy egy txt fájl elérési útja.
-     *
-     * @var string
-     */
+    // 'input' lehet egy URL vagy egy txt fájl elérési útja
     protected $signature = 'scrape:sk {input} {--force}';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
     protected $description = 'Scrapes recipe(s) from Street Kitchen (URL or TXT file) and saves to a JSON file';
 
-    /**
-     * Categories to exclude from scraping.
-     */
+    // Scrape-ből kihagyott (nem valós) kategóriák
     private const CATEGORY_BLACKLIST =[
         'friss',
         'kids',
@@ -37,9 +25,7 @@ class ScrapeStreetKitchen extends Command
         'video',
     ];
 
-    /**
-     * Execute the console command.
-     */
+    // A parancs futtatása: input feloldása URL listára, majd egyenkénti feldolgozás
     public function handle()
     {
         $input = $this->argument('input');
@@ -67,14 +53,11 @@ class ScrapeStreetKitchen extends Command
         $this->info("Minden feldolgozás befejeződött!");
     }
 
-    /**
-     * Eldönti, hogy a bemenet URL vagy fájl, és visszaad egy tömböt az URL(ek)kel.
-     */
+    // Bemenet feloldása URL listára (egyetlen URL vagy soronkénti URL-eket tartalmazó fájl)
     private function resolveUrls(string $input): array
     {
         $urls =[];
 
-        // Ha a bemenet egy létező fájl
         if (is_file($input) && file_exists($input)) {
             $this->info("Fájl beolvasása: {$input}");
             $lines = file($input, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
@@ -90,18 +73,14 @@ class ScrapeStreetKitchen extends Command
             $urls[] = $input;
         }
 
-        // Duplikációk kiszűrése a bemeneti listából
         return array_values(array_unique($urls));
     }
 
-    /**
-     * Egyetlen URL letöltése, feldolgozása és mentése.
-     */
+    // Egyetlen URL letöltése, parsing-ja és JSON-be mentése
     private function processUrl(string $url, array &$existingData, string $filePath, bool $force)
     {
         $this->info("Scraping: {$url}");
 
-        // Check if URL already exists
         if (!$force) {
             foreach ($existingData as $index => $recipe) {
                 if (isset($recipe['source_url']) && $recipe['source_url'] === $url) {
@@ -125,10 +104,8 @@ class ScrapeStreetKitchen extends Command
         @$dom->loadHTML(mb_convert_encoding($html, 'HTML-ENTITIES', 'UTF-8'));
         $xpath = new \DOMXPath($dom);
 
-        // 1. Extract JSON-LD
         $jsonLdData = $this->extractJsonLd($xpath);
 
-        // 2. Extract Data
         $recipeData =[
             'source_url'  => $url,
             'title'       => $this->cleanText($jsonLdData['name'] ?? $this->getNodeText($xpath->query('//h1[contains(@class, "entry-title")]'))),
@@ -142,7 +119,7 @@ class ScrapeStreetKitchen extends Command
             'categories'  => $this->extractCategories($xpath),
         ];
 
-        // Cleanup title
+        // Cím tisztítása a "| Street Kitchen" suffixtől
         $recipeData['title'] = preg_replace('/\s*\|\s*Street Kitchen\s*$/i', '', $recipeData['title']);
 
         if (empty($recipeData['title'])) {
@@ -150,13 +127,13 @@ class ScrapeStreetKitchen extends Command
             return;
         }
 
-        // Hozzáadás és mentés
         $existingData[] = $recipeData;
         Storage::disk('local')->put($filePath, json_encode($existingData, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 
         $this->info("Successfully scraped and saved: {$recipeData['title']}");
     }
 
+    // JSON-LD strukturált adatok kinyerése a HTML-ből
     private function extractJsonLd(\DOMXPath $xpath)
     {
         $scripts = $xpath->query('//script[@type="application/ld+json"]');
@@ -183,6 +160,7 @@ class ScrapeStreetKitchen extends Command
         return ($nodeList->length > 0) ? trim($nodeList->item(0)->nodeValue) : $default;
     }
 
+    // ISO 8601 időtartam (pl. "PT45M") percekre alakítása
     private function parseTime($timeStr)
     {
         if (preg_match('/PT(\d+)M/', $timeStr, $matches)) return (int) $matches[1];
@@ -198,6 +176,7 @@ class ScrapeStreetKitchen extends Command
         return 1;
     }
 
+    // Nehézség heurisztikus felismerése a tag-ekből (Könnyű/Közepes/Nehéz)
     private function extractDifficulty(\DOMXPath $xpath)
     {
         $tags = $xpath->query('//div[contains(@class, "article-tags")]//a | //div[contains(@class, "swiper-slide")]//a');
@@ -209,6 +188,7 @@ class ScrapeStreetKitchen extends Command
         return 'Közepes';
     }
 
+    // Recept-kép URL kinyerése (CSS background, og:image meta, vagy inline style)
     private function extractImage($jsonLd, \DOMXPath $xpath, $rawHtml)
     {
         if (preg_match('/background:\s*url\((.*?)\)/i', $rawHtml, $matches)) {
@@ -243,6 +223,7 @@ class ScrapeStreetKitchen extends Command
         return '';
     }
 
+    // Hozzávalók kinyerése csoportosítva (h5 group + tételek)
     private function extractIngredients(\DOMXPath $xpath)
     {
         $groups = [];
@@ -273,6 +254,7 @@ class ScrapeStreetKitchen extends Command
         return $groups;
     }
 
+    // Egy hozzávaló-csoport feldolgozása: név, mennyiség, egység szétválasztása
     private function extractIngredientsFromContainer(\DOMXPath $xpath, \DOMNode $container)
     {
         $ingredients = [];
@@ -330,6 +312,7 @@ class ScrapeStreetKitchen extends Command
         return array_values($ingredients);
     }
 
+    // Elkészítési lépések kinyerése (lista elemek vagy bekezdések)
     private function extractSteps(\DOMXPath $xpath)
     {
         $steps = [];
@@ -351,6 +334,7 @@ class ScrapeStreetKitchen extends Command
         return implode("\n\n", array_unique($steps));
     }
 
+    // Kategória tag-ek kinyerése (blacklist szűréssel és kapitalizálással)
     private function extractCategories(\DOMXPath $xpath)
     {
         $categories = [];

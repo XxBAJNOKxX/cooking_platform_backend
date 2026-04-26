@@ -14,9 +14,6 @@ use Illuminate\Support\Facades\Storage;
  */
 class JsonRecipeSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         $filePath = 'scraped_recipes.json';
@@ -34,7 +31,7 @@ class JsonRecipeSeeder extends Seeder
             return;
         }
 
-        // Get or create a default user
+        // Default user a recepteknek (az első létező user, vagy egy "RecipeScraper" létrehozása)
         $user = User::first() ?? User::factory()->create([
             'username' => 'RecipeScraper',
             'email' => 'scraper@example.com',
@@ -44,7 +41,6 @@ class JsonRecipeSeeder extends Seeder
         foreach ($recipes as $data) {
             $this->command->info("Seeding recipe: {$data['title']}");
 
-            // Create or update the recipe
             $recipe = Recipe::updateOrCreate(
                 ['title' => $data['title']],
                 [
@@ -58,7 +54,6 @@ class JsonRecipeSeeder extends Seeder
                 ]
             );
 
-            // Handle Categories
             if (!empty($data['categories'])) {
                 $categoryIds = [];
                 foreach ($data['categories'] as $catName) {
@@ -68,13 +63,12 @@ class JsonRecipeSeeder extends Seeder
                 $recipe->categories()->sync($categoryIds);
             }
 
-            // Handle Ingredients (with group support)
+            // Hozzávalók beolvasása csoportokkal együtt; legacy lapos formátumot is támogat
             if (!empty($data['ingredients'])) {
                 $syncData = [];
                 $position = 0;
 
                 foreach ($data['ingredients'] as $group) {
-                    // New format: each element has 'group' and 'items'
                     if (isset($group['items'])) {
                         $groupName = $group['group'] ?? null;
 
@@ -86,7 +80,6 @@ class JsonRecipeSeeder extends Seeder
                             }
                         }
                     } else {
-                        // Legacy flat format (backwards compatibility)
                         $pivotData = $this->buildIngredientPivot($group, null, $position);
                         if ($pivotData) {
                             $syncData[] = $pivotData;
@@ -95,8 +88,7 @@ class JsonRecipeSeeder extends Seeder
                     }
                 }
 
-                // Build sync array: since same ingredient can appear in multiple groups,
-                // we need to use attach/detach instead of sync
+                // attach/detach kell sync helyett, mert ugyanaz a hozzávaló több csoportban is szerepelhet
                 $recipe->ingredients()->detach();
                 foreach ($syncData as $entry) {
                     $recipe->ingredients()->attach($entry['ingredient_id'], $entry['pivot']);
@@ -107,9 +99,7 @@ class JsonRecipeSeeder extends Seeder
         $this->command->info("Seeding completed successfully!");
     }
 
-    /**
-     * Build pivot data for a single ingredient.
-     */
+    // Egy hozzávalóhoz pivot tömb építése (név normalizálás + Ingredient firstOrCreate)
     private function buildIngredientPivot(array $ing, ?string $groupName, int $position): ?array
     {
         $name = trim($ing['name'] ?? '');
@@ -131,16 +121,13 @@ class JsonRecipeSeeder extends Seeder
         ];
     }
 
-    /**
-     * Normalize quantity: empty/zero → null, fractions → decimal.
-     */
+    // Mennyiség normalizálása: üres/0 → null, "1/2" tört → tizedes
     private function normalizeQuantity($qty): ?float
     {
         if ($qty === '' || $qty === null) return null;
 
         $qty = str_replace(',', '.', (string) $qty);
 
-        // Handle fractions like 1/2
         if (str_contains($qty, '/')) {
             $parts = explode('/', $qty);
             if (count($parts) === 2 && is_numeric($parts[0]) && is_numeric($parts[1]) && $parts[1] > 0) {
@@ -149,7 +136,6 @@ class JsonRecipeSeeder extends Seeder
             }
         }
 
-        // Handle text with numbers
         if (preg_match('/([\d\.]+)/', $qty, $matches)) {
             $result = (float) $matches[1];
             return $result == 0 ? null : $result;

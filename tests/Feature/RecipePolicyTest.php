@@ -1,5 +1,6 @@
 <?php
 
+// Recept policy tesztek: tulajdonos szerkeszthet/törölhet, idegen 403, vendég 401
 use App\Models\Recipe;
 use App\Models\User;
 

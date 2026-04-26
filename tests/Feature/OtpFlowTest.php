@@ -1,5 +1,6 @@
 <?php
 
+// OTP folyamat tesztek: regisztráció, helyes/rossz/lejárt kód, írást igénylő végpontok blokkolása
 use App\Models\OtpCode;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;

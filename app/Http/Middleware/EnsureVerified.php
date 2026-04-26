@@ -11,11 +11,7 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class EnsureVerified
 {
-    /**
-     * Block unverified users from actions that create/mutate content.
-     * Unauthenticated requests pass through (the `auth:sanctum` middleware in
-     * the route group rejects those before we get here).
-     */
+    // Email-verifikálatlan usereket blokkol; nem-hitelesített kéréseket átenged (azokat a sanctum middleware fogja meg)
     public function handle(Request $request, Closure $next): Response
     {
         $user = $request->user();

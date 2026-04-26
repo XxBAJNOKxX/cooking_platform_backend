@@ -36,9 +36,7 @@ class AuthController extends Controller
 
         $token = $user->createToken('auth_token')->plainTextToken;
 
-        // Send OTP for email verification. Best-effort: any mail-transport
-        // failure must not block the registration response — we return a
-        // flag so the frontend can warn the user the email hasn't arrived.
+        // OTP kiküldése — ha a mail kiszolgáló elérhetetlen, a regisztráció így is sikerül, csak jelezzük a frontendnek
         $otpSent = true;
         try {
             $this->otp->issueFor($user);

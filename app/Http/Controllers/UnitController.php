@@ -17,7 +17,7 @@ class UnitController extends Controller
 
     public function index(Request $request)
     {
-        // Admin tab: paginated with search, returns full rows with IDs.
+        // Admin felületnek lapozott + kereshető lista, teljes sorokkal és ID-kkel
         if ($request->boolean('paginate') || $request->filled('search')) {
             $q = Unit::query();
             if ($request->filled('search')) {
@@ -27,7 +27,7 @@ class UnitController extends Controller
             return response()->json($q->orderBy('name')->paginate($perPage));
         }
 
-        // Admin panel "full" fetch — whole list with IDs in one shot.
+        // Admin teljes lista lekérés — minden egység ID-vel egy kérésben
         if ($request->boolean('full')) {
             return response()->json([
                 'data' => Unit::orderBy('name')->get(['id', 'name']),

@@ -1,5 +1,6 @@
 <?php
 
+// Observer media-takarítás tesztek: lokális kép csere/törlés esetén a régi fájl törlődik, külsőre nem nyúl
 use App\Models\Recipe;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;

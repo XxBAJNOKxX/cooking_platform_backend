@@ -20,9 +20,11 @@ use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\UserController;
 use App\Http\Resources\UserResource;
 
+// Publikus endpointok — kategória/egység listák lapozás nélkül
 Route::get('categories', [CategoryController::class, 'index']);
 Route::get('units', [UnitController::class, 'index']);
 
+// Auth végpontok throttling-gal a brute-force ellen
 Route::middleware('throttle:10,1')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
     Route::post('/login', [AuthController::class, 'login']);
@@ -41,20 +43,18 @@ Route::get('users/{user}', [UserController::class, 'show']);
 Route::get('users/{user}/recipes', [UserController::class, 'recipes']);
 Route::get('users/{user}/kitchen-tools', [UserController::class, 'kitchenTools']);
 
-// Authenticated routes — any logged-in user (verified or not).
-// These are either read-only, self-serving, or the OTP flow itself.
+// Bejelentkezettek végpontjai (akár hitelesítettek, akár nem) — read-only, saját adat, vagy OTP folyamat
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', fn(Request $request) => new UserResource($request->user()));
 
     Route::get('/profile', [ProfileController::class, 'getProfileDetails']);
 
-    // OTP flow
+    // OTP folyamat
     Route::post('/auth/verify-otp', [AuthController::class, 'verifyOtp']);
     Route::post('/auth/resend-otp', [AuthController::class, 'resendOtp'])->middleware('throttle:5,1');
 
-    // Unverified users may still read and favorite — matches the "browse only"
-    // scope they have before confirming their email.
+    // Hitelesítetlen userek is böngészhetnek és kedvencezhetnek
     Route::get('ingredients', [IngredientController::class, 'index']);
     Route::get('reviews', [ReviewController::class, 'index']);
     Route::get('reviews/{review}', [ReviewController::class, 'show']);
@@ -70,7 +70,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('meal-plans/{meal_plan}', [MealPlanController::class, 'show']);
 });
 
-// Authenticated + verified — all content-creating / mutating actions.
+// Bejelentkezett + hitelesített userek — minden tartalom-létrehozó/módosító művelet
 Route::middleware(['auth:sanctum', 'verified.otp'])->group(function () {
     Route::put('/profile', [ProfileController::class, 'updateProfileDetails']);
 

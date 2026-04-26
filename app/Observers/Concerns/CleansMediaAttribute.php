@@ -10,9 +10,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 trait CleansMediaAttribute
 {
-    /**
-     * Delete the previous file when the media attribute changes.
-     */
+    // Régi fájl törlése, ha a media attribútum értéke megváltozott
     protected function cleanReplacedMedia(Model $model, string $attribute): void
     {
         if (!$model->wasChanged($attribute)) {
@@ -28,9 +26,7 @@ trait CleansMediaAttribute
         app(MediaService::class)->deleteIfLocal($old);
     }
 
-    /**
-     * Delete the current file when the record is being removed.
-     */
+    // Aktuális fájl törlése a rekord törlésekor
     protected function cleanDeletedMedia(Model $model, string $attribute): void
     {
         app(MediaService::class)->deleteIfLocal($model->getAttribute($attribute));

@@ -1,5 +1,6 @@
 <?php
 
+// Admin jogosultság tesztek: admin felülírja a policy-kat, saját fiók nem törölhető
 use App\Models\Category;
 use App\Models\Recipe;
 use App\Models\User;

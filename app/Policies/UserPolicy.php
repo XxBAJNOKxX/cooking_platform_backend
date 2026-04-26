@@ -4,6 +4,9 @@ namespace App\Policies;
 
 use App\Models\User;
 
+/**
+ * User jogosultságok — csak admin (Gate::before bypass); saját fiók törlés védelme a controllerben.
+ */
 class UserPolicy
 {
     public function viewAny(User $user): bool
@@ -16,8 +19,6 @@ class UserPolicy
         return false;
     }
 
-    // Non-admins denied. Admins pass via Gate::before — self-delete protection
-    // lives in UserController since Gate::before short-circuits before the policy runs.
     public function delete(User $user, User $target): bool
     {
         return false;

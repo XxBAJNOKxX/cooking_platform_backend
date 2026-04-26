@@ -13,10 +13,7 @@ use Illuminate\Validation\ValidationException;
  */
 class PasswordResetController extends Controller
 {
-    /**
-     * Email a reset link to the given address. Always returns 200 with a
-     * generic message so callers cannot enumerate registered emails.
-     */
+    // Reset link küldése — mindig 200-at ad vissza, hogy ne lehessen email-címeket felderíteni
     public function sendLink(Request $request)
     {
         $request->validate([
@@ -32,9 +29,7 @@ class PasswordResetController extends Controller
         ]);
     }
 
-    /**
-     * Consume a reset token and set the new password.
-     */
+    // Reset token beváltása és új jelszó beállítása
     public function reset(Request $request)
     {
         $request->validate([
@@ -55,7 +50,7 @@ class PasswordResetController extends Controller
                     'password'       => Hash::make($password),
                     'remember_token' => Str::random(60),
                 ])->save();
-                // Invalidate any existing Sanctum tokens after a password reset.
+                // Jelszócsere után a meglévő Sanctum tokenek érvénytelenítése
                 $user->tokens()->delete();
             }
         );

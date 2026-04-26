@@ -18,8 +18,7 @@ class CategoryController extends Controller
 
     public function index(Request $request)
     {
-        // Admin tab needs pagination + search; public callers keep the old
-        // cached flat list used by filter sidebars and the recipe editor.
+        // Admin felületnek lapozott + kereshető lista, máshol gyorsítótárazott teljes lista a szűrőkhöz
         if ($request->boolean('paginate') || $request->filled('search')) {
             $q = Category::query();
             if ($request->filled('search')) {

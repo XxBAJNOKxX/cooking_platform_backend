@@ -1,5 +1,6 @@
 <?php
 
+// Jelszó-visszaállítás tesztek: link küldés, e-mail enumeráció elleni védelem, token validálás
 use App\Models\User;
 use App\Notifications\ResetPasswordNotification;
 use Illuminate\Support\Facades\Hash;

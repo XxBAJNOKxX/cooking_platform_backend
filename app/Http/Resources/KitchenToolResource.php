@@ -60,9 +60,7 @@ class KitchenToolResource extends JsonResource
         return $data;
     }
 
-    /**
-     * @return array{0: ?float, 1: ?float}
-     */
+    // Adatvédelmi koordináta-zajosítás: nem-tulaj viewer-nek ~1km sugarú véletlenszerű eltolás (eszköz ID-ből deterministic)
     private function approximateCoords(bool $isOwner): array
     {
         if ($this->latitude === null || $this->longitude === null) {

@@ -12,6 +12,7 @@ class ShoppingListController extends Controller
     private const MASS_UNITS = ['g' => 1.0, 'dkg' => 10.0, 'kg' => 1000.0];
     private const VOLUME_UNITS = ['ml' => 1.0, 'dl' => 100.0, 'l' => 1000.0];
 
+    // Bevásárlólista összeállítása dátumtartományból: aggregált összegek + receptenkénti bontás
     public function generateShoppingList(Request $request)
     {
         $validated = $request->validate([
@@ -130,9 +131,7 @@ class ShoppingListController extends Controller
         ]);
     }
 
-    /**
-     * @return array{0: string, 1: string, 2: float} [category, baseUnit, factor]
-     */
+    // Mértékegység kategorizálása (tömeg/térfogat/egyéb) és átváltási alapegységre konvertálás
     private function categoryFor(string $unit): array
     {
         $u = mb_strtolower(trim($unit));
@@ -166,9 +165,7 @@ class ShoppingListController extends Controller
         ];
     }
 
-    /**
-     * @return array{0: string, 1: float}
-     */
+    // A megjelenítendő egység választása (1000g felett kg, 1000ml felett l)
     private function pickDisplayUnit(string $category, string $baseUnit, float $baseQty): array
     {
         if ($category === 'mass') {

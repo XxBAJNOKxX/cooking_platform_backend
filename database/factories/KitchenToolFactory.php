@@ -10,15 +10,9 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class KitchenToolFactory extends Factory
 {
-    /** @var array<int, array{city:string, county:string, lat:float, lng:float}>|null */
     private static ?array $placesCache = null;
 
-    /**
-     * Catalog of seed addresses shared with seeders so that multiple tools
-     * belonging to the same user can live at the same address.
-     *
-     * @return array<int, array{city:string, county:string, lat:float, lng:float}>
-     */
+    // Seed címek katalógusa (megosztva a seederrel, hogy egy user több eszköze ugyanazon a címen lehessen)
     public static function placesCatalog(): array
     {
         return self::$placesCache ??= [
@@ -46,13 +40,7 @@ class KitchenToolFactory extends Factory
         ];
     }
 
-    /**
-     * Build a single full address row (with street/number/postal code + jitter).
-     * Used by both the factory and seeders — the latter so that every tool
-     * belonging to one user lands at the same address.
-     *
-     * @return array{country:string, county:string, city:string, postal_code:string, street:string, house_number:string, address:string, latitude:float, longitude:float}
-     */
+    // Egy teljes random cím generálása (utca/házszám/irsz + GPS jitterrel)
     public static function pickAddress(): array
     {
         $p = fake()->randomElement(self::placesCatalog());
@@ -79,7 +67,7 @@ class KitchenToolFactory extends Factory
 
     public function definition(): array
     {
-        // 30+ valós konyhagép konkrét képekkel
+        // Valós konyhagépek katalógusa konkrét képekkel és árakkal
         $realTools = [
             [
                 'name' => 'KitchenAid Artisan Robotgép',

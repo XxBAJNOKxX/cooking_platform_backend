@@ -6,21 +6,9 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * Reads a scraped-recipes JSON and writes a canonicalised version:
- *   - Categories: only allow a curated shortlist; everything else is either
- *     remapped via alias tables or dropped. Duplicates on a single recipe
- *     are removed.
- *   - Units: normalise variants ("púpozott ek" → "ek", "szem" → "db", etc.).
- *   - Ingredients: split combined items ("só, bors" → two separate items),
- *     drop empty names, dedupe `(group, name, unit)` per recipe.
- *
- * Usage:
- *   php artisan recipes:clean-json scraped_recipes.json \
- *       --output=scraped_recipes_clean.json
- *   # or dry-run — only prints stats:
- *   php artisan recipes:clean-json scraped_recipes.json --dry-run
- *
- * Edit the CATEGORY_CANON / UNIT_ALIASES constants below to tweak the rules.
+ * Scrape-elt receptek JSON normalizálása:
+ * kategóriák szűkítése whitelist-re, egységek aliasolása, hozzávalók szétbontása és dedupe.
+ * Használat: php artisan recipes:clean-json scraped_recipes.json [--output=...] [--dry-run]
  */
 class CleanRecipeJson extends Command
 {
@@ -31,11 +19,7 @@ class CleanRecipeJson extends Command
 
     protected $description = 'Normalise categories, units, and ingredients in the scraped recipe JSON.';
 
-    /**
-     * Canonical category name → list of aliases / noisy names that map to it.
-     * All comparisons are lowercase-trim. The canonical spelling is what ends
-     * up in the output.
-     */
+    // Kanonikus kategórianév → aliasok listája (lowercase-trim összehasonlítás)
     private const CATEGORY_CANON = [
         'Desszertek'            => ['desszert', 'desszertek', 'fantasztikus desszertek', 'gyors desszertek', 'mutatós desszertek', 'nyári desszertek'],
         'Sütemények'            => ['süti', 'sütik', 'sütemény', 'sütemények', 'megúszós sütik', 'gyors sütik', 'édes süti'],
@@ -84,10 +68,7 @@ class CleanRecipeJson extends Command
         'Alapreceptek'          => ['alapreceptek', 'alaprecept'],
     ];
 
-    /**
-     * Whitespace- and casing-normalised unit strings on the left → canonical
-     * unit on the right. Everything not listed here passes through unchanged.
-     */
+    // Egység aliasok → kanonikus egység (a táblában nem szereplők változatlanul mennek tovább)
     private const UNIT_ALIASES = [
         'púpozott ek'  => 'ek', 'csapott ek' => 'ek', 'nagy ek' => 'ek',
         'púpozott tk'  => 'tk', 'csapott tk' => 'tk', 'nagy tk' => 'tk',
@@ -114,13 +95,9 @@ class CleanRecipeJson extends Command
         'só-bors'  => ['só', 'bors'],
     ];
 
-    /**
-     * Canonical ingredient name → list of aliases that should be collapsed to it.
-     * Covers the ~35 most common duplicate groups from the scraped data;
-     * everything else passes through unchanged.
-     */
+    // Hozzávaló kanonikus név → variánsok listája; ami nincs a táblában, az változatlanul marad
     private const INGREDIENT_CANON = [
-        // Staples
+        // Alapanyagok
         'só'                      => ['kősó', 'tengeri só', 'durva tengeri só', 'nagyszemű tengeri só', 'nagy szemű tengeri só', 'durva só', 'nagyszemű só', 'szemű só', 'maldon-só', 'füstölt maldon-só', 'sópehely'],
         'bors'                    => ['fekete bors', 'őrölt bors', 'őrölt fekete bors', 'feketebors', 'frissen őrölt bors', 'frissen őrölt fekete bors', 'jó sok frissen őrölt bors', 'frissen tört feketebors', 'tört fekete bors', 'só, frissen őrölt bors', 'só, frissen őrölt durva bors', 'só, frissen őrölt fekete bors', 'só, őrölt fekete bors', 'só, bors', 'bors, só'],
         'fehér bors'              => ['őrölt fehérbors', 'fehérbors'],
@@ -398,7 +375,7 @@ class CleanRecipeJson extends Command
         'grahamliszt'             => ['graham liszt', 'graham-liszt'],
     ];
 
-    // ── Stats counters ────────────────────────────────────────────────────────
+    // Statisztika-számlálók (csak kimeneti riporthoz)
     private array $stats = [
         'recipes'            => 0,
         'categories_in'      => 0,
@@ -416,6 +393,7 @@ class CleanRecipeJson extends Command
         'ings_out'           => 0,
     ];
 
+    // A parancs futtatása: input JSON beolvasása, normalizálás receptenként, kimenet írása
     public function handle(): int
     {
         $disk  = Storage::disk('local');
@@ -463,15 +441,7 @@ class CleanRecipeJson extends Command
         return self::SUCCESS;
     }
 
-    /**
-     * Flatten a CANON-shape array (canonical => [aliases]) into a flat
-     * lowercase-alias => canonical lookup. Keys include both the aliases and
-     * each canonical name itself (normalised) so that exact matches map to
-     * themselves without triggering a rename.
-     *
-     * @param  array<string, array<int, string>> $canon
-     * @return array<string, string>
-     */
+    // CANON-tömb (kanonikus => aliasok) lapítása alias->kanonikus lookup-ra
     private function buildAliasMap(array $canon): array
     {
         $map = [];
@@ -484,17 +454,12 @@ class CleanRecipeJson extends Command
         return $map;
     }
 
-    /**
-     * @param array<string, mixed>     $recipe
-     * @param array<string, string>    $categoryAlias
-     * @param array<string, string>    $ingredientAlias
-     * @return array<string, mixed>
-     */
+    // Egy recept normalizálása: kategóriák szűrése + hozzávalók tisztítása/kanonizálása/dedupe
     private function cleanRecipe(array $recipe, array $categoryAlias, array $ingredientAlias): array
     {
         $this->stats['recipes']++;
 
-        // ── Categories ────────────────────────────────────────────────────────
+        // Kategóriák feldolgozása
         $inCats  = $recipe['categories'] ?? [];
         $outCats = [];
         $seen    = [];
@@ -519,7 +484,7 @@ class CleanRecipeJson extends Command
         }
         $recipe['categories'] = $outCats;
 
-        // ── Ingredients ──────────────────────────────────────────────────────
+        // Hozzávalók feldolgozása csoportonként
         $cleanGroups = [];
         foreach ($recipe['ingredients'] ?? [] as $group) {
             $groupName = $group['group'] ?? '';
@@ -541,7 +506,7 @@ class CleanRecipeJson extends Command
                 $unit = $this->cleanUnit($item['unit'] ?? '');
                 $quantity = $item['quantity'] ?? '';
 
-                // Split "só, bors"-like combined names first, then alias each part.
+                // Összevont nevek szétbontása (pl. "só, bors") majd minden részre alias
                 $splitInto = self::INGREDIENT_SPLIT[$this->norm($name)] ?? null;
                 if ($splitInto !== null) {
                     foreach ($splitInto as $subName) {
@@ -571,10 +536,7 @@ class CleanRecipeJson extends Command
         return $recipe;
     }
 
-    /**
-     * @param array<int, array<string, mixed>> $items
-     * @param array<string, true>              $seenKeys
-     */
+    // Hozzávaló hozzáadása (név|egység) alapú deduplikálással
     private function pushDedupedIngredient(
         array &$items,
         array &$seenKeys,
@@ -592,112 +554,92 @@ class CleanRecipeJson extends Command
         $this->stats['ings_out']++;
     }
 
-    /**
-     * Strip scraper-noise from a raw ingredient name so that 1-2-recipe
-     * long-tail variants collapse together. Handles:
-     *   - parenthetical notes: "vaníliás cukor (12 g)" → "vaníliás cukor"
-     *   - "+ ..." instructions: "porcukor + a főzővízbe" → "porcukor"
-     *   - ", ha ..." / ", opcionális" conditionals
-     *   - trailing "ízlés szerint"
-     *   - "X vagy Y" alternatives → keep X
-     *   - purpose clauses "víz a formázáshoz" → "víz"
-     *   - leading "szobahőmérsékletű" state prefix
-     *   - scraper garbage rows starting with "x 200 g …" / "y alakú …"
-     * Returns '' for garbage rows that should be dropped.
-     */
+    // Hozzávaló név tisztítása a scraper-zajtól (zárójeles megjegyzések, "+ ...", egységek, prefixek, stb.)
+    // Üres stringet ad vissza, ha a sor valójában nem egy érvényes hozzávaló
     private function sanitizeIngredientName(string $name): string
     {
         $name = trim($name);
         if ($name === '') return '';
 
-        // 1. Strip leading bullet-like symbols, quotes, dashes so "- 1 ek" / "· X" / "„c" all lose their prefix.
-        $name = preg_replace('/^[\-\*\·•–—"„"\'\'‘’\s]+/u', '', $name);
+        // Vezető bullet/idézőjel/kötőjel karakterek levágása
+        $name = preg_replace("/^[\\-\\*\\·•–—\"„\"'‘’\\s]+/u", '', $name);
         $name = trim($name);
         if ($name === '') return '';
 
         $lower = mb_strtolower($name, 'UTF-8');
 
-        // 2. Obvious scraper garbage: "x 200 g ...", "y alakú ..."
+        // Scraper szemét: "x 200 g ..." / "y alakú ..."
         if (preg_match('/^[xy]\s+\d/u', $lower)) return '';
 
-        // 3. Recipe-internal references — "a dresszingből", "a fűszerkeverék ⅓-a",
-        //    "a félretett X", "a borsó főzővizéből", "a csokis krémből".
-        //    These aren't real ingredients; drop them entirely.
+        // Receptbelső hivatkozások eldobása ("a dresszingből", "a félretett X", stb.)
         if (preg_match('/^(a|az)\s+(félretett|maradék|elkészített|megmaradt|megmaradó|félretéve)/iu', $name)) return '';
         if (preg_match('/^(a|az)\s+.+(ből|ból|jéből|vizéből|levéből|alapjából)\s*$/iu', $name)) return '';
         if (preg_match('/^(a|az)\s+(dresszing|öntet|pác|fűszerkeverék|szósz|krém|marinád|alaplé|főzővíz|főzőlé|szirup|tészta|massza|tejföl)/iu', $name)) return '';
         if (preg_match('/^(a|az)\s+.+(\s+[⅓⅔¼½¾⅕⅖⅗⅘⅙⅚]-?a|\s+fele|\s+harmada|\s+negyede)\s*$/iu', $name)) return '';
 
-        // 4. "-ban megvásárolható X" → "X"
+        // Boltnév-prefix levágása
         $name = preg_replace('/^[\-]?\w*ban\s+megvásárolható\s+/iu', '', $name);
 
-        // 5. Parenthetical notes: "vaníliás cukor (12 g)" → "vaníliás cukor"
+        // Zárójeles megjegyzések eltávolítása
         $name = preg_replace('/\s*\([^)]*\)\s*/u', ' ', $name);
 
-        // 6. Drop "+ ..." instruction tail.
+        // "+ ..." utasítás-tail eldobása
         $name = preg_replace('/\s*\+\s*.+$/u', '', $name);
 
-        // 7. ", ha ..." / ", opcionális" conditionals.
+        // ", ha..." / ", opcionális" feltételes részek
         $name = preg_replace('/,\s*(ha|amennyiben|opcionális)\b.*$/iu', '', $name);
 
-        // 8. Trailing "ízlés szerint".
+        // Záró "ízlés szerint"
         $name = preg_replace('/\s+ízlés\s+szerint\s*$/iu', '', $name);
 
-        // 9. "X vagy Y" alternatives → keep X.
+        // "X vagy Y" alternatívák — X-et tartjuk meg
         $name = preg_replace('/\s+vagy\s+.+$/iu', '', $name);
 
-        // 10. Purpose clauses: "víz a formázáshoz" → "víz"
+        // Cél-mellékmondatok ("víz a formázáshoz" → "víz")
         $name = preg_replace(
             '/\s+a\s+(tepsi\w*|form\w+|nyújt\w+|tál\w+|ken\w+|főző\w+|süt\w+|habar\w+|díszít\w+|megken\w+|töltelékhez|bevonáshoz|kivajazáshoz|lisztezéshez|pácoláshoz|fűszerezéshez)\b.*$/iu',
             '', $name,
         );
 
-        // 11. Leading "szobahőmérsékletű".
+        // Vezető "szobahőmérsékletű" prefix
         $name = preg_replace('/^\s*szoba[\s\-]?hőmérsékletű\s+/iu', '', $name);
 
-        // 12. Strip quantity+unit prefix: "1 ek holland kakaópor" / "½ bögre étolaj" / "2-3 csipet só".
+        // Mennyiség+egység prefix levágása ("1 ek holland kakaópor" → "holland kakaópor")
         $qty  = '(?:\d+(?:[,.]\d+)?|[½⅓¼¾⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]|\d+\s*\/\s*\d+)';
         $unit = '(?:ek|tk|mk|kk|g|kg|mg|ml|dl|cl|l|db|csipet|csokor|fej|gerezd|szelet|rúd|bögre|csomag|szem|lap|ág|marék|kocka|szál|konzerv|cikk|fürt|gombóc|pohár|pár|üveg|zacskó|doboz|karika|kis\s+csokor|nagy\s+csokor|kis\s+marék|nagy\s+marék|nagy\s+csipet|púpozott\s+(?:ek|tk|mk)|csapott\s+(?:ek|tk|mk))';
         $name = preg_replace("/^\s*{$qty}(?:\s*[\-–]\s*{$qty})?\s+{$unit}\s+(?:őrölt\s+)?/iu", '', $name);
 
-        // 13. Percentage prefix: "20%-os ecet" / "1,5%-os tej" / "60-70%-os étcsokoládé".
+        // Százalékos prefix ("20%-os ecet")
         $name = preg_replace('/^\s*\d+(?:[,.]\d+)?(?:\s*[\-–]\s*\d+)?\s*%[\s\-]*(?:os|ös)?\s+/iu', '', $name);
 
-        // 14. Size prefix: "100 g-os karaj" / "24 cm-es tortillalap" / "150 g-os filé".
+        // Méret prefix ("100 g-os karaj", "24 cm-es tortillalap")
         $name = preg_replace('/^\s*\d+(?:[,.]\d+)?(?:\s*[\-–]\s*\d+)?\s*(?:g|kg|ml|dl|l|cm|mm)[\s\-]*(?:[eé]s|os|ös)?\s+/iu', '', $name);
 
-        // 15. Leftover lone numeric prefix ("3 hal filézett húsa" → "hal filézett húsa").
+        // Maradék numerikus prefix
         $name = preg_replace("/^\s*{$qty}\s+/u", '', $name);
 
-        // 16. State-prefix that only describes how the cook should prep the
-        //     ingredient, not the ingredient itself ("apróra vágott petrezselyem"
-        //     → "petrezselyem"). Applied after quantity-stripping so inputs like
-        //     "2 ek aprított zsálya" collapse cleanly to "zsálya".
+        // Állapot-prefix levágása ("apróra vágott petrezselyem" → "petrezselyem")
         $statePrefix = '(?:apróra\s+vágott|apróra\s+vágva|aprított|aprítva|felaprítva|felkockázott|kockázott|kockára\s+vágott|kockára\s+vágva|felvert|felverve|felszeletelve|szeletelve|morzsolt|morzsolva|felolvasztott|felolvasztva|megolvasztva|olvasztott|olvadt|lereszelve|reszelve|pucolt|pucolva|beáztatott|lecsepegtetett|lecsepegtetve|hámozott|hántolt|durvára\s+vágott|finomra\s+vágott|felszeletelt|pirítatlan)';
         $name = preg_replace("/^{$statePrefix}\s+/iu", '', $name);
 
-        // 17. Same thing as a trailing participle — "lime kifacsart leve" kept in
-        //     canon; these are the "bazsalikomlevél aprítva" / "tojás felverve" style.
+        // Állapot-suffix ("tojás felverve" → "tojás")
         $stateSuffix = '(?:aprítva|felaprítva|kockázva|kockára\s+vágva|reszelve|lereszelve|szeletelve|felverve|megolvasztva|darabolva|szétválasztva|pirítva)';
         $name = preg_replace("/\s+{$stateSuffix}\s*$/iu", '', $name);
 
-        // 18. Size / granularity prefix: "kis csokor koriander" → "csokor koriander",
-        //     "apró szemű zabpehely" → "zabpehely", "nagyobb bagett" → "bagett".
-        //     Skipped for a few specific phrases where the prefix is part of the
-        //     canonical name (handled by INGREDIENT_CANON separately).
+        // Méret-prefix ("kis csokor koriander" → "csokor koriander")
         $sizePrefix = '(?:kis(?:ebb)?|nagy(?:obb)?|közepes|mini|apró(?:\s+szemű)?|nagy\s+szemű|óriás|finom(?:ra|\s+szemű)?|durva(?:\s+szemű)?|durvára)';
         $name = preg_replace("/^{$sizePrefix}\s+/iu", '', $name);
 
-        // 19. Store-type qualifier: "bolti pesztó" → "pesztó".
+        // "bolti X" → "X"
         $name = preg_replace('/^bolti\s+/iu', '', $name);
 
-        // 20. "egész X" where whole-form isn't species-level different.
+        // "egész X" — ha az egész forma nem lényeges
         $name = preg_replace('/^egész\s+/iu', '', $name);
 
-        // 21. Collapse whitespace + trim punctuation.
+        // Whitespace és punctuation tisztítása
         $name = trim(preg_replace('/\s+/u', ' ', $name), " \t\n\r\0\x0B,-.");
 
-        // 22. Sanity: too short / numeric-only / a bare article is garbage.
+        // Sanity check: túl rövid / csak szám / puszta névelő = szemét
         if (mb_strlen($name) < 2) return '';
         if (preg_match('/^\d+$/u', $name)) return '';
         if (preg_match('/^(a|az)$/iu', $name)) return '';
@@ -705,12 +647,7 @@ class CleanRecipeJson extends Command
         return $name;
     }
 
-    /**
-     * Map an ingredient name onto its canonical spelling if an alias exists,
-     * otherwise pass through. Increments the remap counter when it applies.
-     *
-     * @param array<string, string> $alias
-     */
+    // Hozzávaló-név leképzése a kanonikus változatra alias-tábla alapján
     private function canonIngredient(string $name, array $alias): string
     {
         $norm = $this->norm($name);

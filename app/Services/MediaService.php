@@ -9,11 +9,7 @@ use Illuminate\Support\Facades\Storage;
  */
 class MediaService
 {
-    /**
-     * Extract the storage-relative path from a media URL, if it points to
-     * our own public disk. External URLs (e.g. seeded image CDNs) return null
-     * so we never try to delete something we do not own.
-     */
+    // Public storage-relatív útvonal kinyerése egy media URL-ből; külső URL-re null-t ad
     public function pathFromUrl(?string $url): ?string
     {
         if (!$url) {
@@ -35,11 +31,7 @@ class MediaService
         return $relative !== '' ? $relative : null;
     }
 
-    /**
-     * Delete the file on the public disk if the URL resolves to a local path.
-     * Missing files are ignored silently; this method is meant for best-effort
-     * cleanup from model observers.
-     */
+    // Lokális tárhelyen lévő fájl törlése URL alapján — observerek best-effort takarítójához
     public function deleteIfLocal(?string $url): void
     {
         $path = $this->pathFromUrl($url);

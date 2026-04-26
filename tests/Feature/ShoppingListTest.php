@@ -1,5 +1,6 @@
 <?php
 
+// Bevásárlólista tesztek: aggregálás, egységváltás (g↔kg, ml↔l), adag-skálázás, dátumtartomány
 use App\Models\Ingredient;
 use App\Models\MealPlan;
 use App\Models\Recipe;

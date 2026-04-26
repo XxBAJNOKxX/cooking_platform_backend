@@ -14,16 +14,9 @@ use Illuminate\Support\Str;
  */
 class UserFactory extends Factory
 {
-    /**
-     * The current password being used by the factory.
-     */
+    // Megosztott bcrypt hash a 'password' jelszóhoz, hogy ne hash-eljünk újra minden seed sorhoz
     protected static ?string $password;
 
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
         return [
@@ -36,9 +29,7 @@ class UserFactory extends Factory
         ];
     }
 
-    /**
-     * Indicate that the model's email address should be unverified.
-     */
+    // State: hitelesítetlen e-mail (email_verified_at = null)
     public function unverified(): static
     {
         return $this->state(fn(array $attributes) => [

@@ -91,11 +91,7 @@ class KitchenToolController extends Controller
         return response()->json(['message' => 'Az eszköz sikeresen törölve lett.']);
     }
 
-    /**
-     * Owner marks the tool as rented out to a specific user.
-     * Flips is_available to false and drops a system message into the
-     * conversation with the receiver.
-     */
+    // Tulaj kiadottra állítja az eszközt és rendszerüzenetet küld a kölcsönvevőnek
     public function markAsRented(Request $request, KitchenTool $kitchenTool)
     {
         $this->authorize('update', $kitchenTool);
@@ -123,10 +119,7 @@ class KitchenToolController extends Controller
         return new MessageResource($message->load(['sender', 'receiver', 'tool']));
     }
 
-    /**
-     * Owner releases the tool back to "available" state.
-     * Sends a system message if a conversation partner is provided.
-     */
+    // Visszaállítja az eszközt elérhetőre, opcionálisan értesíti a partnert
     public function markAsAvailable(Request $request, KitchenTool $kitchenTool)
     {
         $this->authorize('update', $kitchenTool);
@@ -158,10 +151,7 @@ class KitchenToolController extends Controller
         return KitchenToolResource::detailed($kitchenTool->load('user'));
     }
 
-    /**
-     * Owner flips the is_available flag without creating a conversation —
-     * used when pausing or re-opening a listing outside of a rental flow.
-     */
+    // Egyszerű elérhetőség-kapcsoló (üzenet nélkül) hirdetés szüneteltetéséhez
     public function toggleAvailability(Request $request, KitchenTool $kitchenTool)
     {
         $this->authorize('update', $kitchenTool);
@@ -185,7 +175,7 @@ class KitchenToolController extends Controller
             'image_url'     => ['nullable', 'url', 'max:1024'],
             'price_per_day' => [...$required, 'numeric', 'min:0'],
 
-            // Structured address
+            // Strukturált cím mezők
             'country'       => ['nullable', 'string', 'max:100'],
             'county'        => ['nullable', 'string', 'max:120'],
             'city'          => [...$required, 'string', 'max:120'],
@@ -193,7 +183,7 @@ class KitchenToolController extends Controller
             'street'        => ['nullable', 'string', 'max:200'],
             'house_number'  => ['nullable', 'string', 'max:30'],
 
-            // Kept for backwards compatibility / one-line display
+            // Egysoros megjelenítés és visszafelé kompatibilitás
             'address'       => ['nullable', 'string', 'max:255'],
 
             'latitude'      => [...$required, 'numeric', 'between:-90,90'],

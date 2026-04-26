@@ -44,7 +44,7 @@ class DatabaseSeeder extends Seeder
                 'is_admin' => true,
             ]);
 
-            // Név adatbázis
+            // Magyar nevekből random user-ek generálása változatos username formátumokkal
             $firstNamesM = ['Péter', 'Gábor', 'László', 'Zoltán', 'Tamás', 'Dávid', 'Máté', 'Bence', 'Balázs', 'Attila', 'Márton', 'Levente', 'Ádám', 'Milán', 'Dominik', 'Marcell', 'Bálint', 'Krisztián', 'András', 'Csaba', 'Norbert', 'Roland', 'István', 'Sándor', 'Gergő', 'Viktor'];
             $firstNamesF = ['Anna', 'Zsófia', 'Katalin', 'Eszter', 'Viktória', 'Réka', 'Dóra', 'Boglárka', 'Lilla', 'Nóra', 'Laura', 'Janka', 'Fanni', 'Vivien', 'Zita', 'Petra', 'Orsolya', 'Tímea', 'Anita', 'Andrea', 'Mária', 'Éva', 'Judit', 'Ildikó', 'Ágnes', 'Gabriella', 'Erika'];
             $lastNames = ['Kovács', 'Szabó', 'Tóth', 'Farkas', 'Nagy', 'Kiss', 'Molnár', 'Horváth', 'Varga', 'Balogh', 'Papp', 'Takács', 'Juhász', 'Mészáros', 'Németh', 'Simon', 'Rácz', 'Fekete', 'Szilágyi', 'Török', 'Fehér', 'Balázs', 'Gál', 'Pintér'];
@@ -70,7 +70,7 @@ class DatabaseSeeder extends Seeder
                 $first = $isMale ? fake()->randomElement($firstNamesM) : fake()->randomElement($firstNamesF);
                 $last = fake()->randomElement($lastNames);
 
-                // Változatos felhasználónevek (pl. KovacsPeti, GastroNora89, SzGabor)
+                // Változatos username minták (KovacsPeti, GastroNora89, SzGabor stb.)
                 $usernameFormats = [
                     Str::slug($last . $first, ''),
                     Str::slug($last . $first, '') . rand(70, 99),
@@ -106,6 +106,7 @@ class DatabaseSeeder extends Seeder
                 $bar = $this->command->getOutput()->createProgressBar("{$total}");
                 $bar->start();
 
+                $collectedUnits = [];
                 foreach ($recipesData as $data) {
                     $randomUser = $users->random();
                     $recipe = Recipe::create([
@@ -120,7 +121,6 @@ class DatabaseSeeder extends Seeder
                     ]);
                     $allRecipes->push($recipe);
 
-                    // Kategóriák szinkronizálása
                     if (!empty($data['categories'])) {
                         $categoryIds = [];
                         foreach ($data['categories'] as $catName) {
@@ -130,7 +130,6 @@ class DatabaseSeeder extends Seeder
                         $recipe->categories()->sync($categoryIds);
                     }
 
-                    // Hozzávalók szinkronizálása
                     if (!empty($data['ingredients'])) {
                         $pos = 0;
                         foreach ($data['ingredients'] as $group) {
@@ -173,8 +172,7 @@ class DatabaseSeeder extends Seeder
             // 3. Eszközök generálása
             $this->command->info("3. Eszközpiac feltöltése...");
             foreach ($users as $user) {
-                // kb a felhasználók 70%-a ad bérbe 1-4 eszközt — egy felhasználó
-                // minden eszköze ugyanarra a címre kerüljön.
+                // ~70% felhasználó kap 1-4 eszközt, mind ugyanazon a címen
                 if (rand(1, 100) <= 70) {
                     $address = KitchenToolFactory::pickAddress();
                     KitchenTool::factory(rand(1, 4))->create(array_merge($address, [
@@ -200,8 +198,8 @@ class DatabaseSeeder extends Seeder
                 'Nálunk állandó szereplő lett a vasárnapi asztalon.'
             ];
 
+            // Userenként 5-15 értékelés idegen receptekre, és 8-20 naptárbejegyzés
             foreach ($users as $user) {
-                // Vélemények (Userenként 5-15 db)
                 if ($allRecipes->count() > 0) {
                     for ($i = 0; $i < rand(5, 15); $i++) {
                         $recipe = $allRecipes->random();
@@ -217,7 +215,6 @@ class DatabaseSeeder extends Seeder
                         }
                     }
 
-                    // Naptár
                     for ($i = 0; $i < rand(8, 20); $i++) {
                         MealPlan::create([
                             'user_id' => $user->id,
@@ -233,12 +230,12 @@ class DatabaseSeeder extends Seeder
             // 5. Chat
             $this->command->info("5. Chat üzenetek írása...");
 
+            // 60 fiktív eszközbérlési párbeszéd (bérlő → tulaj, opcionális válasz, opcionális reagálás)
             for ($i = 0; $i < 60; $i++) {
                 $tool = $allTools->random();
                 $renter = $users->where('id', '!=', $tool->user_id)->random();
                 $owner_id = $tool->user_id;
 
-                // 1. Bérlő ír (3-14 napja)
                 $time1 = now()->subDays(rand(3, 14))->subHours(rand(1, 20));
                 Message::create([
                     'sender_id' => $renter->id,
@@ -254,7 +251,6 @@ class DatabaseSeeder extends Seeder
                     'created_at' => $time1
                 ]);
 
-                // 2. Tulaj válaszol (az 1. üzenet után 1-5 órával) - 85% eséllyel
                 if (rand(1, 100) <= 85) {
                     $time2 = (clone $time1)->addHours(rand(1, 5))->addMinutes(rand(5, 45));
                     Message::create([
@@ -271,10 +267,9 @@ class DatabaseSeeder extends Seeder
                         'created_at' => $time2
                     ]);
 
-                    // 3. Bérlő reagál (A 2. üzenet után 2-30 perccel) - 60% eséllyel
                     if (rand(1, 100) <= 60) {
                         $time3 = (clone $time2)->addMinutes(rand(2, 30));
-                        $isRead = fake()->boolean(80); // Lehet, hogy még nem olvasta az owner
+                        $isRead = fake()->boolean(80);
                         Message::create([
                             'sender_id' => $renter->id,
                             'receiver_id' => $owner_id,
@@ -296,6 +291,7 @@ class DatabaseSeeder extends Seeder
         });
     }
 
+    // Hozzávaló pivot tömbjének összeállítása (mennyiség normalizálás, tört → tizedes)
     private function buildIngredientPivot(array $ing, ?string $groupName, int $position): ?array
     {
         $name = trim($ing['name'] ?? '');
