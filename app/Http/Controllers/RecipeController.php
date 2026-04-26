@@ -78,8 +78,14 @@ class RecipeController extends Controller
     public function daily()
     {
         $today = now()->startOfDay();
-        $query = Recipe::with(['user', 'categories'])->where('created_at', '<', $today);
+        $base = Recipe::with(['user', 'categories']);
+
+        $query = (clone $base)->where('created_at', '<', $today);
         $count = $query->count();
+        if ($count === 0) {
+            $query = $base;
+            $count = $query->count();
+        }
         if ($count === 0) {
             return response()->json(['data' => null]);
         }
