@@ -18,6 +18,8 @@ use App\Http\Controllers\IngredientController;
 use App\Http\Controllers\UnitController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\RecipeBookController;
+use App\Http\Controllers\RecipeBookItemController;
 use App\Http\Resources\UserResource;
 
 // Publikus endpointok — kategória/egység listák lapozás nélkül
@@ -68,6 +70,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('meal-plans', [MealPlanController::class, 'index']);
     Route::get('meal-plans/{meal_plan}', [MealPlanController::class, 'show']);
+
+    Route::get('recipe-books', [RecipeBookController::class, 'index']);
+    Route::get('recipe-books/{recipe_book}', [RecipeBookController::class, 'show'])->whereNumber('recipe_book');
 });
 
 // Bejelentkezett + hitelesített userek — minden tartalom-létrehozó/módosító művelet
@@ -120,4 +125,18 @@ Route::middleware(['auth:sanctum', 'verified.otp'])->group(function () {
     Route::get('admin/users', [UserController::class, 'adminIndex']);
     Route::put('users/{user}', [UserController::class, 'update']);
     Route::delete('users/{user}', [UserController::class, 'destroy']);
+
+    // Receptkönyv — írás csak verifikált usernek
+    Route::post('recipe-books', [RecipeBookController::class, 'store'])->middleware('throttle:30,1');
+    Route::put('recipe-books/{recipe_book}', [RecipeBookController::class, 'update'])
+        ->whereNumber('recipe_book')->middleware('throttle:60,1');
+    Route::delete('recipe-books/{recipe_book}', [RecipeBookController::class, 'destroy'])
+        ->whereNumber('recipe_book')->middleware('throttle:30,1');
+
+    Route::post('recipe-books/{recipe_book}/items', [RecipeBookItemController::class, 'store'])
+        ->whereNumber('recipe_book')->middleware('throttle:120,1');
+    Route::delete('recipe-books/{recipe_book}/items/{item}', [RecipeBookItemController::class, 'destroy'])
+        ->whereNumber('recipe_book')->whereNumber('item')->middleware('throttle:120,1');
+    Route::put('recipe-books/{recipe_book}/reorder', [RecipeBookItemController::class, 'reorder'])
+        ->whereNumber('recipe_book')->middleware('throttle:60,1');
 });

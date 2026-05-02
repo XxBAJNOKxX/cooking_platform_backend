@@ -101,6 +101,11 @@ class User extends Authenticatable
             ->orderByPivot('created_at', 'desc');
     }
 
+    public function recipeBooks()
+    {
+        return $this->hasMany(RecipeBook::class);
+    }
+
     public function sendPasswordResetNotification($token): void
     {
         $this->notify(new ResetPasswordNotification($token));
