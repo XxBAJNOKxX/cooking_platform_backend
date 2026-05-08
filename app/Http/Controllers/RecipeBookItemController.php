@@ -19,7 +19,7 @@ class RecipeBookItemController extends Controller
 
     public function store(Request $request, $bookId)
     {
-        $book = RecipeBook::findOrFail($bookId);
+        $book = RecipeBook::forUser($request->user())->findOrFail($bookId);
         $this->authorize('manageItems', $book);
 
         $validated = $request->validate([
@@ -46,9 +46,9 @@ class RecipeBookItemController extends Controller
         return new RecipeBookItemResource($item->load('recipe.user'));
     }
 
-    public function destroy($bookId, $itemId)
+    public function destroy(Request $request, $bookId, $itemId)
     {
-        $book = RecipeBook::findOrFail($bookId);
+        $book = RecipeBook::forUser($request->user())->findOrFail($bookId);
         $this->authorize('manageItems', $book);
 
         $item = $book->items()->where('id', $itemId)->firstOrFail();
@@ -61,7 +61,7 @@ class RecipeBookItemController extends Controller
 
     public function reorder(Request $request, $bookId)
     {
-        $book = RecipeBook::findOrFail($bookId);
+        $book = RecipeBook::forUser($request->user())->findOrFail($bookId);
         $this->authorize('manageItems', $book);
 
         $validated = $request->validate([

@@ -37,4 +37,17 @@ class RecipeBook extends Model
             ->withTimestamps()
             ->orderByPivot('position');
     }
+
+    /**
+     * Filter recipe books for the given user, unless the user is an admin.
+     * Helps prevent ID enumeration (Information Disclosure) by returning 404 instead of 403.
+     */
+    public function scopeForUser($query, ?User $user)
+    {
+        if ($user && (bool) ($user->getAttributes()['is_admin'] ?? false)) {
+            return $query;
+        }
+
+        return $query->where('user_id', $user?->id);
+    }
 }

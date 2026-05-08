@@ -44,14 +44,15 @@ class RecipeBookController extends Controller
         return RecipeBookResource::detailed($book);
     }
 
-    public function show($id)
+    public function show(Request $request, $id)
     {
-        $book = RecipeBook::with([
-            'user',
-            'items.recipe.user',
-            'items.recipe.categories',
-            'items.recipe.ingredients',
-        ])->withCount('items')->findOrFail($id);
+        $book = RecipeBook::forUser($request->user())
+            ->with([
+                'user',
+                'items.recipe.user',
+                'items.recipe.categories',
+                'items.recipe.ingredients',
+            ])->withCount('items')->findOrFail($id);
 
         $this->authorize('view', $book);
 
@@ -60,7 +61,7 @@ class RecipeBookController extends Controller
 
     public function update(Request $request, $id)
     {
-        $book = RecipeBook::findOrFail($id);
+        $book = RecipeBook::forUser($request->user())->findOrFail($id);
         $this->authorize('update', $book);
 
         $validated = $request->validate([
@@ -77,9 +78,9 @@ class RecipeBookController extends Controller
         return RecipeBookResource::detailed($book);
     }
 
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
-        $book = RecipeBook::findOrFail($id);
+        $book = RecipeBook::forUser($request->user())->findOrFail($id);
         $this->authorize('delete', $book);
 
         $book->delete();
